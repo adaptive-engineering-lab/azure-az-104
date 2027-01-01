@@ -1,176 +1,174 @@
-# LP1 – Module 1: Introduction to Azure Cloud Shell
+# AZ-104 — Module 1: Introduction to Azure Cloud Shell
 
-**Learning Path:** AZ-104 Prerequisites for Azure Administrators  
-**Difficulty:** 🟢 Beginner  
-**Estimated Study Time:** ~30 minutes  
-**Microsoft Learn URL:** https://learn.microsoft.com/training/modules/intro-to-azure-cloud-shell/
+Learning path: AZ-104 prerequisites  
+Source: `intro-to-azure-cloud-shell`, units 1 to 4, plus the Cloud Shell overview  
+Format: 20 questions, A×5, B×5, C×5, D×5. One correct answer each.
 
----
+Sources:
+- [Introduction to Azure Cloud Shell](https://learn.microsoft.com/en-us/training/modules/intro-to-azure-cloud-shell/)
+- [What is Azure Cloud Shell?](https://learn.microsoft.com/en-us/azure/cloud-shell/overview)
 
-## 📋 Module Overview
+## Questions
 
-Azure Cloud Shell is a browser-accessible, Microsoft-managed command-line environment for managing Azure resources. It eliminates the need for local tool installation and is always up to date with the latest Azure CLI and PowerShell modules.
+**Q1.** A Contoso admin is away from her work laptop and must restart VM1. She has a borrowed laptop with a browser and may not install software. What should she use?
 
----
+A. Azure CLI installed locally  
+B. Azure Cloud Shell  
+C. Azure PowerShell installed locally  
+D. A portable script editor
 
-## 🎯 Learning Objectives
+**Q2.** Which two shell experiences can you choose in Cloud Shell?
 
-By the end of this module, you should be able to:
-- Describe Azure Cloud Shell and the functionality it provides
-- Determine whether Azure Cloud Shell meets the needs of your organisation
-- Recognise how to use Azure Cloud Shell and persist files across multiple sessions
+A. Command Prompt and Bash  
+B. PowerShell and Command Prompt  
+C. Bash and Python  
+D. Bash and PowerShell
 
----
+**Q3.** Fabrikam wants admins to stop maintaining Azure CLI and PowerShell module versions on their own machines. Why does Cloud Shell help?
 
-## 📖 Key Concepts & Detailed Notes
+A. Microsoft manages it and keeps the tools up to date  
+B. It updates the tools on each admin's laptop  
+C. It locks every tool to a version the admin picks  
+D. It installs a browser plug-in that patches the tools
 
-### 1. What is Azure Cloud Shell?
+**Q4.** After how long without interactive activity does a Cloud Shell session time out?
 
-Azure Cloud Shell is a command-line environment accessible through a web browser. It allows you to manage Azure resources — including VMs, storage, and networking — just as you would with Azure CLI or Azure PowerShell installed locally.
+A. 5 minutes  
+B. 10 minutes  
+C. 20 minutes  
+D. 60 minutes
 
-**Key characteristics:**
-- **Microsoft-managed:** Always has the latest Azure CLI and PowerShell modules — no manual updates required
-- **Browser-based:** No local installation needed; accessible from any device with a browser
-- **Secure by default:** Infrastructure is compliant with double encryption at rest by default
-- **Persistent storage:** Provides cloud storage (CloudDrive) to persist files like SSH keys and scripts between sessions
-- **Integrated editor:** Cloud Shell editor (based on Monaco) allows editing of files stored in CloudDrive
+**Q5.** An admin needs `deploy.ps1` to be available in later sessions and from other devices. Where should it be kept?
 
-> 💡 **Scenario:** You are an IT admin on call during a weekend visit to family. You don't have your workstation, but using a borrowed laptop, you open Azure Cloud Shell from a browser, mount your Azure File Share, access your diagnostic scripts, and fix an unresponsive VM — all without installing anything.
+A. In the memory of the temporary host  
+B. In the browser's download cache  
+C. On the persisted cloud drive in Azure Files  
+D. In a PowerShell variable
 
----
+**Q6.** What is allocated to you when you open a Cloud Shell session?
 
-### 2. How Azure Cloud Shell Works
+A. A temporary host, per session and per user  
+B. A permanent VM in your subscription  
+C. A shared server for everyone in your tenant  
+D. A container on your own computer
 
-#### Accessing Cloud Shell
-There are three ways to access Azure Cloud Shell:
+**Q7.** Which address opens Cloud Shell directly?
 
-| Access Method | How |
-|---|---|
-| Direct URL | Navigate to https://shell.azure.com |
-| Azure Portal | Click the Cloud Shell icon (>_) in the top toolbar |
-| Microsoft Learn | Use the "Try it" code snippet buttons in docs |
+A. https://portal.shell.com  
+B. https://cli.azure.com  
+C. https://cloud.azure.com  
+D. https://shell.azure.com
 
-#### Session Behaviour
-- When you open a session, a **temporary host VM** is allocated, preconfigured with the latest Bash and PowerShell environments
-- You choose your preferred shell experience: **Bash** or **PowerShell**
-- Sessions **automatically terminate after 20 minutes of inactivity**
-- Files stored on CloudDrive persist between sessions; local session state does not
+**Q8.** What does Cloud Shell cost?
 
-#### CloudDrive and File Persistence
-- **CloudDrive** is an Azure Files share mounted automatically in your Cloud Shell session
-- Files stored here are accessible across sessions and from different machines
-- You can also map a specific **Azure Storage File Share** to Cloud Shell, tied to a region
+A. The host is billed per minute and storage is free  
+B. The host is free and regular storage charges apply  
+C. Both the host and storage are always billed per hour  
+D. A fixed monthly licence is needed for each admin
 
-```bash
-# Example: Open a file in the Cloud Shell editor
-code temp.txt
-```
+**Q9.** Northwind has a script that must run unattended for three hours with no interaction. Why is Cloud Shell a poor choice?
 
-> ⚠️ The `code` command only works in Classic mode. Enable it via: More (...) → Settings → Go to Classic version.
+A. It cannot run PowerShell scripts  
+B. It cannot reach Azure VMs  
+C. It cannot open script files  
+D. The session will time out and its state will be lost
 
-#### Pre-installed Tools
+**Q10.** A task requires `sudo` to install system software. What does the module advise?
 
-Cloud Shell comes with a rich set of pre-installed tools:
+A. Use Cloud Shell and switch to PowerShell  
+B. Use another environment, such as a custom VM or container  
+C. Use Cloud Shell from the Azure portal instead  
+D. Use the Cloud Shell editor to grant the permission
 
-| Category | Tools |
-|---|---|
-| **Linux tools** | bash, zsh, sh, tmux, dig |
-| **Azure tools** | Azure CLI, AzCopy, Azure Functions CLI, Service Fabric CLI, blobxfer |
-| **Text editors** | code (Cloud Shell editor), vim, nano, emacs |
-| **Source control** | git |
-| **Build tools** | make, maven, npm, pip |
-| **Containers** | Docker Machine, kubectl, Helm, DC/OS CLI |
-| **Databases** | MySQL client, PostgreSQL client, sqlcmd, mssql-scripter |
-| **Other** | Terraform, Ansible, Chef InSpec, Puppet Bolt, HashiCorp Packer, Office 365 CLI |
+**Q11.** In Classic mode, which command opens `temp.txt` in the Cloud Shell editor?
 
----
+A. `edit temp.txt`  
+B. `open temp.txt`  
+C. `code temp.txt`  
+D. `az edit temp.txt`
 
-### 3. When to Use Azure Cloud Shell
+**Q12.** How are you signed in to Azure CLI and PowerShell inside Cloud Shell?
 
-#### ✅ Use Cloud Shell when you need to:
-- Open a **secure command-line session from any browser-based device**
-- Manage Azure resources **without installing plugins or add-ons**
-- **Persist files** between sessions for later use
-- Use **Bash or PowerShell** — whichever you prefer
-- **Edit scripts** stored on CloudDrive via the integrated editor
+A. Automatically, using your account and its permissions  
+B. With a shared administrator account  
+C. With a separate Cloud Shell password  
+D. Anonymously until you create a service principal
 
-#### ❌ Do NOT use Cloud Shell when:
-- You need a **session open for more than 20 minutes** — it will disconnect without warning and current state is lost
-- You require **admin permissions (sudo access)** within CLI or PowerShell
-- You need to **install tools not supported** in the limited Cloud Shell environment (custom VMs or containers may be better)
-- You need **storage from multiple regions** — Cloud Shell only allocates storage in one region
-- You need **multiple concurrent sessions** — Cloud Shell only allows one instance at a time per user
+**Q13.** What is the encryption position for Cloud Shell infrastructure?
 
----
+A. Double encryption at rest by default  
+B. Encryption only after an admin enables it  
+C. No encryption unless you use PowerShell  
+D. Encryption only for files under 1 GB
 
-## 🧪 Scenario-Based Examples
+**Q14.** Tailwind admins must work in several tenants at once, side by side. What limits Cloud Shell here?
 
-### Scenario 1: Remote Troubleshooting (Beginner)
-**Situation:** An on-call admin is away from their workstation. A VM becomes unresponsive.  
-**Solution:** The admin accesses Cloud Shell from any browser → mounts their Azure File Share containing diagnostic scripts → runs scripts → resolves the issue.  
-**Key concept tested:** Cloud Shell accessibility, file persistence via CloudDrive.
+A. It supports Bash only  
+B. It works only from the Azure mobile app  
+C. Only one instance can be used at a time  
+D. It cannot sign in to more than one subscription ever
 
-### Scenario 2: Script Editing Across Devices (Beginner)
-**Situation:** A developer writes a deployment script at the office and needs to refine it from home.  
-**Solution:** The script is stored on CloudDrive → accessible from any device → edited with `code` command in the Cloud Shell editor.  
-**Key concept tested:** CloudDrive persistence, Cloud Shell editor.
+**Q15.** Which of these is an access point for Cloud Shell?
 
-### Scenario 3: Tool Availability (Intermediate)
-**Situation:** A DevOps engineer needs to deploy Terraform infrastructure from a corporate laptop with no local tools.  
-**Solution:** Open Cloud Shell — Terraform is pre-installed. Run `terraform init` and `terraform apply` directly.  
-**Key concept tested:** Pre-installed tools in Cloud Shell.
+A. Windows Registry Editor  
+B. Code snippets on Microsoft Learn  
+C. Azure Storage Explorer's file menu  
+D. The BIOS of an Azure VM
 
-### Scenario 4: Choosing the Right Tool (Intermediate)
-**Situation:** A team needs to run a long-running batch script that takes 45 minutes.  
-**Solution:** Cloud Shell is NOT suitable (20-minute timeout). Use Azure CLI or PowerShell installed locally, or an Azure Automation Runbook.  
-**Key concept tested:** Cloud Shell limitations — 20-minute session timeout.
+**Q16.** A session has timed out. What happens to files saved on the cloud drive?
 
----
+A. They are deleted with the host  
+B. They move to the admin's laptop  
+C. They are archived and need a support request  
+D. They persist, and you start a new session to use them
 
-## ✅ Testable Points
+**Q17.** Which tool for infrastructure as code comes preinstalled in Cloud Shell?
 
-> 🎯 **[TESTABLE – Beginner]** Azure Cloud Shell sessions terminate after **20 minutes** of inactivity.
+A. Microsoft Word  
+B. Terraform  
+C. Visual Studio (full IDE)  
+D. SQL Server Management Studio
 
-> 🎯 **[TESTABLE – Beginner]** Cloud Shell can be accessed via **shell.azure.com**, the **Azure portal**, or **Microsoft Learn** code snippets.
+**Q18.** What permissions does your account have on the Linux shell itself?
 
-> 🎯 **[TESTABLE – Beginner]** Cloud Shell supports both **Bash** and **PowerShell** — the user chooses at session start.
+A. Root user  
+B. Subscription Owner on the host  
+C. Global Administrator on the host  
+D. A regular Linux user
 
-> 🎯 **[TESTABLE – Beginner]** Files persisted in **CloudDrive** remain available across sessions and across different devices.
+**Q19.** In the Contoso scenario, a VM stops responding during a weekend visit to family. What lets the admin use his diagnostic scripts?
 
-> 🎯 **[TESTABLE – Intermediate]** Cloud Shell requires **no local installation** — Microsoft manages all tool versions.
+A. Opening Cloud Shell and mounting the Azure file share holding them  
+B. Asking developers to email the scripts to the VM  
+C. Waiting for the VM to recover and signing in remotely  
+D. Installing his workstation image on the family laptop
 
-> 🎯 **[TESTABLE – Intermediate]** Cloud Shell does **NOT support sudo access** or admin-level permissions.
+**Q20.** What does Azure Cloud Shell need on the device you are using?
 
-> 🎯 **[TESTABLE – Intermediate]** Cloud Shell is **not suitable** for long-running scripts (>20 min), multiple concurrent sessions, or multi-region storage needs.
+A. The Azure CLI  
+B. The Az PowerShell module  
+C. A web browser  
+D. A Linux operating system
 
-> 🎯 **[TESTABLE – Intermediate]** The infrastructure underlying Cloud Shell is compliant with **double encryption at rest** by default.
+## Answer key
 
-> 🎯 **[TESTABLE – Intermediate]** Pre-installed tools in Cloud Shell include: **Terraform, Ansible, kubectl, Helm, Docker Machine, Azure CLI, git**, and more.
-
----
-
-## 🔑 Key Terms & Definitions
-
-| Term | Definition |
-|---|---|
-| **Azure Cloud Shell** | A browser-accessible, Microsoft-managed command-line environment for managing Azure resources |
-| **CloudDrive** | An Azure Files share automatically mounted in Cloud Shell sessions for persistent file storage |
-| **Azure File Share** | A managed cloud file share that can be mounted in Cloud Shell, tied to a specific region |
-| **Bash** | A Unix shell available within Cloud Shell for running scripts and CLI commands |
-| **PowerShell** | A cross-platform task automation and configuration management shell available within Cloud Shell |
-| **Cloud Shell Editor** | An integrated text editor (Monaco-based) available within Cloud Shell via the `code` command |
-| **Session Timeout** | Cloud Shell terminates automatically after 20 minutes of inactivity |
-
----
-
-## 📝 Exam Tips
-
-- Remember the **three access points**: shell.azure.com, Azure portal, Microsoft Learn
-- The **20-minute timeout** is a frequently tested limitation
-- Cloud Shell is **NOT a replacement** for a full local development environment — it has constraints
-- When a question asks about accessing Azure CLI/PowerShell **without local installation**, the answer is Cloud Shell
-- Cloud Shell **does not support** sudo, multiple sessions, or multi-region storage
-
----
-
-*Module notes generated from Microsoft Learn content for AZ-104 exam preparation.*
+1. **B.** Runs in the browser with nothing to install. A and C need installs; D cannot manage Azure.
+2. **D.** These are the two shells offered. Command Prompt and Python are not shell choices.
+3. **A.** Microsoft maintains the environment. It does not patch your laptop, pin versions for you or add plug-ins.
+4. **C.** The timeout is 20 minutes. The other values are wrong.
+5. **C.** The file share persists. The host, cache and variables are not dependable storage.
+6. **A.** The host is temporary. It is not permanent, shared across the tenant or local.
+7. **D.** The direct link is shell.azure.com. The others are not Cloud Shell links.
+8. **B.** The machine is free and storage is charged. There is no per-minute, hourly or licence fee for the host.
+9. **D.** Long unattended work hits the timeout. Cloud Shell can run scripts, reach VMs and open files.
+10. **B.** Admin rights call for another environment. Switching shell, entry point or editor adds no rights.
+11. **C.** `code` opens the editor in Classic mode. The others are not the editor command.
+12. **A.** Authentication is automatic. No shared account, extra password or service principal is required.
+13. **A.** It is on by default. No setting, shell choice or file size changes that.
+14. **C.** One instance at a time. Both shells are supported, and it is not limited to mobile or one subscription forever.
+15. **B.** Learn code snippets can open it. The other options are not access points.
+16. **D.** Files persist. They are not deleted, moved to your laptop or archived.
+17. **B.** Terraform is preconfigured. The others are desktop applications.
+18. **D.** You are a regular Linux user. Azure roles do not make you root.
+19. **A.** This is the module's approach. The VM is unresponsive, and nothing needs installing.
+20. **C.** Only a browser is needed. The tools and shell are provided in the cloud.

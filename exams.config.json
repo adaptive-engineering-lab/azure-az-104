@@ -13,7 +13,8 @@
         { "slug": "storage", "label": "Storage", "weight": "15-20" },
         { "slug": "compute", "label": "Compute", "weight": "20-25" },
         { "slug": "networking", "label": "Networking", "weight": "15-20" },
-        { "slug": "monitoring", "label": "Monitoring", "weight": "10-15" }
+        { "slug": "monitoring", "label": "Monitoring", "weight": "10-15" },
+        { "slug": "prerequisites", "label": "Prerequisites", "weight": "0" }
       ],
 
       "learningPaths": [

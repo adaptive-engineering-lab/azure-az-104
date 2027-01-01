@@ -3,7 +3,8 @@ export type Domain =
   | 'storage'
   | 'compute'
   | 'networking'
-  | 'monitoring';
+  | 'monitoring'
+  | 'prerequisites';
 
 export const DOMAINS: Domain[] = [
   'identity-governance',
@@ -11,6 +12,7 @@ export const DOMAINS: Domain[] = [
   'compute',
   'networking',
   'monitoring',
+  'prerequisites',
 ];
 
 export const DOMAIN_LABELS: Record<Domain, string> = {
@@ -19,6 +21,7 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   compute: 'Compute',
   networking: 'Networking',
   monitoring: 'Monitoring',
+  prerequisites: 'Prerequisites',
 };
 
 /**
