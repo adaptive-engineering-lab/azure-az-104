@@ -1,360 +1,180 @@
-# LP1 – Module 2: Deploy Azure Infrastructure Using JSON ARM Templates
-
-**Learning Path:** AZ-104 Prerequisites for Azure Administrators  
-**Difficulty:** 🟡 Intermediate  
-**Estimated Study Time:** ~60 minutes  
-**Microsoft Learn URL:** https://learn.microsoft.com/training/modules/create-azure-resource-manager-template-vs-code/
-
----
-
-## 📋 Module Overview
-
-Azure Resource Manager (ARM) templates are JSON files that define the infrastructure and configuration for Azure deployments. This module covers the structure of ARM templates, how to deploy them, and how to add flexibility using parameters and outputs.
+# AZ-104 — Module 2: Deploy Azure infrastructure by using JSON ARM templates
 
----
+Learning path: AZ-104 prerequisites  
+Source: `create-azure-resource-manager-template-vs-code`, units 1 to 5  
+Format: 20 questions, A×5, B×5, C×5, D×5. One correct answer each.
 
-## 🎯 Learning Objectives
+Sources:
+- [Explore ARM template structure](https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/2-explore-template-structure)
+- [Exercise: create and deploy a template](https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/3-exercise-create-and-deploy-template)
+- [Add parameters and outputs](https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/4-add-flexibility-arm-template)
+- [Exercise: parameters and outputs](https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/5-exercise-parameters-output)
 
-By the end of this module, you should be able to:
-- Implement a JSON ARM template using Visual Studio Code
-- Declare resources and add flexibility using parameters and outputs
+## Questions
 
----
+**Q1.** Contoso wants to describe its Azure resources in a file and let Azure work out the steps to create them. Which approach is this?
 
-## 📖 Key Concepts & Detailed Notes
+A. Imperative syntax in a Bash script  
+B. Manual configuration in the Azure portal  
+C. Declarative syntax in an ARM template  
+D. Imperative syntax in a PowerShell script
 
-### 1. Infrastructure as Code (IaC)
+**Q2.** Fabrikam deploys the same unchanged ARM template to RG1 a second time. What should it expect?
 
-**Infrastructure as code** is the practice of describing your infrastructure through code — in the same way you write application logic — and storing it in a central repository.
+A. The resources stay in the same state  
+B. A duplicate set of resources is created  
+C. The deployment fails because they exist  
+D. The resources are deleted and recreated
 
-**Advantages of IaC:**
-- **Consistent configurations** — eliminates configuration drift across environments
-- **Improved scalability** — deploy identical environments quickly
-- **Faster deployments** — parallel resource provisioning
-- **Better traceability** — version-controlled infrastructure history
-
-> 💡 **Scenario:** Contoso needs to deploy identical dev, test, and prod environments. Instead of clicking through the portal each time, they maintain a single ARM template in GitHub. Any change is tracked, reviewed, and deployed automatically.
-
----
-
-### 2. What is an ARM Template?
+**Q3.** You're writing the smallest valid ARM template. Which set of elements is required?
 
-An ARM template is a **JSON file** that uses **declarative syntax** to define what resources you want to deploy — without specifying the step-by-step commands to create them.
-
-#### Declarative vs. Imperative
-| Approach | Description | Example |
-|---|---|---|
-| **Declarative (ARM)** | Describe the desired end state | "I want a storage account with these properties" |
-| **Imperative (scripts)** | List each step to achieve the state | "Create resource group, then create storage account, then configure settings..." |
-
-#### Key Benefits of ARM Templates
-
-| Benefit | Description |
-|---|---|
-| **Idempotent** | Deploy the same template multiple times — only changes are applied, existing unchanged resources are not recreated |
-| **Parallel deployment** | Resources are created in parallel where possible, making deployments faster than scripted approaches |
-| **Built-in validation** | ARM validates the template before deployment starts |
-| **Modular** | Templates can be broken into smaller linked templates and nested inside each other |
-| **CI/CD integration** | Integrates with Azure Pipelines and GitHub Actions for automated deployments |
-| **Deployment history** | Azure portal records deployment history with parameter and output values |
-
----
-
-### 3. ARM Template File Structure
+A. $schema, parameters and resources  
+B. contentVersion, variables and outputs  
+C. $schema, apiProfile and functions  
+D. $schema, contentVersion and resources
 
-An ARM template is a JSON file made up of the following elements:
+**Q4.** You must add a storage account to a template. Which value belongs in the resource's `type` property?
 
-| Element | Required | Description |
-|---|---|---|
-| **`$schema`** | ✅ Yes | Location of the JSON schema file describing the structure |
-| **`contentVersion`** | ✅ Yes | Template version (e.g., `1.0.0.0`) — tracks significant changes |
-| **`apiProfile`** | ❌ No | Collection of API versions for resource types — avoids specifying per resource |
-| **`parameters`** | ❌ No | Values provided at deployment time (max 256 parameters) |
-| **`variables`** | ❌ No | Values used to simplify template language expressions |
-| **`functions`** | ❌ No | User-defined functions to simplify complex repeated expressions |
-| **`resources`** | ✅ Yes | The actual items to deploy or update in a resource group or subscription |
-| **`outputs`** | ❌ No | Values returned after a successful deployment |
+A. `storageAccounts/Microsoft.Storage`  
+B. `Microsoft.Storage/storageAccounts`  
+C. `Microsoft.StorageAccounts/storage`  
+D. `Microsoft.Resources/storageV2`
 
-#### Example: Minimal ARM Template (Storage Account)
-
-```json
-{
-  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-  "contentVersion": "1.0.0.1",
-  "apiProfile": "",
-  "parameters": {},
-  "variables": {},
-  "functions": [],
-  "resources": [
-    {
-      "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2025-01-01",
-      "name": "learntemplatestorage123",
-      "location": "westus",
-      "sku": {
-        "name": "Standard_LRS"
-      },
-      "kind": "StorageV2",
-      "properties": {
-        "supportsHttpsTrafficOnly": true
-      }
-    }
-  ],
-  "outputs": {}
-}
-```
-
-#### Resource Type Syntax
-Resources are identified using the format: `{resource-provider}/{resource-type}`  
-Example: `Microsoft.Storage/storageAccounts`
-
----
-
-### 4. Deploying an ARM Template
-
-ARM templates can be deployed in three ways:
-1. **Local template** — using Azure CLI or Azure PowerShell from your machine
-2. **Linked template** — referencing a template stored remotely (e.g., Azure Blob Storage), secured with a SAS token
-3. **CI/CD pipeline** — via Azure Pipelines or GitHub Actions for automated deployment
-
-#### Deploy with Azure CLI
-
-```azurecli
-# Login
-az login
-
-# Create resource group
-az group create \
-  --name myResourceGroup \
-  --location "eastus"
-
-# Deploy template
-templateFile="azuredeploy.json"
-az deployment group create \
-  --name myDeployment \
-  --resource-group myResourceGroup \
-  --template-file $templateFile
-```
-
-#### Deploy with PowerShell
-
-```powershell
-# Login
-Connect-AzAccount
-
-# Create resource group
-New-AzResourceGroup `
-  -Name myResourceGroup `
-  -Location "eastus"
-
-# Deploy template
-$templateFile = "azuredeploy.json"
-New-AzResourceGroupDeployment `
-  -Name myDeployment `
-  -ResourceGroupName myResourceGroup `
-  -TemplateFile $templateFile
-```
-
-> ⚠️ Use `az deployment group create` (not the deprecated `az group deployment create`)
-
----
-
-### 5. Parameters — Adding Flexibility
-
-Parameters allow you to customise deployments for different environments (dev, test, prod) without modifying the template itself.
-
-**Maximum parameters per template: 256**
-
-#### Parameter Structure
-
-```json
-"parameters": {
-  "<parameter-name>": {
-    "type": "<string|secureString|int|bool|object|secureObject|array>",
-    "defaultValue": "<default-value>",
-    "allowedValues": ["<value1>", "<value2>"],
-    "minValue": 1,
-    "maxValue": 100,
-    "minLength": 3,
-    "maxLength": 24,
-    "metadata": {
-      "description": "<description>"
-    }
-  }
-}
-```
-
-#### Allowed Parameter Types
-- `string`
-- `secureString` ← use for passwords/secrets
-- `int`
-- `bool`
-- `object`
-- `secureObject` ← use for sensitive JSON objects
-- `array`
-
-> 🔒 **Security Rule:** Never hardcode or provide default values for usernames/passwords. Always use `secureString` or `secureObject`. These values cannot be read or harvested after deployment.
-
-#### Example: Parameterised Storage SKU
-
-```json
-"parameters": {
-  "storageAccountType": {
-    "type": "string",
-    "defaultValue": "Standard_LRS",
-    "allowedValues": [
-      "Standard_LRS",
-      "Standard_GRS",
-      "Standard_ZRS",
-      "Premium_LRS"
-    ],
-    "metadata": {
-      "description": "Storage Account type"
-    }
-  }
-}
-```
-
-Reference the parameter in resources using: `[parameters('storageAccountType')]`
-
-#### Deploying with a Parameter Value
-
-```azurecli
-az deployment group create \
-  --name testdeployment1 \
-  --template-file azuredeploy.json \
-  --parameters storageAccountType=Standard_LRS
-```
+**Q5.** Northwind uses Azure CLI to deploy `azuredeploy.json` to a resource group. Which command does Microsoft recommend?
 
----
+A. `az deployment group create`  
+B. `az group deployment create`  
+C. `az group create`  
+D. `az group template deploy`
 
-### 6. Outputs — Returning Values After Deployment
+**Q6.** An admin prefers Azure PowerShell. Which cmdlet deploys a template to a resource group?
 
-Outputs return values after a successful deployment — useful for capturing dynamically assigned values (e.g., endpoints, IP addresses).
+A. `New-AzResourceGroup`  
+B. `Set-AzDefault`  
+C. `New-AzResourceGroupDeployment`  
+D. `Connect-AzAccount`
 
-#### Output Structure
+**Q7.** Tailwind uses one template for dev, test and production, but each needs a different storage SKU. What should you add?
 
-```json
-"outputs": {
-  "<output-name>": {
-    "condition": "<boolean>",
-    "type": "<type>",
-    "value": "<expression>",
-    "copy": {
-      "count": "<number>",
-      "input": "<values>"
-    }
-  }
-}
-```
-
-#### Example: Output Storage Endpoint
+A. An output for the SKU  
+B. A parameter for the SKU  
+C. A hardcoded SKU per resource  
+D. A new contentVersion for each SKU
 
-```json
-"outputs": {
-  "storageEndpoint": {
-    "type": "object",
-    "value": "[reference('learntemplatestorage123').primaryEndpoints]"
-  }
-}
-```
+**Q8.** A template needs an administrator password as a parameter. Which parameter type should you use?
 
-The `reference()` function retrieves the **runtime state** of a resource.
+A. string  
+B. object  
+C. array  
+D. secureString
 
----
+**Q9.** A template must accept several secrets together in one JSON object. Which parameter type fits?
 
-### 7. Idempotency
+A. object  
+B. secureString  
+C. array  
+D. secureObject
 
-ARM templates are **idempotent** — you can safely deploy the same template to the same environment multiple times. Resources are:
-- **Created** only if they don't already exist
-- **Updated** only if a change is detected
-- **Left unchanged** if nothing in the template has changed
+**Q10.** A parameter must accept only `Standard_LRS`, `Standard_GRS` or `Standard_ZRS`. Which property enforces this?
 
-This makes ARM templates safe to re-run after failures or updates.
+A. `defaultValue`  
+B. `allowedValues`  
+C. `metadata`  
+D. `maxLength`
 
----
+**Q11.** `storageSKU` allows only a fixed list of SKUs. Someone deploys with `storageSKU=Basic`, which isn't on the list. What happens?
 
-## 🧪 Scenario-Based Examples
+A. The deployment fails validation  
+B. The default SKU is used instead  
+C. The nearest allowed SKU is used  
+D. It deploys and shows a warning
 
-### Scenario 1: Environment Consistency (Beginner)
-**Situation:** Contoso's dev and prod environments have configuration drift — prod has settings that dev doesn't.  
-**Solution:** Create a single ARM template with parameters (`environment`, `sku`). Deploy with different parameter files for dev and prod. Drift is eliminated.  
-**Key concept tested:** IaC benefits, parameters.
+**Q12.** `storageSKU` has the default value `Standard_LRS`. You deploy without giving a value for it. What is used?
 
-### Scenario 2: Sensitive Credentials (Intermediate)
-**Situation:** A junior developer stores a SQL admin password as a string in an ARM template, committing it to GitHub.  
-**Question:** What is wrong with this approach?  
-**Answer:** Passwords must use `secureString` type, never hardcoded defaults. Secrets stored as plain string are visible in deployment history and version control.  
-**Key concept tested:** secureString, security best practices.
+A. No SKU, so the property is left blank  
+B. The SKU from the previous deployment  
+C. `Standard_LRS`, the default value  
+D. The first SKU offered in the region
 
-### Scenario 3: Parallel vs. Sequential Deployment (Intermediate)
-**Situation:** A team is choosing between a PowerShell script and an ARM template to deploy 10 resources.  
-**Solution:** ARM template is preferred — it deploys resources in parallel where possible, while scripts typically deploy sequentially, making ARM faster.  
-**Key concept tested:** ARM parallel deployment benefit.
+**Q13.** Which expression sets a resource's name from a parameter called `storageName`?
 
-### Scenario 4: Re-deploying a Template (Intermediate)
-**Situation:** An admin deploys an ARM template to create a storage account. They later redeploy the same template without changes.  
-**Question:** What happens to the existing storage account?  
-**Answer:** Nothing — ARM templates are idempotent. No changes occur unless the template itself has changed.  
-**Key concept tested:** Idempotency.
-
-### Scenario 5: Linked Templates (Intermediate)
-**Situation:** Contoso has a complex ARM deployment with 50+ resources. Managing it in a single template is becoming difficult.  
-**Solution:** Break the main template into smaller, reusable linked templates stored in Azure Blob Storage. The main template references and triggers them at deployment time.  
-**Key concept tested:** Linked templates, modular design.
-
----
-
-## ✅ Testable Points
-
-> 🎯 **[TESTABLE – Beginner]** ARM templates use **declarative JSON syntax** to define infrastructure — you describe the desired state, not the steps.
-
-> 🎯 **[TESTABLE – Beginner]** ARM templates are **idempotent** — safe to deploy multiple times with the same result.
-
-> 🎯 **[TESTABLE – Beginner]** The **three required** elements in an ARM template are: `$schema`, `contentVersion`, and `resources`.
-
-> 🎯 **[TESTABLE – Beginner]** ARM templates can be deployed with **Azure CLI** (`az deployment group create`) or **PowerShell** (`New-AzResourceGroupDeployment`).
-
-> 🎯 **[TESTABLE – Intermediate]** ARM templates support a maximum of **256 parameters**.
-
-> 🎯 **[TESTABLE – Intermediate]** Passwords and secrets must use the **`secureString`** or **`secureObject`** parameter type — they cannot be read after deployment.
-
-> 🎯 **[TESTABLE – Intermediate]** ARM deploys resources **in parallel** where dependencies allow, making it faster than imperative scripting.
-
-> 🎯 **[TESTABLE – Intermediate]** The **`reference()`** function in an output retrieves the runtime state of a deployed resource.
-
-> 🎯 **[TESTABLE – Intermediate]** **Linked templates** allow breaking complex deployments into smaller, reusable components secured with a SAS token.
-
-> 🎯 **[TESTABLE – Intermediate]** ARM templates integrate with **Azure Pipelines** and **GitHub Actions** for CI/CD automation.
-
----
-
-## 🔑 Key Terms & Definitions
-
-| Term | Definition |
-|---|---|
-| **ARM Template** | A JSON file using declarative syntax to define and deploy Azure infrastructure |
-| **Infrastructure as Code (IaC)** | The practice of managing infrastructure through version-controlled code |
-| **Declarative syntax** | Describing the desired end state without specifying steps to achieve it |
-| **Idempotent** | A deployment that produces the same result regardless of how many times it is run |
-| **Parameter** | A customisable input value provided at deployment time (max 256 per template) |
-| **secureString** | A parameter type for sensitive values (e.g., passwords) that cannot be read after deployment |
-| **Output** | A value returned by an ARM template after a successful deployment |
-| **Linked template** | A referenced external template invoked from a main (parent) template |
-| **`reference()` function** | ARM function that retrieves the runtime state of a deployed resource |
-| **Resource provider** | A service that supplies Azure resources (e.g., `Microsoft.Storage`) |
-
----
-
-## 📝 Exam Tips
-
-- Know the **three required sections**: `$schema`, `contentVersion`, `resources`
-- Know the **five optional sections**: `apiProfile`, `parameters`, `variables`, `functions`, `outputs`
-- **Idempotency** is a core benefit — resources are only created/updated if needed
-- `secureString` prevents secrets from appearing in logs/history — frequently tested
-- `az deployment group create` is the current command (not the old `az group deployment create`)
-- ARM templates are **faster** than scripts because they deploy resources in **parallel**
-
----
-
-*Module notes generated from Microsoft Learn content for AZ-104 exam preparation.*
+A. `"[variables('storageName')]"`  
+B. `"[parameters('storageName')]"`  
+C. `"[outputs('storageName')]"`  
+D. `"{parameters.storageName}"`
+
+**Q14.** After deployment, your team needs the storage account's primary endpoints returned automatically. Which section should you use?
+
+A. parameters  
+B. variables  
+C. functions  
+D. outputs
+
+**Q15.** An output must show the live endpoints of a deployed storage account. Which function reads its runtime state?
+
+A. `parameters()`  
+B. `resourceGroup()`  
+C. `reference()`  
+D. `variables()`
+
+**Q16.** A storage account must always be created in the same region as its resource group. What should `location` be?
+
+A. `"[resourceGroup().location]"`  
+B. `"[reference().location]"`  
+C. `"[subscription().region]"`  
+D. `"resourceGroup.location"`
+
+**Q17.** A template defines several resources that don't depend on each other. How does Resource Manager deploy them?
+
+A. Always one at a time, top to bottom  
+B. In alphabetical order by name  
+C. In the order set by contentVersion  
+D. In parallel where possible
+
+**Q18.** Contoso's template has grown too large to manage. What does the module suggest?
+
+A. Raise the parameter limit above 256  
+B. Move every resource into outputs  
+C. Split it into smaller linked templates  
+D. Remove the contentVersion element
+
+**Q19.** A new team has never used infrastructure as code on Azure. Which language does Microsoft recommend they start with?
+
+A. Bicep  
+B. JSON ARM templates  
+C. Bash  
+D. YAML
+
+**Q20.** You want to see the output values from a deployment you ran last week. Where in the Azure portal should you look?
+
+A. The storage account's access keys  
+B. The resource group's deployment history  
+C. The subscription's billing page  
+D. The resource group's tags
+
+## Answer key
+
+1. **C.** ARM templates state what you want, not the steps. Scripts spell out each step, and portal work isn't code at all.
+2. **A.** Templates are idempotent, so an unchanged template changes nothing. It doesn't duplicate, fail or rebuild.
+3. **D.** Those three are required. Parameters, variables, functions, outputs and apiProfile are all optional.
+4. **B.** The pattern is resource provider, then resource type. The others reverse it or use the wrong names.
+5. **A.** This is the current command. `az group deployment create` is the old form, `az group create` only makes a resource group, and the last isn't in the module.
+6. **C.** The others create a resource group, set a default resource group, and sign you in.
+7. **B.** Parameters take values at deployment time. Outputs return values afterwards, hardcoding removes flexibility, and contentVersion only labels the template.
+8. **D.** Secure types can't be read back after deployment. The other types don't protect the value.
+9. **D.** secureObject is for sensitive data in a JSON object. secureString holds a single string, and object and array aren't protected.
+10. **B.** allowedValues restricts the choices. defaultValue is only a fallback, metadata describes, and maxLength limits size.
+11. **A.** A value outside the list is rejected. The default applies only when no value is given, and Azure doesn't swap in another.
+12. **C.** The default applies when nothing is supplied. Azure doesn't leave it blank or look elsewhere.
+13. **B.** Template expressions sit in square brackets and call the parameters function. The others use the wrong function or syntax.
+14. **D.** Outputs returns values after a successful deployment. Parameters are inputs, and variables and functions simplify the template itself.
+15. **C.** reference gets the resource's runtime state. The others read inputs, resource group details and values set in the template.
+16. **A.** This reads the region from the target resource group. The others aren't the expression the module uses, and the last is plain text with no brackets.
+17. **D.** Resource Manager works out the order and runs in parallel where it can. Name order and contentVersion play no part.
+18. **C.** Smaller templates can be linked and deployed through a main one. 256 parameters is a fixed limit, outputs can't hold resources, and contentVersion is required.
+19. **A.** The module recommends Bicep for newcomers, as it's simpler to write than JSON. Bash and YAML aren't what it recommends.
+20. **B.** Deployment history shows each deployment with its parameters and outputs. Keys, billing and tags don't hold them.
+
+## Watch out
+
+The module's exercise says storage account names can include hyphens. The [storage account overview](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview) says otherwise: 3 to 24 characters, lowercase letters and numbers only. Go with the overview, in the lab and in the exam.
