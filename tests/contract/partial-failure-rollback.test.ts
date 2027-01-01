@@ -21,10 +21,15 @@ describe('Partial-failure rollback', () => {
   ];
 
   function buildRow(id: string, opts: { domain: string }) {
-    const content = { front: `Pre-test front ${id}`, back: `Pre-test back ${id}` };
+    const content = {
+      question: `Pre-test question ${id}`,
+      options: { A: 'a', B: 'b', C: 'c', D: 'd' },
+      correct: 'A',
+      explanation: `rollback-test ${id}`,
+    };
     return {
       id,
-      type: 'flashcard',
+      type: 'mcq',
       domain: opts.domain,
       topic: 'rollback-test',
       difficulty: 1,
