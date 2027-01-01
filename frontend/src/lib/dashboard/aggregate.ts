@@ -25,6 +25,7 @@ export function computeDomainStats(
     compute: { seen: 0, correct: 0 },
     networking: { seen: 0, correct: 0 },
     monitoring: { seen: 0, correct: 0 },
+    prerequisites: { seen: 0, correct: 0 },
   };
   for (const p of Object.values(progress)) {
     const dom = questionDomains[p.questionId];

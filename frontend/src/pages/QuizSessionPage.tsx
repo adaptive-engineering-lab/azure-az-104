@@ -20,6 +20,9 @@ interface Answer {
 
 export default function QuizSessionPage() {
   const [params] = useSearchParams();
+  // A module quiz filters by `topic` (the Learn module title); the Progress
+  // "Review" links still pass `domain`. Whichever is present is applied.
+  const topic = params.get('topic');
   const domain = params.get('domain') as Domain | null;
   const difficulty = (Number(params.get('difficulty') ?? 2) as 1 | 2 | 3);
   const count = Number(params.get('count') ?? 10);
@@ -46,7 +49,7 @@ export default function QuizSessionPage() {
     // Fetch all difficulties for the domain — difficulty is applied as
     // a soft preference in pickWithDifficultyPreference so sparse cells
     // don't starve the quiz.
-    fetchQuestions({ type: 'mcq', domain: domain ?? undefined })
+    fetchQuestions({ type: 'mcq', topic: topic ?? undefined, domain: domain ?? undefined })
       .then((all) => {
         if (cancelled) return;
         if (all.length === 0) {
@@ -64,7 +67,7 @@ export default function QuizSessionPage() {
     return () => {
       cancelled = true;
     };
-  }, [domain, difficulty, count]);
+  }, [topic, domain, difficulty, count]);
 
   useEffect(() => {
     if (!timerOn || !questions || showFeedback) return;
@@ -137,7 +140,7 @@ export default function QuizSessionPage() {
       const scorePct = Math.round((correctCount / questions!.length) * 100);
       const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
       addXp(correctCount * 10 + 50);
-      recordSession({ mode: 'mcq', topic: domain, scorePct, durationSeconds });
+      recordSession({ mode: 'mcq', topic: topic ?? domain, scorePct, durationSeconds });
       bumpStreak();
       setIdx(idx + 1);
     }

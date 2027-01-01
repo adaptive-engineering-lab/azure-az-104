@@ -1,0 +1,69 @@
+{
+  "exams": [
+    {
+      "code": "AZ-104",
+      "title": "Microsoft Azure Administrator",
+      "certificationTitle": "Microsoft Certified: Azure Administrator Associate",
+      "level": "Intermediate",
+      "passMark": 700,
+      "productionUrl": "azure-az-104.netlify.app",
+
+      "domains": [
+        { "slug": "identity-governance", "label": "Identity & Governance", "weight": "20-25" },
+        { "slug": "storage", "label": "Storage", "weight": "15-20" },
+        { "slug": "compute", "label": "Compute", "weight": "20-25" },
+        { "slug": "networking", "label": "Networking", "weight": "15-20" },
+        { "slug": "monitoring", "label": "Monitoring", "weight": "10-15" },
+        { "slug": "prerequisites", "label": "Prerequisites", "weight": "0" }
+      ],
+
+      "learningPaths": [
+        {
+          "id": "lp1",
+          "title": "AZ-104 Prerequisites for Azure Administrators",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/",
+          "domains": ["compute"]
+        },
+        {
+          "id": "lp2",
+          "title": "AZ-104 Manage Identities and Governance in Azure",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-identities-governance/",
+          "domains": ["identity-governance"]
+        },
+        {
+          "id": "lp3",
+          "title": "AZ-104 Implement and Manage Storage in Azure",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-storage/",
+          "domains": ["storage"]
+        },
+        {
+          "id": "lp4",
+          "title": "AZ-104 Deploy and Manage Azure Compute Resources",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-compute-resources/",
+          "domains": ["compute"]
+        },
+        {
+          "id": "lp5",
+          "title": "AZ-104 Configure and Manage Virtual Networks for Azure Administrators",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks/",
+          "domains": ["networking"]
+        },
+        {
+          "id": "lp6",
+          "title": "AZ-104 Monitor and Back Up Azure Resources",
+          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-monitor-backup-resources/",
+          "domains": ["monitoring"]
+        }
+      ],
+
+      "gameModes": {
+        "mcq": true,
+        "productId": true
+      },
+
+      "difficultyConfig": {
+        "defaultMax": 3
+      }
+    }
+  ]
+}

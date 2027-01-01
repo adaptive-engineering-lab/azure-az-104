@@ -18,6 +18,7 @@ const EMPTY: Record<Domain, number> = {
   compute: 0,
   networking: 0,
   monitoring: 0,
+  prerequisites: 0,
 };
 
 const EMPTY_TYPES: Record<ItemType, number> = {
