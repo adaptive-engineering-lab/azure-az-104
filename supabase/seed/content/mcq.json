@@ -558,5 +558,565 @@
       "level:1",
       "concept:cloud-shell"
     ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso wants to describe its Azure resources in a file and let Azure work out the steps to create them. Which approach is this?",
+      "options": {
+        "A": "Imperative syntax in a Bash script",
+        "B": "Manual configuration in the Azure portal",
+        "C": "Declarative syntax in an ARM template",
+        "D": "Imperative syntax in a PowerShell script"
+      },
+      "correct": "C",
+      "explanation": "ARM templates state what you want, not the steps. Scripts spell out each step, and portal work isn't code at all."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam deploys the same unchanged ARM template to RG1 a second time. What should it expect?",
+      "options": {
+        "A": "The resources stay in the same state",
+        "B": "A duplicate set of resources is created",
+        "C": "The deployment fails because they exist",
+        "D": "The resources are deleted and recreated"
+      },
+      "correct": "A",
+      "explanation": "Templates are idempotent, so an unchanged template changes nothing. It doesn't duplicate, fail or rebuild."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You're writing the smallest valid ARM template. Which set of elements is required?",
+      "options": {
+        "A": "$schema, parameters and resources",
+        "B": "contentVersion, variables and outputs",
+        "C": "$schema, apiProfile and functions",
+        "D": "$schema, contentVersion and resources"
+      },
+      "correct": "D",
+      "explanation": "Those three are required. Parameters, variables, functions, outputs and apiProfile are all optional."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You must add a storage account to a template. Which value belongs in the resource's `type` property?",
+      "options": {
+        "A": "`storageAccounts/Microsoft.Storage`",
+        "B": "`Microsoft.Storage/storageAccounts`",
+        "C": "`Microsoft.StorageAccounts/storage`",
+        "D": "`Microsoft.Resources/storageV2`"
+      },
+      "correct": "B",
+      "explanation": "The pattern is resource provider, then resource type. The others reverse it or use the wrong names."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Northwind uses Azure CLI to deploy `azuredeploy.json` to a resource group. Which command does Microsoft recommend?",
+      "options": {
+        "A": "`az deployment group create`",
+        "B": "`az group deployment create`",
+        "C": "`az group create`",
+        "D": "`az group template deploy`"
+      },
+      "correct": "A",
+      "explanation": "This is the current command. `az group deployment create` is the old form, `az group create` only makes a resource group, and the last isn't in the module."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An admin prefers Azure PowerShell. Which cmdlet deploys a template to a resource group?",
+      "options": {
+        "A": "`New-AzResourceGroup`",
+        "B": "`Set-AzDefault`",
+        "C": "`New-AzResourceGroupDeployment`",
+        "D": "`Connect-AzAccount`"
+      },
+      "correct": "C",
+      "explanation": "The others create a resource group, set a default resource group, and sign you in."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Tailwind uses one template for dev, test and production, but each needs a different storage SKU. What should you add?",
+      "options": {
+        "A": "An output for the SKU",
+        "B": "A parameter for the SKU",
+        "C": "A hardcoded SKU per resource",
+        "D": "A new contentVersion for each SKU"
+      },
+      "correct": "B",
+      "explanation": "Parameters take values at deployment time. Outputs return values afterwards, hardcoding removes flexibility, and contentVersion only labels the template."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A template needs an administrator password as a parameter. Which parameter type should you use?",
+      "options": {
+        "A": "string",
+        "B": "object",
+        "C": "array",
+        "D": "secureString"
+      },
+      "correct": "D",
+      "explanation": "Secure types can't be read back after deployment. The other types don't protect the value."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "A template must accept several secrets together in one JSON object. Which parameter type fits?",
+      "options": {
+        "A": "object",
+        "B": "secureString",
+        "C": "array",
+        "D": "secureObject"
+      },
+      "correct": "D",
+      "explanation": "secureObject is for sensitive data in a JSON object. secureString holds a single string, and object and array aren't protected."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A parameter must accept only `Standard_LRS`, `Standard_GRS` or `Standard_ZRS`. Which property enforces this?",
+      "options": {
+        "A": "`defaultValue`",
+        "B": "`allowedValues`",
+        "C": "`metadata`",
+        "D": "`maxLength`"
+      },
+      "correct": "B",
+      "explanation": "allowedValues restricts the choices. defaultValue is only a fallback, metadata describes, and maxLength limits size."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "`storageSKU` allows only a fixed list of SKUs. Someone deploys with `storageSKU=Basic`, which isn't on the list. What happens?",
+      "options": {
+        "A": "The deployment fails validation",
+        "B": "The default SKU is used instead",
+        "C": "The nearest allowed SKU is used",
+        "D": "It deploys and shows a warning"
+      },
+      "correct": "A",
+      "explanation": "A value outside the list is rejected. The default applies only when no value is given, and Azure doesn't swap in another."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "`storageSKU` has the default value `Standard_LRS`. You deploy without giving a value for it. What is used?",
+      "options": {
+        "A": "No SKU, so the property is left blank",
+        "B": "The SKU from the previous deployment",
+        "C": "`Standard_LRS`, the default value",
+        "D": "The first SKU offered in the region"
+      },
+      "correct": "C",
+      "explanation": "The default applies when nothing is supplied. Azure doesn't leave it blank or look elsewhere."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which expression sets a resource's name from a parameter called `storageName`?",
+      "options": {
+        "A": "`\"[variables('storageName')]\"`",
+        "B": "`\"[parameters('storageName')]\"`",
+        "C": "`\"[outputs('storageName')]\"`",
+        "D": "`\"{parameters.storageName}\"`"
+      },
+      "correct": "B",
+      "explanation": "Template expressions sit in square brackets and call the parameters function. The others use the wrong function or syntax."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "After deployment, your team needs the storage account's primary endpoints returned automatically. Which section should you use?",
+      "options": {
+        "A": "parameters",
+        "B": "variables",
+        "C": "functions",
+        "D": "outputs"
+      },
+      "correct": "D",
+      "explanation": "Outputs returns values after a successful deployment. Parameters are inputs, and variables and functions simplify the template itself."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An output must show the live endpoints of a deployed storage account. Which function reads its runtime state?",
+      "options": {
+        "A": "`parameters()`",
+        "B": "`resourceGroup()`",
+        "C": "`reference()`",
+        "D": "`variables()`"
+      },
+      "correct": "C",
+      "explanation": "reference gets the resource's runtime state. The others read inputs, resource group details and values set in the template."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "A storage account must always be created in the same region as its resource group. What should `location` be?",
+      "options": {
+        "A": "`\"[resourceGroup().location]\"`",
+        "B": "`\"[reference().location]\"`",
+        "C": "`\"[subscription().region]\"`",
+        "D": "`\"resourceGroup.location\"`"
+      },
+      "correct": "A",
+      "explanation": "This reads the region from the target resource group. The others aren't the expression the module uses, and the last is plain text with no brackets."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A template defines several resources that don't depend on each other. How does Resource Manager deploy them?",
+      "options": {
+        "A": "Always one at a time, top to bottom",
+        "B": "In alphabetical order by name",
+        "C": "In the order set by contentVersion",
+        "D": "In parallel where possible"
+      },
+      "correct": "D",
+      "explanation": "Resource Manager works out the order and runs in parallel where it can. Name order and contentVersion play no part."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso's template has grown too large to manage. What does the module suggest?",
+      "options": {
+        "A": "Raise the parameter limit above 256",
+        "B": "Move every resource into outputs",
+        "C": "Split it into smaller linked templates",
+        "D": "Remove the contentVersion element"
+      },
+      "correct": "C",
+      "explanation": "Smaller templates can be linked and deployed through a main one. 256 parameters is a fixed limit, outputs can't hold resources, and contentVersion is required."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:2",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A new team has never used infrastructure as code on Azure. Which language does Microsoft recommend they start with?",
+      "options": {
+        "A": "Bicep",
+        "B": "JSON ARM templates",
+        "C": "Bash",
+        "D": "YAML"
+      },
+      "correct": "A",
+      "explanation": "The module recommends Bicep for newcomers, as it's simpler to write than JSON. Bash and YAML aren't what it recommends."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
+  },
+  {
+    "id": "a1020000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "prerequisites",
+    "topic": "Deploy Azure infrastructure by using JSON ARM templates",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want to see the output values from a deployment you ran last week. Where in the Azure portal should you look?",
+      "options": {
+        "A": "The storage account's access keys",
+        "B": "The resource group's deployment history",
+        "C": "The subscription's billing page",
+        "D": "The resource group's tags"
+      },
+      "correct": "B",
+      "explanation": "Deployment history shows each deployment with its parameters and outputs. Keys, billing and tags don't hold them."
+    },
+    "tags": [
+      "prerequisites",
+      "module:create-azure-resource-manager-template-vs-code",
+      "path:lp1",
+      "primary-path:lp1",
+      "order:2",
+      "level:1",
+      "concept:arm-templates"
+    ]
   }
 ]
