@@ -2,15 +2,20 @@ import { describe, it, expect } from 'vitest';
 import { validateItem } from '../../src/lib/admin/validators';
 
 describe('Admin item validation (feature 013, FR-007)', () => {
-  it('accepts a valid flashcard', () => {
-    const result = validateItem('flashcard', {
+  it('accepts a valid MCQ', () => {
+    const result = validateItem('mcq', {
       id: '00000000-0000-4000-8000-000000000001',
-      type: 'flashcard',
+      type: 'mcq',
       domain: 'storage',
       topic: 'blob',
       difficulty: 1,
       source: 'bank',
-      content: { front: 'q', back: 'a' },
+      content: {
+        question: 'q',
+        options: { A: 'a', B: 'b', C: 'c', D: 'd' },
+        correct: 'A',
+        explanation: 'because',
+      },
     });
     expect(result.valid).toBe(true);
   });

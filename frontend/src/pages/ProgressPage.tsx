@@ -112,7 +112,7 @@ export default function ProgressPage() {
                   {DOMAIN_LABELS[w.domain]} — {w.pct}%
                 </span>
                 <Link
-                  to={`${ROUTES.flashcards}/session?domain=${w.domain}&length=10`}
+                  to={`${ROUTES.quiz}/session?domain=${w.domain}&length=10`}
                   className="rounded-md bg-bg-elevated px-3 py-1 text-xs font-medium text-fg"
                 >
                   Review

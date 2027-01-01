@@ -21,11 +21,6 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   monitoring: 'Monitoring',
 };
 
-export interface FlashcardContent {
-  front: string;
-  back: string;
-}
-
 export interface McqContent {
   question: string;
   options: { A: string; B: string; C: string; D: string };
@@ -43,15 +38,10 @@ export interface ProductIdContent {
 
 export interface BaseQuestion {
   id: string;
-  type: 'flashcard' | 'mcq' | 'product-id';
+  type: 'mcq' | 'product-id';
   domain: Domain;
   topic: string;
   difficulty: 1 | 2 | 3;
-}
-
-export interface FlashcardQuestion extends BaseQuestion {
-  type: 'flashcard';
-  content: FlashcardContent;
 }
 
 export interface McqQuestion extends BaseQuestion {
@@ -64,4 +54,4 @@ export interface ProductIdQuestion extends BaseQuestion {
   content: ProductIdContent;
 }
 
-export type Question = FlashcardQuestion | McqQuestion | ProductIdQuestion;
+export type Question = McqQuestion | ProductIdQuestion;

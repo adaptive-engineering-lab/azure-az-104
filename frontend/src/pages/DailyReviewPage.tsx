@@ -26,7 +26,6 @@ export default function DailyReviewPage() {
   const [items, setItems] = useState<Question[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [flipped, setFlipped] = useState(false);
   const [chosen, setChosen] = useState<Letter | string | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
@@ -99,16 +98,16 @@ export default function DailyReviewPage() {
 
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
           <Link
-            to={ROUTES.flashcards}
+            to={ROUTES.quiz}
             className="flex-1 rounded-md bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-fg shadow-lg shadow-accent/20"
           >
-            Study flashcards →
+            Try a quiz →
           </Link>
           <Link
-            to={ROUTES.quiz}
+            to={ROUTES.productId}
             className="flex-1 rounded-md bg-bg px-4 py-3 text-center text-sm font-medium ring-1 ring-divider"
           >
-            Try a quiz
+            Product ID drills
           </Link>
         </div>
       </section>
@@ -124,7 +123,6 @@ export default function DailyReviewPage() {
           setExtended(true);
           setIdx(0);
           setOutcomes([]);
-          setFlipped(false);
           setShowFeedback(false);
           setChosen(null);
         }}
@@ -143,7 +141,6 @@ export default function DailyReviewPage() {
       nextReview: computeNextReview({ rating, priorTimesCorrect: priorCorrect }),
     });
     setOutcomes((o) => [...o, { questionId: item.id, rating }]);
-    setFlipped(false);
     setChosen(null);
     setShowFeedback(false);
     if (idx + 1 < items!.length) {
@@ -171,18 +168,9 @@ export default function DailyReviewPage() {
         <div className="h-full bg-accent transition-all" style={{ width: `${((idx + 1) / items.length) * 100}%` }} />
       </div>
       <p className="mb-2 text-xs uppercase tracking-wider text-fg-muted">
-        Daily review · {item.type === 'flashcard' ? 'flashcard' : item.type === 'mcq' ? 'multiple choice' : 'product ID'} · {idx + 1} / {items.length}
+        Daily review · {item.type === 'mcq' ? 'multiple choice' : 'product ID'} · {idx + 1} / {items.length}
       </p>
 
-      {item.type === 'flashcard' && (
-        <FlashcardCard
-          front={item.content.front}
-          back={item.content.back}
-          flipped={flipped}
-          onFlip={() => setFlipped(true)}
-          onRate={commit}
-        />
-      )}
       {item.type === 'mcq' && (
         <McqCard
           question={item.content.question}
@@ -211,36 +199,6 @@ export default function DailyReviewPage() {
         />
       )}
     </section>
-  );
-}
-
-function FlashcardCard({
-  front,
-  back,
-  flipped,
-  onFlip,
-  onRate,
-}: {
-  front: string;
-  back: string;
-  flipped: boolean;
-  onFlip: () => void;
-  onRate: (r: Rating) => void;
-}) {
-  return (
-    <>
-      <button type="button" onClick={onFlip} className="mb-4 block w-full rounded-lg bg-bg-elevated p-6 text-left">
-        <p className="text-xs uppercase tracking-wider text-fg-muted">{flipped ? 'Answer' : 'Question'}</p>
-        <p className="mt-2 text-lg leading-snug">{flipped ? back : front}</p>
-      </button>
-      {flipped && (
-        <div className="grid grid-cols-3 gap-2">
-          <button type="button" onClick={() => onRate('missed')} className="rounded-md bg-bg-elevated px-3 py-3 text-sm font-medium text-error">Missed</button>
-          <button type="button" onClick={() => onRate('almost')} className="rounded-md bg-bg-elevated px-3 py-3 text-sm font-medium text-warning">Almost</button>
-          <button type="button" onClick={() => onRate('correct')} className="rounded-md bg-bg-elevated px-3 py-3 text-sm font-medium text-success">Got it</button>
-        </div>
-      )}
-    </>
   );
 }
 

@@ -7,8 +7,6 @@ import { AppShell } from './components/AppShell';
 import HomePage from './pages/HomePage';
 
 const LearnIndexPage = lazy(() => import('./pages/LearnIndexPage'));
-const FlashcardSelectPage = lazy(() => import('./pages/FlashcardSelectPage'));
-const FlashcardSessionPage = lazy(() => import('./pages/FlashcardSessionPage'));
 const QuizSelectPage = lazy(() => import('./pages/QuizSelectPage'));
 const QuizSessionPage = lazy(() => import('./pages/QuizSessionPage'));
 const ProductIdPage = lazy(() => import('./pages/ProductIdPage'));
@@ -30,8 +28,6 @@ const router = createBrowserRouter([
     children: [
       { path: ROUTES.home, element: <HomePage /> },
       { path: ROUTES.learn, element: lazyPage(<LearnIndexPage />) },
-      { path: ROUTES.flashcards, element: lazyPage(<FlashcardSelectPage />) },
-      { path: `${ROUTES.flashcards}/session`, element: lazyPage(<FlashcardSessionPage />) },
       { path: ROUTES.quiz, element: lazyPage(<QuizSelectPage />) },
       { path: `${ROUTES.quiz}/session`, element: lazyPage(<QuizSessionPage />) },
       { path: ROUTES.productId, element: lazyPage(<ProductIdPage />) },
