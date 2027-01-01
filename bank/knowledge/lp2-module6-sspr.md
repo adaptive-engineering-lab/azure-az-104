@@ -1,216 +1,180 @@
-# LP2 – Module 6: Self-Service Password Reset (SSPR)
+# AZ-104 — Module 8: Microsoft Entra self-service password reset
 
-**Learning Path:** AZ-104 Manage Identities and Governance in Azure  
-**Difficulty:** 🟢 Beginner  
-**Estimated Study Time:** ~40 minutes  
-**Microsoft Learn URL:** https://learn.microsoft.com/training/modules/allow-users-reset-their-password/
+Learning path: AZ-104 identities and governance  
+Source: `allow-users-reset-their-password`, units 2 to 5  
+Format: 20 questions, A×5, B×5, C×5, D×5. One correct answer each.
 
----
+Sources:
+- [What is self-service password reset?](https://learn.microsoft.com/en-us/training/modules/allow-users-reset-their-password/2-self-service-password-reset)
+- [Implement it](https://learn.microsoft.com/en-us/training/modules/allow-users-reset-their-password/3-implement-azure-ad-self-service-password-reset)
+- [Exercise: set it up](https://learn.microsoft.com/en-us/training/modules/allow-users-reset-their-password/4-exercise-set-up-self-service-password-reset)
 
-## 📋 Module Overview
+## Questions
 
-Microsoft Entra Self-Service Password Reset (SSPR) allows users to reset their own passwords or unlock their accounts without calling the help desk. This module covers when to use SSPR, how it works, the authentication methods available, and configuration options.
+**Q1.** Contoso uses only Entra ID licences. Cloud-only users must be able to reset forgotten passwords themselves. What is the minimum edition?
 
----
+A. None needed  
+B. P2  
+C. P1  
+D. Free
 
-## 🎯 Learning Objectives
+**Q2.** A cloud-only user is signed in and wants to change a password they still remember. Which edition of Entra ID is enough?
 
-- Decide whether to implement self-service password reset
-- Implement SSPR to meet your requirements
-- Configure SSPR to customise the experience
+A. P2 with Domain Services  
+B. P1 at least  
+C. P2 at least  
+D. Free
 
----
+**Q3.** You want 20 marketing users to trial self-service password reset. How should you configure it?
 
-## 📖 Key Concepts & Detailed Notes
+A. Set it to Selected and choose their group  
+B. Set it to None and assign each a role  
+C. Set it to Selected and choose a resource group  
+D. Set it to All and email the 20 users
 
-### 1. What is SSPR and Why Use It?
+**Q4.** What is the default value of the Self-service password reset enabled property?
 
-**Problem:** Users forget passwords, passwords expire, or they get locked out. Traditional process requires calling the help desk, which is slow and costly.
+A. All  
+B. Trial  
+C. None  
+D. Selected
 
-**SSPR solution:** Users reset their own passwords through a web browser or the Windows sign-in screen — without admin involvement.
+**Q5.** The trial went well and everyone should now have self-service password reset. Which value should you choose?
 
-**Benefits:**
-- **Reduces help desk costs** — fewer password reset tickets
-- **Reduces productivity impact** — users regain access immediately
-- **Supports multiple entry points** — web browser, Windows sign-in screen
+A. None  
+B. All  
+C. Default  
+D. Selected
 
-**Where SSPR works:** Azure, Microsoft 365, and any application using Microsoft Entra ID for authentication.
+**Q6.** You require two authentication methods for a reset. When is a user counted as registered?
 
----
+A. After being added to the group  
+B. After registering one method  
+C. After first signing in  
+D. After registering two methods
 
-### 2. How SSPR Works — Step by Step
+**Q7.** You require one method for users. How many must an administrator account use to reset its password?
 
-1. **Localization** — The portal detects the browser locale and displays the SSPR page in the correct language
-2. **Verification** — The user enters their username and solves a CAPTCHA (proves they are human)
-3. **Authentication** — The user proves their identity using one or more registered authentication methods
-4. **Password reset** — The user enters and confirms a new password
-5. **Notification** — A confirmation message is sent to the user
+A. One  
+B. Two  
+C. None  
+D. Three
 
----
+**Q8.** Which method can't an administrator account use for self-service password reset?
 
-### 3. Authentication Methods for SSPR
+A. Email  
+B. Mobile phone  
+C. Authenticator app code  
+D. Security questions
 
-Azure supports **six authentication methods** for SSPR. Administrators choose which methods to enable.
+**Q9.** A user registers an email address for password reset. What must be true of that address?
 
-| Method | Registration | How Used for Reset |
-|---|---|---|
-| **Mobile app notification** | Install and register Microsoft Authenticator app | Azure sends a push notification; user approves or denies |
-| **Mobile app code** | Install and register Microsoft Authenticator app | User enters the TOTP code shown in the app |
-| **Email** | Provide external email address (not Microsoft 365 email) | Azure sends a code to the address; user enters it |
-| **Mobile phone (SMS)** | Provide mobile number | Azure sends an SMS code; user enters it |
-| **Office phone (call)** | Provide landline number | Azure makes an automated call; user presses # |
-| **Security questions** | Choose and answer predefined questions | User answers the questions correctly |
+A. It uses the tenant's default domain  
+B. It matches their sign-in name  
+C. It's outside Azure and Microsoft 365  
+D. It belongs to an administrator
 
-> ⚠️ **Phone call options are not supported in trial Entra organisations.**
+**Q10.** Why does the module advise against using the mobile phone method?
 
-#### Minimum Number of Methods
-Administrators configure the **minimum number of methods** users must register to be considered registered for SSPR:
-- **1 method** — easier for users, less secure
-- **2 methods** — recommended for better security
+A. It only works for admins  
+B. Text messages can be faked  
+C. It needs a P2 licence  
+D. It doesn't work abroad
 
-Users are **considered registered** when they've set up the minimum required number of methods.
+**Q11.** Fabrikam syncs users from on-premises AD. Passwords reset in the cloud must also change on-premises. What do you need?
 
-#### Security Recommendations for Authentication Methods
+A. Azure Policy  
+B. Company branding  
+C. A dynamic group  
+D. Password writeback
 
-| Priority | Method | Notes |
-|---|---|---|
-| ✅ Best | Mobile app notification / code | Strongest security; requires smartphone |
-| ✅ Good | Email / Office phone | Good fallback for users without smartphones |
-| ⚠️ Caution | Mobile phone (SMS) | Susceptible to SIM swapping and SMS spoofing |
-| ❌ Weakest | Security questions | Answers may be known to others; only use in combination with another method |
+**Q12.** After a merger, users sit in a separate, disconnected domain and need password writeback. Which option suits them?
 
-> 🔒 **Administrator accounts** always require **two authentication methods** regardless of the general organisation configuration. Security questions are **NOT available** for administrator accounts.
+A. Microsoft Entra registration  
+B. Microsoft Entra Domain Services  
+C. Microsoft Entra Connect cloud sync  
+D. Microsoft Entra ID Protection
 
----
+**Q13.** All administrators should be told when another administrator resets their password. Which page has this setting?
 
-### 4. SSPR Licence Requirements
-
-| Scenario | Licence Required |
-|---|---|
-| Signed-in users changing their own password | Any Entra ID edition (Free) |
-| SSPR for forgotten/expired passwords | **Entra ID P1 or P2**, or Microsoft 365 Apps for Business |
-| SSPR with **password writeback** (hybrid environments) | **Entra ID P1 or P2**, or Microsoft 365 Apps for Business |
-
-> 🔑 **Password writeback** synchronises password changes made in the cloud back to on-premises Active Directory, following the on-premises password policy.
-
----
-
-### 5. SSPR Deployment Options (Hybrid Environments)
-
-In hybrid environments (on-premises AD + Entra ID), password changes must be **written back** to the on-premises directory.
-
-Two deployment options for password writeback:
-
-| Option | Description | Best For |
-|---|---|---|
-| **Microsoft Entra Connect** | Traditional sync agent installed on-premises | Existing deployments, device sync, large groups (>50K) |
-| **Cloud Sync** | Lightweight cloud-managed agent | Multi-forest, disconnected domains, higher availability (no single point of failure) |
-
-Both options can run **side-by-side** in different domains — useful for organisations that have merged or split.
-
-> 💡 **Scenario:** Contoso has a head office using Entra Connect for sync, and a recently acquired subsidiary in a separate disconnected domain. They deploy Cloud Sync for the subsidiary's domain while keeping Entra Connect for the head office.
-
----
-
-### 6. Notifications Configuration
-
-Administrators can configure two notification options:
-
-| Option | Description |
-|---|---|
-| **Notify users on password resets** | The user receives a notification when their password is reset (alerts them if a malicious actor reset it) |
-| **Notify all admins when other admins reset their password** | All administrators are notified when any admin resets a password |
-
----
-
-### 7. Customisation Options
-
-SSPR supports customisation:
-- Add **company logo** to the sign-in/reset page
-- Add **custom help text** or **custom help URL** (link to internal IT portal)
-- On-premises **branded sign-in page** via Entra branding settings
-
----
-
-## 🧪 Scenario-Based Examples
-
-### Scenario 1: Reducing Help Desk Costs (Beginner)
-**Situation:** Fabrikam's help desk handles 200 password reset tickets per month. Each ticket costs £10 in staff time.  
-**Solution:** Implement SSPR — users reset their own passwords through the portal or Windows sign-in screen. Estimated reduction: 80%+ of password reset tickets.  
-**Key concept:** SSPR business value, help desk cost reduction.
-
-### Scenario 2: Choosing Authentication Methods (Beginner)
-**Situation:** Contoso enables SSPR and wants to choose two methods. Their workforce is mixed — some have smartphones, some only have office phones.  
-**Solution:** Enable **mobile app code** (for smartphone users) and **office phone** (for those without smartphones). Require a minimum of 1 method. Avoid security questions as the sole method.  
-**Key concept:** Authentication methods, coverage for different user types.
-
-### Scenario 3: Administrator Account SSPR (Intermediate)
-**Situation:** A Global Administrator forgets their password. They've only registered one SSPR method.  
-**Question:** Can they reset using SSPR?  
-**Answer:** No. Administrator accounts always require **two authentication methods**, regardless of the general configuration. They must use the two methods they've registered. If only one is registered, they cannot use SSPR.  
-**Key concept:** Administrator accounts require 2 methods; security questions not available for admins.
-
-### Scenario 4: Hybrid Password Writeback (Intermediate)
-**Situation:** A user resets their password via SSPR in the cloud. The next morning they try to sign in to their on-premises Windows workstation with the new password, but it fails.  
-**Question:** What is the likely cause?  
-**Answer:** **Password writeback** is not configured. The new password exists in Entra ID (cloud) but has not been written back to on-premises Active Directory. The workstation is authenticating against on-premises AD, which still has the old password.  
-**Solution:** Enable password writeback via Entra Connect or Cloud Sync.  
-**Key concept:** Password writeback, hybrid environment.
-
-### Scenario 5: SMS vs. App Recommendation (Intermediate)
-**Situation:** Contoso's CISO wants to maximise SSPR security. They ask whether SMS (mobile phone) is a good primary method.  
-**Answer:** No — SMS is susceptible to SIM swapping and SMS spoofing attacks. The recommended primary method is **mobile app notification or code** (Microsoft Authenticator). SMS should only be used as a fallback.  
-**Key concept:** Security recommendations for authentication methods.
-
----
-
-## ✅ Testable Points
-
-> 🎯 **[TESTABLE – Beginner]** SSPR for forgotten/expired passwords requires **Entra ID P1, P2, or Microsoft 365 Apps for Business** — not the Free tier.
-
-> 🎯 **[TESTABLE – Beginner]** A user is considered **registered for SSPR** when they've set up the **minimum number of required methods** (not just any one method).
-
-> 🎯 **[TESTABLE – Beginner]** SSPR supports **six authentication methods**: mobile app notification, mobile app code, email, mobile phone (SMS), office phone, security questions.
-
-> 🎯 **[TESTABLE – Beginner]** **Security questions** are the least recommended method — answers may be known to others.
-
-> 🎯 **[TESTABLE – Intermediate]** **Administrator accounts** always require **two authentication methods** for SSPR, regardless of general policy.
-
-> 🎯 **[TESTABLE – Intermediate]** **Security questions** are **NOT available** for administrator accounts.
-
-> 🎯 **[TESTABLE – Intermediate]** **Password writeback** synchronises cloud password changes to on-premises AD — requires **P1 or P2**.
-
-> 🎯 **[TESTABLE – Intermediate]** **Cloud Sync** provides higher availability than Entra Connect for writeback — no single instance dependency.
-
-> 🎯 **[TESTABLE – Intermediate]** The **"Notify users on password resets"** notification alerts the user if someone else (e.g., a malicious actor) reset their password.
-
----
-
-## 🔑 Key Terms & Definitions
-
-| Term | Definition |
-|---|---|
-| **SSPR (Self-Service Password Reset)** | Feature allowing users to reset passwords without help desk involvement |
-| **Password writeback** | Synchronisation of cloud password changes back to on-premises Active Directory |
-| **Microsoft Authenticator** | Mobile app used for MFA and SSPR authentication (notification and code methods) |
-| **Authentication method** | A way users verify their identity for SSPR (app, email, SMS, phone, security questions) |
-| **Minimum methods** | The number of authentication methods a user must register to be eligible for SSPR |
-| **Microsoft Entra Connect** | On-premises sync agent connecting AD DS to Entra ID; supports password writeback |
-| **Cloud Sync** | Lightweight cloud-managed agent for syncing AD DS to Entra ID; supports password writeback with higher availability |
-| **CAPTCHA** | Challenge response used during SSPR to verify the user is human |
-| **Notification** | Email alert sent to users or admins when a password reset occurs |
-
----
-
-## 📝 Exam Tips
-
-- **Free tier** does NOT support SSPR for forgotten passwords — requires **P1/P2** or Microsoft 365
-- **Admin accounts = always 2 methods**, no exceptions, no security questions
-- **Security questions** = weakest method; only use in combination with another method
-- **Password writeback** = essential in hybrid environments; without it, cloud resets don't affect on-premises auth
-- **Mobile app (notification/code)** = strongest methods; SMS = least recommended after security questions
-- Know the **5 SSPR steps**: Localisation → Verification → Authentication → Reset → Notification
-
----
-
-*Module notes generated from Microsoft Learn content for AZ-104 exam preparation.*
+A. Notifications  
+B. Registration  
+C. Customization  
+D. Properties
+
+**Q14.** Users should be asked to register for password reset the next time they sign in. Which page has this setting?
+
+A. Notifications  
+B. Registration  
+C. Properties  
+D. Customization
+
+**Q15.** You want the reset page to show your own help desk link. Which page has this setting?
+
+A. Registration  
+B. Customization  
+C. Notifications  
+D. Authentication methods
+
+**Q16.** Which account is best for testing your users' password reset settings?
+
+A. A standard user in the chosen group  
+B. A Global Administrator  
+C. A guest from another tenant  
+D. A standard user outside the group
+
+**Q17.** A user has forgotten their password. Which address takes them to the reset page?
+
+A. https://aka.ms/sspr  
+B. https://shell.azure.com  
+C. https://entra.microsoft.com  
+D. https://aka.ms/ssprsetup
+
+**Q18.** Why does the reset page show a CAPTCHA?
+
+A. To confirm the user's licence  
+B. To test the new password  
+C. To check that a person is using it  
+D. To choose the page's language
+
+**Q19.** An admin must set up self-service password reset. Which role does the module list as its prerequisite?
+
+A. Reports Reader  
+B. Groups Administrator  
+C. Billing Administrator  
+D. Authentication Policy Administrator
+
+**Q20.** You require just one method, and a user wants to reset with the Microsoft Authenticator app. What can they use?
+
+A. A code from the app  
+B. Neither, as the app isn't allowed  
+C. A notification from the app  
+D. Either a code or a notification
+
+## Answer key
+
+1. **C.** Resetting a forgotten password needs P1 or P2. P1 is the lower of the two.
+2. **D.** Changing a known password works on any edition. Resetting a forgotten one is what needs a paid licence.
+3. **A.** Selected limits it to members of a security group. All opens it to everyone, None turns it off, and resource groups hold Azure resources.
+4. **C.** It's off for users until you turn it on.
+5. **B.** All covers every user. Selected would still limit it to a group.
+6. **D.** Users must register at least the number of methods you require.
+7. **B.** Administrator accounts always need two methods, whatever you set for other users.
+8. **D.** Security questions are never available to administrator accounts.
+9. **C.** If you're locked out of your work account, you couldn't read a code sent there.
+10. **B.** Fraudulent SMS messages are possible. The app's notification or code is preferred as the main method.
+11. **D.** Writeback sends the new password to on-premises AD.
+12. **C.** Cloud sync handles disconnected domains and can run alongside Entra Connect. The others don't write passwords back.
+13. **A.** Notifications has options for users and for admins.
+14. **B.** Registration also sets how often users reconfirm their details.
+15. **B.** Customization takes a help desk email address or web address.
+16. **A.** Admins follow stricter rules, so they don't show what users see. Users outside the group can't use the feature.
+17. **A.** The ssprsetup address is for registering methods. The others open Cloud Shell and the admin center.
+18. **C.** It keeps bots out. The browser's settings decide the language.
+19. **D.** This role can manage the feature's settings. The others can't.
+20. **A.** With one method required, only the code works. With two required, the app can use a code or a notification. This comes from the [main docs page](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks).
+
+## Watch out
+
+- The module says Microsoft 365 Apps for business supports password writeback. The [licensing page](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-licensing) says writeback needs Entra ID P1, P2 or Microsoft 365 Business Premium.
+- The module says to switch the setting to Enabled for a full rollout. Its own list of values is None, Selected and All, so choose All.
