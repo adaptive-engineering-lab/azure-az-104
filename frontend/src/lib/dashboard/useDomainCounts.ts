@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 import { DOMAINS, type Domain } from '../questions/types';
 
-type ItemType = 'flashcard' | 'mcq' | 'product-id';
+type ItemType = 'mcq' | 'product-id';
 
 export interface DomainCounts {
   byDomain: Record<Domain, number>;
@@ -21,7 +21,6 @@ const EMPTY: Record<Domain, number> = {
 };
 
 const EMPTY_TYPES: Record<ItemType, number> = {
-  flashcard: 0,
   mcq: 0,
   'product-id': 0,
 };
