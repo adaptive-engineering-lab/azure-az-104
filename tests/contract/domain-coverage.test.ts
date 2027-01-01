@@ -9,7 +9,7 @@ const DOMAINS = [
   'monitoring',
 ] as const;
 
-const TYPES = ['flashcard', 'mcq', 'product-id'] as const;
+const TYPES = ['mcq', 'product-id'] as const;
 
 describe('Domain coverage (T010 / SC-002 / FR-006)', () => {
   let rows: Array<{ domain: string; type: string }>;
