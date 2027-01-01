@@ -1,8 +1,8 @@
 # AZ-104 Learning Game — Product Specification
 
-**Version**: 1.0  
-**Date**: 2026-05-11  
-**Status**: Draft
+**Version**: 1.1  
+**Date**: 2027-01-01  
+**Status**: Live (revised 2027-01-01: flashcard mode removed; hosting corrected to Netlify; question counts updated)
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### 1.1 Product Summary
 
-A mobile-first, gamified web application designed to help learners prepare for the **Microsoft Azure Administrator (AZ-104)** certification exam. The app combines a curated question bank with AI-generated content to deliver flashcards, multiple-choice quizzes, and product identification challenges across progressive difficulty levels.
+A mobile-first, gamified web application designed to help learners prepare for the **Microsoft Azure Administrator (AZ-104)** certification exam. The app combines a curated question bank with AI-generated content to deliver multiple-choice quizzes and product identification challenges across progressive difficulty levels.
 
 ### 1.2 Goals
 
@@ -51,7 +51,7 @@ All personas share: **mobile-first usage**, **short study sessions (5–15 min)*
 | Components | shadcn/ui | Accessible, unstyled base, full control |
 | Routing | React Router v6 | SPA navigation between game modes |
 | State | Zustand | Lightweight global state (session, progress) |
-| Animations | Framer Motion | Flashcard flips, transitions, score reveals |
+| Animations | Framer Motion | Transitions, score reveals |
 
 ### 3.2 Backend / API
 
@@ -74,10 +74,10 @@ The production runtime makes **no** outbound calls to any AI provider. Claude is
 
 | Concern | Choice |
 |---|---|
-| Hosting | Vercel (or Azure Static Web Apps) |
-| CI/CD | GitHub Actions → auto-deploy on merge to main |
-| Environment | `.env` for API keys, Vercel env vars in production |
-| Monitoring | Vercel Analytics + Supabase logs |
+| Hosting | Netlify (static SPA) |
+| CI/CD | Netlify auto-deploys on merge to `main` via the Netlify GitHub App; GitHub Actions run CI only (Lighthouse gate, data-layer schema/seed tests) |
+| Environment | `.env` for local keys; Netlify environment variables in production |
+| Monitoring | Supabase logs; Netlify deploy logs |
 
 ---
 
@@ -86,7 +86,6 @@ The production runtime makes **no** outbound calls to any AI provider. Claude is
 ```
 /                        → Home / Dashboard
 /learn                   → Mode selector
-/learn/flashcards        → Flashcard session
 /learn/quiz              → MCQ quiz session
 /learn/product-id        → Product identification challenge
 /progress                → Stats, streaks, weak areas
@@ -120,47 +119,7 @@ The production runtime makes **no** outbound calls to any AI provider. Claude is
 
 ## 6. Game Modes
 
-### 6.1 Flashcards
-
-**Purpose**: Build vocabulary and concept recall.
-
-**Flow**:
-1. User selects a topic (or "random mix")
-2. Card appears showing **Term / Concept** on front
-3. User taps to flip → reveals **Definition / Explanation**
-4. User self-rates: `Got it ✓` / `Almost` / `Missed ✗`
-5. Rating feeds spaced repetition queue
-6. Session ends after N cards (user-configurable: 10, 20, 30)
-
-**Card Data Fields**:
-```json
-{
-  "id": "uuid",
-  "type": "flashcard",
-  "domain": "networking",
-  "topic": "NSG",
-  "front": "What is a Network Security Group?",
-  "back": "A set of security rules that allow or deny inbound/outbound traffic to Azure resources...",
-  "difficulty": 1,
-  "tags": ["networking", "security", "level-1"],
-  "source": "bank | ai-generated"
-}
-```
-
-**Content Sourcing**:
-- All flashcards are pre-authored and seeded into Supabase
-- When a user exhausts the bank for a topic, the app cycles back through spaced-repetition cards rather than generating new ones at runtime
-- The maintainer uses Claude offline (see §7) to grow the bank between releases
-
-**UX Notes**:
-- Swipe left = Missed, swipe right = Got it (mobile gesture)
-- Progress bar across top showing cards remaining
-- Flip animation (Y-axis card flip)
-- Streak counter visible during session
-
----
-
-### 6.2 Multiple Choice Quiz (MCQ)
+### 6.1 Multiple Choice Quiz (MCQ)
 
 **Purpose**: Simulate exam conditions, test applied knowledge.
 
@@ -209,7 +168,7 @@ The production runtime makes **no** outbound calls to any AI provider. Claude is
 
 ---
 
-### 6.3 Product Identification
+### 6.2 Product Identification
 
 **Purpose**: Build visual/name recognition of Azure services — critical for real exam scenarios.
 
@@ -257,7 +216,7 @@ never calls an AI API. This section describes the authoring workflow.
 
 | Use Case | Output |
 |---|---|
-| Draft new flashcards for an under-served topic | Batch of 5–10 JSON flashcard items |
+| Draft new Product-ID entries for an under-served service area | Batch of 5–10 JSON product-id items |
 | Draft new MCQs with options + explanations | Batch of 5–10 JSON MCQ items |
 | Rewrite an explanation that learners flagged as unclear | Replacement explanation text |
 | Suggest "common confusions" for a Product-ID entry | List of 2–3 confusable services |
@@ -287,7 +246,7 @@ never calls an AI API. This section describes the authoring workflow.
 -- Question bank
 questions (
   id uuid PRIMARY KEY,
-  type text,           -- 'flashcard' | 'mcq' | 'product-id'
+  type text,           -- 'mcq' | 'product-id'
   domain text,
   topic text,
   difficulty int,      -- 1 (easy) to 3 (hard)
@@ -360,8 +319,7 @@ Uses a simplified **SM-2 algorithm**:
 | Screen | Key Elements |
 |---|---|
 | **Home / Dashboard** | Daily streak, XP bar, "Continue", due-for-review count, quick-start buttons |
-| **Mode Selector** | Three large cards (Flashcards / Quiz / Product ID) with topic filter |
-| **Flashcard Session** | Full-screen card, flip animation, self-rating buttons, progress bar |
+| **Mode Selector** | Two large cards (Quiz / Product ID) with topic filter |
 | **Quiz Session** | Question + 4 tappable options, timer ring, explanation panel |
 | **Product ID** | Icon/name/description display, 4 category options or match grid |
 | **Results Screen** | Score, domain breakdown, XP earned, "Review Missed" CTA |
@@ -371,9 +329,6 @@ Uses a simplified **SM-2 algorithm**:
 
 | Gesture | Action |
 |---|---|
-| Swipe right | Flashcard: "Got it" |
-| Swipe left | Flashcard: "Missed" |
-| Tap card | Flip flashcard |
 | Tap option | Select MCQ answer |
 | Swipe up | Next question (after answering) |
 
@@ -394,16 +349,16 @@ Uses a simplified **SM-2 algorithm**:
 
 ## 12. Question Bank Seed Plan
 
-Initial bank targets **200 questions** across all domains:
+The live bank holds **89 questions** across all domains (flashcards were removed — see §6):
 
-| Domain | Flashcards | MCQ | Product ID |
+| Domain | MCQ | Product ID | Total |
 |---|---|---|---|
-| Identity & Governance | 15 | 20 | 10 |
-| Storage | 10 | 15 | 8 |
-| Compute | 15 | 20 | 12 |
-| Networking | 15 | 20 | 10 |
-| Monitoring | 10 | 15 | 5 |
-| **Total** | **65** | **90** | **45** |
+| Identity & Governance | 5 | 13 | 18 |
+| Storage | 10 | 7 | 17 |
+| Compute | 5 | 11 | 16 |
+| Networking | 5 | 18 | 23 |
+| Monitoring | 5 | 10 | 15 |
+| **Total** | **30** | **59** | **89** |
 
 Questions sourced from:
 - Official Microsoft Learn AZ-104 study guide
@@ -417,7 +372,6 @@ Questions sourced from:
 ### Phase 1 — Foundation (Weeks 1–2)
 - [ ] Supabase schema + seed 50 questions
 - [ ] React app scaffold with routing
-- [ ] Flashcard mode (static, no AI)
 - [ ] Basic MCQ mode (static, no timer)
 - [ ] Supabase Auth (email login)
 
@@ -466,7 +420,7 @@ Resolved 2026-05-11. Each item below was an open question in earlier drafts.
 
 4. **Localization**: **English only for v1.** No i18n framework wired up; strings live inline. Revisit post-launch.
 
-5. **Accessibility**: **WCAG 2.1 AA on core flows.** "Core" = flashcards, MCQ quiz, product-ID, sign-in, and the guest-to-account migration. Settings, progress dashboard, and any admin/Pro-only screens are best-effort. Keyboard equivalents for every gesture are mandatory across the whole app (already in §10). Lighthouse Accessibility ≥ 90 (constitution Principle V) is the numerical gate.
+5. **Accessibility**: **WCAG 2.1 AA on core flows.** "Core" = MCQ quiz, product-ID, sign-in, and the guest-to-account migration. Settings, progress dashboard, and any admin/Pro-only screens are best-effort. Keyboard equivalents for every gesture are mandatory across the whole app (already in §10). Lighthouse Accessibility ≥ 90 (constitution Principle V) is the numerical gate.
 
 ---
 
