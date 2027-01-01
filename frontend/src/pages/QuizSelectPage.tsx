@@ -3,9 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../lib/routes';
 import { useModules } from '../lib/questions/useModules';
 
-const COUNTS = [5, 10, 20] as const;
-const DIFFS = [1, 2, 3] as const;
-
 export default function QuizSelectPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -13,9 +10,6 @@ export default function QuizSelectPage() {
 
   // null = "All modules". A module's `topic` is its Microsoft Learn title.
   const [topic, setTopic] = useState<string | null>(null);
-  const [difficulty, setDifficulty] = useState<1 | 2 | 3>(2);
-  const [count, setCount] = useState<5 | 10 | 20>(10);
-  const [timer, setTimer] = useState(false);
 
   // Honor a deep link (?topic=…) once the modules have loaded.
   useEffect(() => {
@@ -26,25 +20,19 @@ export default function QuizSelectPage() {
   const selected = useMemo(() => modules.find((m) => m.topic === topic) ?? null, [modules, topic]);
   const allCount = useMemo(() => modules.reduce((n, m) => n + m.count, 0), [modules]);
   const poolSize = topic === null ? allCount : selected?.count ?? 0;
-  const willDeliver = Math.min(poolSize, count);
 
   function start() {
-    const p = new URLSearchParams({
-      difficulty: String(difficulty),
-      count: String(count),
-      timer: timer ? '1' : '0',
-    });
+    const p = new URLSearchParams();
     if (topic) p.set('topic', topic);
-    navigate(`${ROUTES.quiz}/session?${p.toString()}`);
+    const qs = p.toString();
+    navigate(`${ROUTES.quiz}/session${qs ? `?${qs}` : ''}`);
   }
 
   return (
     <section className="mx-auto w-full max-w-2xl">
       <header className="mb-6">
         <h1 className="text-2xl font-bold">Quiz</h1>
-        <p className="mt-1 text-fg-muted">
-          Pick a Microsoft Learn module — or all of them — then your settings.
-        </p>
+        <p className="mt-1 text-fg-muted">Pick a Microsoft Learn module — or all of them — to start.</p>
       </header>
 
       <Fieldset legend="Module">
@@ -75,43 +63,11 @@ export default function QuizSelectPage() {
         )}
       </Fieldset>
 
-      <Fieldset legend="Difficulty">
-        <div className="flex gap-2">
-          {DIFFS.map((d) => (
-            <Pill key={d} active={difficulty === d} onClick={() => setDifficulty(d)}>
-              {d === 1 ? 'Easy' : d === 2 ? 'Medium' : 'Hard'}
-            </Pill>
-          ))}
-        </div>
-      </Fieldset>
-
-      <Fieldset legend="Number of questions">
-        <div className="flex gap-2">
-          {COUNTS.map((n) => (
-            <Pill key={n} active={count === n} onClick={() => setCount(n)}>
-              {n}
-            </Pill>
-          ))}
-        </div>
-      </Fieldset>
-
-      <Fieldset legend="Timer (45s per question)">
-        <label className="flex items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={timer}
-            onChange={(e) => setTimer(e.target.checked)}
-            className="h-4 w-4 accent-accent"
-          />
-          <span>Enable timer (AZ-104 exam pace)</span>
-        </label>
-      </Fieldset>
-
       {!loading && !error && (
         <p className="mt-4 text-xs text-fg-muted">
           {poolSize === 0
             ? `No MCQs available for ${topic ?? 'any module'} yet.`
-            : `${poolSize} MCQ${poolSize === 1 ? '' : 's'} in ${topic ?? 'all modules'}. Difficulty is a preference — adjacent levels fill any gap.`}
+            : `${poolSize} MCQ${poolSize === 1 ? '' : 's'} in ${topic ?? 'all modules'}.`}
         </p>
       )}
 
@@ -121,7 +77,7 @@ export default function QuizSelectPage() {
         disabled={poolSize === 0}
         className="mt-4 w-full rounded-md bg-accent px-4 py-3 text-base font-semibold text-accent-fg disabled:opacity-50"
       >
-        {willDeliver < count ? `Start quiz (${willDeliver} questions)` : 'Start quiz'}
+        Start quiz
       </button>
     </section>
   );
@@ -133,30 +89,6 @@ function Fieldset({ legend, children }: { legend: string; children: React.ReactN
       <legend className="px-1 text-sm font-semibold text-fg-muted">{legend}</legend>
       <div className="mt-2">{children}</div>
     </fieldset>
-  );
-}
-
-function Pill({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={[
-        'flex-1 rounded-md px-3 py-2 text-sm font-medium',
-        active ? 'bg-accent text-accent-fg' : 'bg-bg text-fg',
-      ].join(' ')}
-    >
-      {children}
-    </button>
   );
 }
 
