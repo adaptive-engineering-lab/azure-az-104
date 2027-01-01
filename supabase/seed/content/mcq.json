@@ -3,7 +3,7 @@
     "id": "a2000000-cc00-4000-8000-000000000001",
     "type": "mcq",
     "domain": "identity-governance",
-    "topic": "rbac",
+    "topic": "Secure your Azure resources with Azure role-based access control (Azure RBAC)",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -16,13 +16,22 @@
       },
       "correct": "B",
       "explanation": "Contributor has full management permissions on resources but cannot assign roles. Owner includes Contributor plus role-assignment rights. User Access Administrator can manage access but not the resources themselves. Reader has read-only access."
-    }
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:2",
+      "concept:rbac"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000002",
     "type": "mcq",
     "domain": "identity-governance",
-    "topic": "conditional-access",
+    "topic": "Create, configure, and manage identities",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -35,13 +44,22 @@
       },
       "correct": "A",
       "explanation": "Conditional Access policies are the modern, granular control for sign-in requirements. A named location defines trusted IP ranges; the policy grants access unconditionally inside and requires MFA outside. Per-user MFA always requires MFA regardless of location. Azure Policy governs resource configuration, not sign-in. NSGs do not affect Entra ID authentication."
-    }
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:2",
+      "concept:conditional-access"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000003",
     "type": "mcq",
     "domain": "identity-governance",
-    "topic": "management-groups",
+    "topic": "Describe the core architectural components of Azure",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -54,13 +72,22 @@
       },
       "correct": "B",
       "explanation": "Management groups let you apply policies and RBAC across many subscriptions at once. Assigning at the tenant root group propagates the policy to every subscription beneath it. Per-subscription assignment is tedious and drifts over time. Resource-group scope is too narrow. RBAC roles do not contain policies."
-    }
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:2",
+      "concept:management-groups"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000004",
     "type": "mcq",
     "domain": "identity-governance",
-    "topic": "resource-locks",
+    "topic": "Describe the core architectural components of Azure",
     "difficulty": 1,
     "source": "bank",
     "content": {
@@ -73,13 +100,22 @@
       },
       "correct": "A",
       "explanation": "CanNotDelete blocks delete operations but permits reads and updates. ReadOnly blocks both deletes and modifications. 'NotDelete' and 'Restricted' are not valid Azure lock levels."
-    }
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:resource-locks"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000005",
     "type": "mcq",
     "domain": "identity-governance",
-    "topic": "groups",
+    "topic": "Create, configure, and manage identities",
     "difficulty": 3,
     "source": "bank",
     "content": {
@@ -92,13 +128,22 @@
       },
       "correct": "C",
       "explanation": "Dynamic User membership uses rules over user properties to auto-populate the group. 'Assigned' requires manual additions. Microsoft 365 groups also support dynamic membership but are designed for collaboration (mailbox, SharePoint site) — for RBAC and Conditional Access scoping a security group is the correct type."
-    }
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:3",
+      "concept:groups"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000006",
     "type": "mcq",
     "domain": "storage",
-    "topic": "blob-tiers",
+    "topic": "Configure Azure Blob Storage",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -111,13 +156,22 @@
       },
       "correct": "A",
       "explanation": "Cool tier requires a 30-day minimum storage duration; moving or deleting earlier incurs a pro-rated early-deletion charge. Archive's minimum is 180 days. Hot has no minimum. The 90-day figure is not an Azure Blob tier minimum."
-    }
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:2",
+      "concept:blob-tiers"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000007",
     "type": "mcq",
     "domain": "storage",
-    "topic": "azure-files",
+    "topic": "Configure Azure Files",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -130,13 +184,22 @@
       },
       "correct": "C",
       "explanation": "Azure Files supports SMB 2.1/3.0+ across all tiers and NFS 4.1 on premium file shares. Linux can mount either, though NFS requires the premium tier and a private endpoint or service-endpoint-secured VNet. iSCSI is not an Azure Files protocol."
-    }
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:2",
+      "concept:azure-files"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000008",
     "type": "mcq",
     "domain": "storage",
-    "topic": "lifecycle",
+    "topic": "Configure Azure Blob Storage",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -149,13 +212,22 @@
       },
       "correct": "B",
       "explanation": "Lifecycle management policies on the storage account define rules that tier or delete blobs based on age or last-access time — exactly the built-in feature for this scenario. The other options would work but are unnecessary complexity when a first-party feature exists."
-    }
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:2",
+      "concept:lifecycle"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000009",
     "type": "mcq",
     "domain": "storage",
-    "topic": "sas-tokens",
+    "topic": "Configure Azure Storage security",
     "difficulty": 3,
     "source": "bank",
     "content": {
@@ -168,13 +240,22 @@
       },
       "correct": "C",
       "explanation": "A Service SAS that references a stored access policy can be revoked by deleting or modifying the policy on the container. Ad-hoc SAS (no policy) and account SAS can only be revoked by rotating the account key. User Delegation SAS can be revoked by revoking the user-delegation key, but it's signed with Entra ID credentials and requires that authentication path."
-    }
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:3",
+      "concept:sas-tokens"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000a",
     "type": "mcq",
     "domain": "storage",
-    "topic": "redundancy",
+    "topic": "Configure storage accounts",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -187,13 +268,22 @@
       },
       "correct": "A",
       "explanation": "GRS replicates asynchronously to a paired secondary region but the secondary is not accessible to the application unless you fail over. To read from the secondary during normal operations you need RA-GRS (Read-Access GRS), which exposes a separate endpoint."
-    }
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:2",
+      "concept:redundancy"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000b",
     "type": "mcq",
     "domain": "compute",
-    "topic": "vm-sku",
+    "topic": "Introduction to Azure virtual machines",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -206,13 +296,22 @@
       },
       "correct": "C",
       "explanation": "Resizing a VM to a different size within the same series or a compatible family requires a restart but preserves the managed OS and data disks. Ephemeral OS disks are an exception — they're recreated from the image — so applications using them must tolerate that. The D-series resize is supported."
-    }
+    },
+    "tags": [
+      "compute",
+      "module:intro-to-azure-virtual-machines",
+      "path:lp4",
+      "primary-path:lp4",
+      "order:13",
+      "level:2",
+      "concept:vm-sku"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000c",
     "type": "mcq",
     "domain": "compute",
-    "topic": "scale-sets",
+    "topic": "Configure virtual machine availability",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -225,13 +324,22 @@
       },
       "correct": "A",
       "explanation": "Manual scaling sets a fixed instance count; changing the count immediately provisions or deprovisions instances to match. Autoscale is a different scaling mode entirely (rule-based). Existing instances are not recreated by a count change."
-    }
+    },
+    "tags": [
+      "compute",
+      "module:configure-virtual-machine-availability",
+      "path:lp4",
+      "primary-path:lp4",
+      "order:14",
+      "level:2",
+      "concept:scale-sets"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000d",
     "type": "mcq",
     "domain": "compute",
-    "topic": "app-service",
+    "topic": "Configure Azure App Service",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -244,13 +352,22 @@
       },
       "correct": "C",
       "explanation": "Deployment slots are available starting from the Standard tier (5 slots), and increase in higher tiers (Premium V2: 20 slots, Premium V3: 20). Free and Basic do not support slots."
-    }
+    },
+    "tags": [
+      "compute",
+      "module:configure-azure-app-services",
+      "path:lp4",
+      "primary-path:lp4",
+      "order:16",
+      "level:2",
+      "concept:app-service"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000e",
     "type": "mcq",
     "domain": "compute",
-    "topic": "containers",
+    "topic": "Configure Azure Container Instances",
     "difficulty": 3,
     "source": "bank",
     "content": {
@@ -263,13 +380,22 @@
       },
       "correct": "B",
       "explanation": "ACI gives per-second-billed serverless containers with no orchestrator to manage — ideal for batch jobs, build agents, or burst workloads. AKS is appropriate when you need orchestration (deployments, services, ingress), multi-pod scaling, or a Kubernetes API surface for your team's tooling."
-    }
+    },
+    "tags": [
+      "compute",
+      "module:configure-azure-container-instances",
+      "path:lp4",
+      "primary-path:lp4",
+      "order:17",
+      "level:3",
+      "concept:containers"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-00000000000f",
     "type": "mcq",
     "domain": "compute",
-    "topic": "availability",
+    "topic": "Configure virtual machine availability",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -282,13 +408,22 @@
       },
       "correct": "C",
       "explanation": "Availability Sets distribute VMs across fault domains (different racks, network, and power) and update domains (different maintenance batches) within a single datacenter. They do not span zones or regions. Identical hardware is neither guaranteed nor relevant to the high-availability guarantee."
-    }
+    },
+    "tags": [
+      "compute",
+      "module:configure-virtual-machine-availability",
+      "path:lp4",
+      "primary-path:lp4",
+      "order:14",
+      "level:2",
+      "concept:availability"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000010",
     "type": "mcq",
     "domain": "networking",
-    "topic": "nsg",
+    "topic": "Configure network security groups",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -301,13 +436,22 @@
       },
       "correct": "B",
       "explanation": "NSG rules are evaluated in priority order, lowest number first. The first matching rule is applied and evaluation stops. Rule 100 matches and allows the packet; Rule 200 is never evaluated. To get the deny behavior, the deny rule must have a priority lower than 100."
-    }
+    },
+    "tags": [
+      "networking",
+      "module:configure-network-security-groups",
+      "path:lp5",
+      "primary-path:lp5",
+      "order:19",
+      "level:2",
+      "concept:nsg"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000011",
     "type": "mcq",
     "domain": "networking",
-    "topic": "bastion",
+    "topic": "Configure virtual networks",
     "difficulty": 1,
     "source": "bank",
     "content": {
@@ -320,13 +464,22 @@
       },
       "correct": "B",
       "explanation": "Azure Bastion provides RDP/SSH connectivity from the Azure portal over TLS, removing the need to expose VMs via public IPs or open inbound 3389/22. Just-in-time access (B in option D) is a Defender for Cloud feature, complementary to Bastion."
-    }
+    },
+    "tags": [
+      "networking",
+      "module:configure-virtual-networks",
+      "path:lp5",
+      "primary-path:lp5",
+      "order:18",
+      "level:1",
+      "concept:bastion"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000012",
     "type": "mcq",
     "domain": "networking",
-    "topic": "load-balancer",
+    "topic": "Introduction to Azure Load Balancer",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -339,13 +492,22 @@
       },
       "correct": "B",
       "explanation": "Application Gateway is a regional Layer-7 load balancer with URL path-based routing — exactly the scenario. Azure Load Balancer operates at Layer 4 (TCP/UDP) and cannot inspect URLs. Front Door is global and also Layer 7 but is typically used for multi-region web traffic. Traffic Manager is DNS-based and does not perform path routing."
-    }
+    },
+    "tags": [
+      "networking",
+      "module:intro-to-azure-load-balancer",
+      "path:lp5",
+      "primary-path:lp5",
+      "order:23",
+      "level:2",
+      "concept:load-balancer"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000013",
     "type": "mcq",
     "domain": "networking",
-    "topic": "private-endpoint",
+    "topic": "Configure virtual networks",
     "difficulty": 3,
     "source": "bank",
     "content": {
@@ -358,13 +520,22 @@
       },
       "correct": "B",
       "explanation": "A Private Endpoint creates a private IP, but the storage account's public FQDN still resolves to a public IP by default. You link a Private DNS zone (privatelink.blob.core.windows.net) to the VNet so the FQDN resolves to the private IP. Disabling the public endpoint is good security practice but not required for the private IP to be used by clients that resolve the FQDN to it."
-    }
+    },
+    "tags": [
+      "networking",
+      "module:configure-virtual-networks",
+      "path:lp5",
+      "primary-path:lp5",
+      "order:18",
+      "level:3",
+      "concept:private-endpoint"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000014",
     "type": "mcq",
     "domain": "networking",
-    "topic": "vpn-gateway",
+    "topic": "Configure Azure Virtual Network peering",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -377,13 +548,22 @@
       },
       "correct": "B",
       "explanation": "VpnGw1 (and higher) supports BGP and active-active configurations. The Basic SKU does not support BGP, active-active, or zone redundancy. VpnGw1AZ also works but isn't the *minimum* — it adds zone redundancy on top of VpnGw1's feature set. 'Standard' is a legacy SKU name no longer in standard naming."
-    }
+    },
+    "tags": [
+      "networking",
+      "module:configure-vnet-peering",
+      "path:lp5",
+      "primary-path:lp5",
+      "order:21",
+      "level:2",
+      "concept:vpn-gateway"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000015",
     "type": "mcq",
     "domain": "monitoring",
-    "topic": "log-analytics",
+    "topic": "Monitor your Azure virtual machines with Azure Monitor",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -396,13 +576,22 @@
       },
       "correct": "A",
       "explanation": "Diagnostic settings route platform logs and metrics from a resource to one or more destinations: a Log Analytics workspace, an Event Hub, or a Storage Account. Application Insights is for application-layer telemetry. Action groups are notification targets for alerts. Metrics export refers to a different mechanism (Azure Data Explorer)."
-    }
+    },
+    "tags": [
+      "monitoring",
+      "module:monitor-azure-vm-using-diagnostic-data",
+      "path:lp6",
+      "primary-path:lp6",
+      "order:28",
+      "level:2",
+      "concept:log-analytics"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000016",
     "type": "mcq",
     "domain": "monitoring",
-    "topic": "alerts",
+    "topic": "Monitor your Azure virtual machines with Azure Monitor",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -415,13 +604,22 @@
       },
       "correct": "B",
       "explanation": "Log alerts run a saved KQL query on a schedule and fire when results match the criteria. Action groups support webhooks (including Teams) and many other notification types. Metric alerts work over numeric metric streams, not log queries. Activity Log alerts fire on subscription-level events. A custom Function is unnecessary work."
-    }
+    },
+    "tags": [
+      "monitoring",
+      "module:monitor-azure-vm-using-diagnostic-data",
+      "path:lp6",
+      "primary-path:lp6",
+      "order:28",
+      "level:2",
+      "concept:alerts"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000017",
     "type": "mcq",
     "domain": "monitoring",
-    "topic": "backup",
+    "topic": "Introduction to Azure Backup",
     "difficulty": 2,
     "source": "bank",
     "content": {
@@ -434,13 +632,22 @@
       },
       "correct": "C",
       "explanation": "Standard Azure VM backup policies support daily and weekly schedules — once per day is the maximum. The enhanced backup policy (introduced for Trusted Launch VMs and others) supports multiple snapshots per day, but the question specifies standard."
-    }
+    },
+    "tags": [
+      "monitoring",
+      "module:intro-to-azure-backup",
+      "path:lp6",
+      "primary-path:lp6",
+      "order:26",
+      "level:2",
+      "concept:backup"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000018",
     "type": "mcq",
     "domain": "monitoring",
-    "topic": "metrics",
+    "topic": "Monitor your Azure virtual machines with Azure Monitor",
     "difficulty": 1,
     "source": "bank",
     "content": {
@@ -453,13 +660,22 @@
       },
       "correct": "C",
       "explanation": "Platform metrics are retained for 93 days at no extra cost. To retain them longer or perform complex analysis, export them to a Log Analytics workspace, Event Hub, or Storage Account via a diagnostic setting."
-    }
+    },
+    "tags": [
+      "monitoring",
+      "module:monitor-azure-vm-using-diagnostic-data",
+      "path:lp6",
+      "primary-path:lp6",
+      "order:28",
+      "level:1",
+      "concept:metrics"
+    ]
   },
   {
     "id": "a2000000-cc00-4000-8000-000000000019",
     "type": "mcq",
     "domain": "monitoring",
-    "topic": "site-recovery",
+    "topic": "Protect your virtual machines by using Azure Backup",
     "difficulty": 3,
     "source": "bank",
     "content": {
@@ -472,13 +688,22 @@
       },
       "correct": "B",
       "explanation": "ASR uses near-continuous replication with a typical RPO of approximately 30 seconds to a few minutes depending on workload and disk-change rate. Zero RPO requires synchronous replication, which ASR does not perform across regions. Hour or day RPOs are characteristic of backup, not DR replication."
-    }
+    },
+    "tags": [
+      "monitoring",
+      "module:protect-virtual-machines-with-azure-backup",
+      "path:lp6",
+      "primary-path:lp6",
+      "order:27",
+      "level:3",
+      "concept:site-recovery"
+    ]
   },
   {
     "id": "a2000050-bb00-4000-8000-000000000001",
     "type": "mcq",
     "domain": "storage",
-    "topic": "redundancy",
+    "topic": "Configure storage accounts",
     "difficulty": 2,
     "source": "ai-generated",
     "content": {
@@ -493,13 +718,22 @@
       "explanation": "RA-GZRS combines ZRS in the primary region (3 availability zones — survives a datacenter outage) with asynchronous geo-replication to a secondary region that is always readable without a Microsoft-initiated failover. GRS would protect against region loss but requires Microsoft to fail over before the secondary becomes readable; ZRS only covers zone failures within a single region."
     },
     "reviewer_id": "LA",
-    "reviewed_at": "2026-05-14T16:06:18Z"
+    "reviewed_at": "2026-05-14T16:06:18Z",
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:2",
+      "concept:redundancy"
+    ]
   },
   {
     "id": "a2000050-bb00-4000-8000-000000000002",
     "type": "mcq",
     "domain": "storage",
-    "topic": "blob-tiers",
+    "topic": "Configure Azure Blob Storage",
     "difficulty": 2,
     "source": "ai-generated",
     "content": {
@@ -514,13 +748,22 @@
       "explanation": "Cold tier targets data stored for at least 90 days with millisecond retrieval latency at a lower storage rate than Cool. Archive is even cheaper but is offline — retrieval takes hours of rehydration — which would fail the 'minutes' requirement. Hot and Cool both cost more to store the data."
     },
     "reviewer_id": "LA",
-    "reviewed_at": "2026-05-14T16:06:18Z"
+    "reviewed_at": "2026-05-14T16:06:18Z",
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:2",
+      "concept:blob-tiers"
+    ]
   },
   {
     "id": "a2000050-bb00-4000-8000-000000000003",
     "type": "mcq",
     "domain": "storage",
-    "topic": "sas-tokens",
+    "topic": "Configure Azure Storage security",
     "difficulty": 3,
     "source": "ai-generated",
     "content": {
@@ -535,13 +778,22 @@
       "explanation": "A user delegation SAS is signed with Entra ID credentials instead of the storage account key, so the key is never exposed. It is also scoped to Blob Storage, which is exactly what the partner needs. Account and Service SAS both require the account key to sign; anonymous public access removes authorization entirely and violates the read-only-for-one-partner intent."
     },
     "reviewer_id": "LA",
-    "reviewed_at": "2026-05-14T16:06:18Z"
+    "reviewed_at": "2026-05-14T16:06:18Z",
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:3",
+      "concept:sas-tokens"
+    ]
   },
   {
     "id": "a2000050-bb00-4000-8000-000000000004",
     "type": "mcq",
     "domain": "storage",
-    "topic": "lifecycle",
+    "topic": "Configure Azure Blob Storage",
     "difficulty": 2,
     "source": "ai-generated",
     "content": {
@@ -556,13 +808,22 @@
       "explanation": "Lifecycle policies are if/then rules keyed off blob age (days since last modified or accessed), evaluated periodically by the platform — not in real time. They transition between access tiers or delete within a single storage account; cross-account movement is handled by object replication. They apply to block blobs (and append blobs for delete), not page blobs."
     },
     "reviewer_id": "LA",
-    "reviewed_at": "2026-05-14T16:06:18Z"
+    "reviewed_at": "2026-05-14T16:06:18Z",
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:2",
+      "concept:lifecycle"
+    ]
   },
   {
     "id": "a2000050-bb00-4000-8000-000000000005",
     "type": "mcq",
     "domain": "storage",
-    "topic": "azure-files",
+    "topic": "Configure Azure Files",
     "difficulty": 2,
     "source": "ai-generated",
     "content": {
@@ -577,6 +838,15 @@
       "explanation": "Azure Files exposes fully managed SMB shares, and Azure File Sync caches frequently used files on a local Windows Server while keeping the cloud share authoritative. Blob Storage is object storage and does not natively expose SMB. Data Lake Gen2 targets analytics workloads over HDFS/REST, not SMB. NetApp Files supports SMB but is enterprise-grade and overshoots the simple lift-and-cache scenario described."
     },
     "reviewer_id": "LA",
-    "reviewed_at": "2026-05-14T16:06:18Z"
+    "reviewed_at": "2026-05-14T16:06:18Z",
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:2",
+      "concept:azure-files"
+    ]
   }
 ]
