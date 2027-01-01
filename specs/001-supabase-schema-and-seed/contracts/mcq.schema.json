@@ -58,7 +58,8 @@
         "storage",
         "compute",
         "networking",
-        "monitoring"
+        "monitoring",
+        "prerequisites"
       ]
     },
     "source": { "enum": ["bank", "ai-generated"] }
