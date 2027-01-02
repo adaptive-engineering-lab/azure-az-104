@@ -4478,5 +4478,2245 @@
       "level:1",
       "concept:sspr"
     ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso stores test data that it can easily recreate. It wants the lowest-cost redundancy. Which option fits?",
+      "options": {
+        "A": "ZRS",
+        "B": "LRS",
+        "C": "GZRS",
+        "D": "GRS"
+      },
+      "correct": "B",
+      "explanation": "LRS is the cheapest and keeps its copies in one location. The others cost more because they protect against bigger failures."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:2",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Data must stay in one region and remain available if an availability zone fails. Which option fits?",
+      "options": {
+        "A": "RA-GRS",
+        "B": "LRS",
+        "C": "GRS",
+        "D": "ZRS"
+      },
+      "correct": "D",
+      "explanation": "ZRS copies data across zones in one region. LRS doesn't protect against a zone failure, and GRS and RA-GRS copy data to a second region."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app must read from the secondary region at any time, even with no failover. Zone redundancy isn't needed. What is the cheapest fit?",
+      "options": {
+        "A": "RA-GRS",
+        "B": "ZRS",
+        "C": "RA-GZRS",
+        "D": "GRS"
+      },
+      "correct": "A",
+      "explanation": "The RA prefix means you can read from the secondary. GRS needs a failover first, ZRS has no secondary region, and RA-GZRS adds zone redundancy you don't need."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam needs protection from both a zone failure and a regional outage, plus read access to the secondary region. Which option fits?",
+      "options": {
+        "A": "RA-GRS",
+        "B": "ZRS",
+        "C": "RA-GZRS",
+        "D": "GZRS"
+      },
+      "correct": "C",
+      "explanation": "GZRS covers zones and regions, and RA adds read access to the secondary."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:2",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How does GRS copy data to the secondary region?",
+      "options": {
+        "A": "Once a day",
+        "B": "Synchronously",
+        "C": "Only during a failover",
+        "D": "Asynchronously"
+      },
+      "correct": "D",
+      "explanation": "The write finishes in the primary region first and is copied afterwards, so the secondary can be slightly behind."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An account uses GRS and no failover has happened. Can an app read data from the secondary region?",
+      "options": {
+        "A": "Yes, with the secondary access key",
+        "B": "Yes, at any time",
+        "C": "Yes, but only blobs",
+        "D": "No, not until a failover"
+      },
+      "correct": "D",
+      "explanation": "Plain GRS keeps the secondary closed until a failover. The secondary access key has nothing to do with the secondary region."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "With GZRS, which redundancy is used inside the secondary region?",
+      "options": {
+        "A": "ZRS",
+        "B": "GRS",
+        "C": "LRS",
+        "D": "None"
+      },
+      "correct": "C",
+      "explanation": "The primary uses zone redundancy. In the secondary region, data is always kept with LRS."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which storage account name is valid?",
+      "options": {
+        "A": "cd",
+        "B": "contosodata01",
+        "C": "contoso_data",
+        "D": "Contoso-Data-01"
+      },
+      "correct": "B",
+      "explanation": "Names are 3 to 24 characters, with lowercase letters and numbers only. The others use capitals, hyphens or underscores, or are too short."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You have a Standard storage account and now need Premium performance. What should you do?",
+      "options": {
+        "A": "Create a Premium account and copy the data",
+        "B": "Change the performance tier in Configuration",
+        "C": "Switch the access tier to Hot",
+        "D": "Change the redundancy to ZRS"
+      },
+      "correct": "A",
+      "explanation": "You can't convert Standard to Premium or back. Access tier and redundancy are different settings."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Linux servers need to mount an Azure file share over NFS. Which account type should you create?",
+      "options": {
+        "A": "Premium page blobs",
+        "B": "Premium block blobs",
+        "C": "Premium file shares",
+        "D": "Standard general-purpose v2"
+      },
+      "correct": "C",
+      "explanation": "The module recommends premium file shares when you need NFS. The blob account types don't hold file shares."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app handles many small objects and needs consistently low latency for block blobs. Which account type fits?",
+      "options": {
+        "A": "Premium file shares",
+        "B": "Premium page blobs",
+        "C": "Standard general-purpose v2",
+        "D": "Premium block blobs"
+      },
+      "correct": "D",
+      "explanation": "Premium block blob accounts use SSDs and suit high transaction rates. Page blobs are for disks."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which redundancy options do Premium storage accounts support?",
+      "options": {
+        "A": "LRS and ZRS",
+        "B": "GRS and GZRS",
+        "C": "All of them",
+        "D": "LRS and GRS"
+      },
+      "correct": "A",
+      "explanation": "Premium accounts stay within one region, so the geo-redundant options aren't offered."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Northwind still has a general-purpose v1 account. What does Microsoft recommend?",
+      "options": {
+        "A": "Upgrade it in place to v2",
+        "B": "Delete it and restore a backup",
+        "C": "Convert it to Premium",
+        "D": "Leave it, as v1 is newer"
+      },
+      "correct": "A",
+      "explanation": "Legacy accounts can be upgraded in place to general-purpose v2."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:2",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "After each photo upload, a message must wait until a function can make a thumbnail. Which service holds the messages?",
+      "options": {
+        "A": "Table Storage",
+        "B": "Queue Storage",
+        "C": "Blob Storage",
+        "D": "Azure Files"
+      },
+      "correct": "B",
+      "explanation": "Queues hold messages for later processing. The photos themselves would go in Blob Storage."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app needs a low-cost store for structured data with keys and attributes but no fixed schema. Which service fits?",
+      "options": {
+        "A": "Azure Files",
+        "B": "Queue Storage",
+        "C": "Table Storage",
+        "D": "Blob Storage"
+      },
+      "correct": "C",
+      "explanation": "Table Storage is a schemaless key and attribute store."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "The account is contosodata, the container is images and the blob is logo.png. Which address is correct?",
+      "options": {
+        "A": "blob.core.windows.net/contosodata/images/logo.png",
+        "B": "contosodata.blob.core.windows.net/images/logo.png",
+        "C": "images.blob.core.windows.net/contosodata/logo.png",
+        "D": "contosodata.file.core.windows.net/images/logo.png"
+      },
+      "correct": "B",
+      "explanation": "The account name comes first, then the blob service, then container and blob. The `file` address is for Azure Files."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Users should reach blobs at blobs.contoso.com. Which DNS record maps the subdomain to the storage account?",
+      "options": {
+        "A": "A",
+        "B": "MX",
+        "C": "CNAME",
+        "D": "TXT"
+      },
+      "correct": "C",
+      "explanation": "A CNAME points one name at another, here the account's blob endpoint."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "VMs must reach a storage account through a private IP address in their own virtual network. What should you create?",
+      "options": {
+        "A": "A service endpoint",
+        "B": "A public IP rule",
+        "C": "A custom domain",
+        "D": "A private endpoint"
+      },
+      "correct": "D",
+      "explanation": "Private endpoints bring the service into your network with a private IP. Service endpoints still use the storage account's public endpoint."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You've added a private endpoint. The storage account must now be reachable only that way. What else should you do?",
+      "options": {
+        "A": "Disable public network access",
+        "B": "Turn on RA-GRS",
+        "C": "Regenerate the access keys",
+        "D": "Add a service endpoint"
+      },
+      "correct": "A",
+      "explanation": "A private endpoint doesn't close the public one by itself."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3010000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure storage accounts",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A partner wants to send files to Blob Storage over SFTP. Which feature must the storage account have?",
+      "options": {
+        "A": "A premium file share",
+        "B": "Hierarchical namespace",
+        "C": "A private endpoint",
+        "D": "Zone-redundant storage"
+      },
+      "correct": "B",
+      "explanation": "SFTP for Blob Storage needs a hierarchical namespace."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-accounts",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:9",
+      "level:1",
+      "concept:storage-accounts"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which blob container name is valid?",
+      "options": {
+        "A": "web-images-01",
+        "B": "-webimages",
+        "C": "Web-Images",
+        "D": "wi"
+      },
+      "correct": "A",
+      "explanation": "Names are 3 to 63 characters, use lowercase letters, numbers and hyphens, and start with a letter or number."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Anonymous visitors must be able to read blobs and list everything in the container. Which access level should you set?",
+      "options": {
+        "A": "Blob",
+        "B": "Account",
+        "C": "Container",
+        "D": "Private"
+      },
+      "correct": "C",
+      "explanation": "Container allows read and list. Blob allows reading only, Private allows neither, and Account isn't an access level."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A container's access level is Blob, but anonymous users are still refused. What is the most likely cause?",
+      "options": {
+        "A": "The container name has a hyphen in it",
+        "B": "The blobs are in the Cool tier",
+        "C": "Anonymous access is disabled on the account",
+        "D": "Blob versioning is enabled on the account"
+      },
+      "correct": "C",
+      "explanation": "The account setting overrides the container. Tiers, hyphens and versioning don't block anonymous reads."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You create a container and change no settings. Who can read its blobs anonymously?",
+      "options": {
+        "A": "Anyone using HTTPS",
+        "B": "No one",
+        "C": "Anyone in the same region",
+        "D": "Anyone with the address"
+      },
+      "correct": "B",
+      "explanation": "Containers are private by default."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app keeps adding lines to the end of a log file. Which blob type fits best?",
+      "options": {
+        "A": "Append blob",
+        "B": "Block blob",
+        "C": "Archive blob",
+        "D": "Page blob"
+      },
+      "correct": "A",
+      "explanation": "Append blobs are built for adding data to the end. Archive is a tier, not a blob type."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which blob type suits frequent random reads and writes, such as virtual machine disks?",
+      "options": {
+        "A": "Page blob",
+        "B": "Append blob",
+        "C": "Block blob",
+        "D": "Cold blob"
+      },
+      "correct": "A",
+      "explanation": "Page blobs suit random access. Cold is a tier, not a blob type."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You uploaded a file as a block blob, but it should be a page blob. What should you do?",
+      "options": {
+        "A": "Change its tier to Hot",
+        "B": "Move it to another container",
+        "C": "Change its type in Properties",
+        "D": "Upload it again as a page blob"
+      },
+      "correct": "D",
+      "explanation": "A blob's type can't be changed after it's created."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Data is rarely read but must open immediately when needed. It will be kept for 45 days. Which tier fits best?",
+      "options": {
+        "A": "Archive",
+        "B": "Cool",
+        "C": "Hot",
+        "D": "Cold"
+      },
+      "correct": "B",
+      "explanation": "Cool has a 30-day minimum and opens at once. Cold expects 90 days, Archive takes hours, and Hot costs more to store."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What is the minimum storage period for the Cold tier before early deletion charges stop applying?",
+      "options": {
+        "A": "180 days",
+        "B": "90 days",
+        "C": "60 days",
+        "D": "30 days"
+      },
+      "correct": "B",
+      "explanation": "Cool is 30 days, Cold is 90 and Archive is 180."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Legal records must be kept for seven years at the lowest storage cost. Waiting hours to read them is fine. Which tier fits?",
+      "options": {
+        "A": "Hot",
+        "B": "Cool",
+        "C": "Cold",
+        "D": "Archive"
+      },
+      "correct": "D",
+      "explanation": "Archive is the cheapest to store but is offline, so reading takes hours."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You delete a blob after it has spent 60 days in the Archive tier. What happens?",
+      "options": {
+        "A": "Nothing extra is charged",
+        "B": "The blob moves to the Cool tier",
+        "C": "The delete request is refused",
+        "D": "You pay an early deletion charge"
+      },
+      "correct": "D",
+      "explanation": "Archive expects 180 days. You can delete sooner, but you pay for it."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app must read a blob that is in the Archive tier. What has to happen first?",
+      "options": {
+        "A": "The blob is rehydrated to an online tier",
+        "B": "The storage account is switched to Premium",
+        "C": "The container is made public",
+        "D": "A snapshot of the blob is taken"
+      },
+      "correct": "A",
+      "explanation": "Archived blobs are offline. Move or copy them to Hot, Cool or Cold first."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A 5 GB archived blob is needed urgently. Which rehydration priority should you choose?",
+      "options": {
+        "A": "High",
+        "B": "Standard",
+        "C": "Immediate",
+        "D": "Low"
+      },
+      "correct": "A",
+      "explanation": "High priority can finish within an hour for blobs under 10 GB. Standard can take up to 15 hours, and the other two don't exist."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Blobs should move to the Cool tier automatically 30 days after they were last changed. What should you configure?",
+      "options": {
+        "A": "A resource lock",
+        "B": "An object replication policy",
+        "C": "A lifecycle management rule",
+        "D": "A stored access policy"
+      },
+      "correct": "C",
+      "explanation": "Lifecycle rules move or delete blobs by age. The others copy blobs, control SAS access and prevent deletion."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which change can a lifecycle management policy NOT make?",
+      "options": {
+        "A": "Move a blob from Hot to Cool",
+        "B": "Move a blob from Cool to Archive",
+        "C": "Move a blob from Archive to Hot",
+        "D": "Delete an old blob snapshot"
+      },
+      "correct": "C",
+      "explanation": "Lifecycle policies can't rehydrate archived blobs. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which feature must be enabled on both the source and destination accounts for object replication?",
+      "options": {
+        "A": "Change feed",
+        "B": "Blob versioning",
+        "C": "Soft delete",
+        "D": "Static website"
+      },
+      "correct": "B",
+      "explanation": "Versioning is needed on both sides. Change feed is needed only on the source."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Versioning is on for both accounts. Which other feature does object replication need on the source account?",
+      "options": {
+        "A": "Anonymous access",
+        "B": "Azure File Sync",
+        "C": "Change feed",
+        "D": "Static website"
+      },
+      "correct": "C",
+      "explanation": "Object replication reads the source's change feed. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A source container has object replication set up. Which item is NOT copied to the destination?",
+      "options": {
+        "A": "Blob versions",
+        "B": "Blob snapshots",
+        "C": "Blob metadata",
+        "D": "Blob content"
+      },
+      "correct": "B",
+      "explanation": "Content, metadata and versions are copied. Snapshots aren't."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A storage account uses ZRS. Which blob tier can't it use?",
+      "options": {
+        "A": "Hot",
+        "B": "Cool",
+        "C": "Cold",
+        "D": "Archive"
+      },
+      "correct": "D",
+      "explanation": "Archive works with LRS, GRS and RA-GRS only. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:1",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3020000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Blob Storage",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Tailwind must move a very large on-premises dataset to Blob Storage, but its internet link is too slow. What should it use?",
+      "options": {
+        "A": "Azure Storage Explorer",
+        "B": "The Azure portal",
+        "C": "AzCopy",
+        "D": "Azure Data Box Disk"
+      },
+      "correct": "D",
+      "explanation": "Microsoft sends disks, you fill them and post them back. The others all upload over your internet link."
+    },
+    "tags": [
+      "storage",
+      "module:configure-blob-storage",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:10",
+      "level:2",
+      "concept:blob-storage"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You need a SAS secured with Microsoft Entra credentials, not the account key. Which type should you create?",
+      "options": {
+        "A": "Service SAS",
+        "B": "Anonymous SAS",
+        "C": "Account SAS",
+        "D": "User delegation SAS"
+      },
+      "correct": "D",
+      "explanation": "Only the user delegation SAS uses Entra credentials. Service and account SAS are signed with the account key, and there's no anonymous SAS."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "One SAS must give access to both Blob Storage and Queue Storage in the same account. Which type fits?",
+      "options": {
+        "A": "Account SAS",
+        "B": "Stored access policy",
+        "C": "Service SAS",
+        "D": "User delegation SAS"
+      },
+      "correct": "A",
+      "explanation": "An account SAS can cover several services. A service SAS covers one, and a stored access policy isn't a SAS."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want to be able to cancel a service SAS later without regenerating the account keys. What should you use?",
+      "options": {
+        "A": "A stored access policy",
+        "B": "A lifecycle rule",
+        "C": "A private endpoint",
+        "D": "An IP address range"
+      },
+      "correct": "A",
+      "explanation": "Change or delete the policy and every SAS tied to it is affected. The others don't cancel a SAS."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which type of SAS can be linked to a stored access policy?",
+      "options": {
+        "A": "User delegation SAS",
+        "B": "Account SAS",
+        "C": "Service SAS",
+        "D": "All three types"
+      },
+      "correct": "C",
+      "explanation": "Only a service SAS supports stored access policies. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A SAS token contains `sp=r`. What does this part control?",
+      "options": {
+        "A": "The service version",
+        "B": "The protocol allowed",
+        "C": "The permissions granted",
+        "D": "The start time"
+      },
+      "correct": "C",
+      "explanation": "`sp` is permissions, and `r` means read. Start time is `st`, protocol is `spr` and version is `sv`."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which SAS parameter sets when the token stops working?",
+      "options": {
+        "A": "`se`",
+        "B": "`sv`",
+        "C": "`st`",
+        "D": "`sr`"
+      },
+      "correct": "A",
+      "explanation": "`se` is the expiry time. `st` is the start, `sr` is the resource and `sv` is the version."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A SAS must work only from the office's public IP range. Which parameter should you set?",
+      "options": {
+        "A": "`sig`",
+        "B": "`ss`",
+        "C": "`spr`",
+        "D": "`sip`"
+      },
+      "correct": "D",
+      "explanation": "`sip` is the IP range. `spr` is the protocol, `sig` is the signature and `ss` is the service."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What does `spr=https` do in a SAS token?",
+      "options": {
+        "A": "Encrypts the blob twice",
+        "B": "Accepts HTTPS requests only",
+        "C": "Limits access to one region",
+        "D": "Renews the token daily"
+      },
+      "correct": "B",
+      "explanation": "It sets the allowed protocol, which helps stop a token being intercepted."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Clients sometimes get errors in the first few minutes of a new SAS. Its start time is set to now. What is the best fix?",
+      "options": {
+        "A": "Change the SAS to an account SAS",
+        "B": "Set the start time 15 minutes later",
+        "C": "Regenerate both account keys",
+        "D": "Set the start time 15 minutes earlier"
+      },
+      "correct": "D",
+      "explanation": "Clocks on different machines differ slightly. Start in the past, or leave the start time out."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You must send a one-off SAS that isn't linked to a stored access policy. How do you limit the damage if it leaks?",
+      "options": {
+        "A": "Send it over HTTP",
+        "B": "Give it a short expiry time",
+        "C": "Give it full permissions",
+        "D": "Leave the expiry far in the future"
+      },
+      "correct": "B",
+      "explanation": "A short life limits how long an attacker can use it. Grant only the permissions needed, and always use HTTPS."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which encryption does Azure Storage use for data at rest?",
+      "options": {
+        "A": "256-bit AES",
+        "B": "512-bit RSA",
+        "C": "128-bit DES",
+        "D": "TLS 1.2"
+      },
+      "correct": "A",
+      "explanation": "Data at rest uses 256-bit AES. TLS protects data while it's moving."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A developer asks you to turn off encryption at rest on a storage account to speed it up. What is true?",
+      "options": {
+        "A": "It can't be turned off",
+        "B": "It needs a Premium account",
+        "C": "It can be turned off per container",
+        "D": "It needs the Owner role"
+      },
+      "correct": "A",
+      "explanation": "Encryption at rest is always on, and it doesn't slow the account down."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Company policy says stored data must be encrypted twice, with two different keys. What should you enable?",
+      "options": {
+        "A": "Customer-managed keys",
+        "B": "Blob versioning",
+        "C": "Infrastructure encryption",
+        "D": "Secure transfer required"
+      },
+      "correct": "C",
+      "explanation": "Infrastructure encryption adds a second layer. Customer-managed keys change who controls the key, not the number of layers."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A storage account must refuse any request that isn't over a secure connection. Which setting should you enable?",
+      "options": {
+        "A": "Blob anonymous access",
+        "B": "Secure transfer required",
+        "C": "Infrastructure encryption",
+        "D": "Hierarchical namespace"
+      },
+      "correct": "B",
+      "explanation": "It rejects insecure requests. Infrastructure encryption is about data at rest."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam must create, rotate and disable its own storage encryption keys. What should it use?",
+      "options": {
+        "A": "Platform-managed keys",
+        "B": "A shared access signature",
+        "C": "Customer-managed keys",
+        "D": "Storage account access keys"
+      },
+      "correct": "C",
+      "explanation": "Customer-managed keys put you in control. Azure looks after platform-managed keys, and access keys and SAS grant access rather than encrypt."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:2",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A storage account uses a customer-managed key in Azure Key Vault. What does it use to sign in to the vault?",
+      "options": {
+        "A": "A SAS token",
+        "B": "An account access key",
+        "C": "A guest user account",
+        "D": "A managed identity"
+      },
+      "correct": "D",
+      "explanation": "The managed identity is given permission to use the key. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which two settings must a key vault have before it can hold customer-managed keys for Azure Storage?",
+      "options": {
+        "A": "Anonymous access and HTTPS",
+        "B": "Versioning and change feed",
+        "C": "Geo-redundancy and soft delete",
+        "D": "Soft delete and purge protection"
+      },
+      "correct": "D",
+      "explanation": "They stop the key being lost for good. This comes from the [main docs page](https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "All requests to a storage account must be authorised through Microsoft Entra ID. What should you do?",
+      "options": {
+        "A": "Regenerate both access keys",
+        "B": "Disable Shared Key access",
+        "C": "Enable anonymous access",
+        "D": "Create a new account SAS"
+      },
+      "correct": "B",
+      "explanation": "Turning off Shared Key stops account keys being used. New keys or an account SAS would still rely on them."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Uploaded blobs must be scanned for malware automatically. Which service should you enable?",
+      "options": {
+        "A": "Azure Policy",
+        "B": "Microsoft Defender for Storage",
+        "C": "Storage Insights",
+        "D": "Storage Analytics"
+      },
+      "correct": "B",
+      "explanation": "Defender for Storage looks for active threats. Storage Insights and Storage Analytics monitor and log."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3030000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Storage security",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Why does each storage account have two access keys?",
+      "options": {
+        "A": "So each region has its own key",
+        "B": "So one can read and the other can write",
+        "C": "So you can replace one while using the other",
+        "D": "So one encrypts and the other decrypts"
+      },
+      "correct": "C",
+      "explanation": "Move your apps to one key, then regenerate the other. Both keys give full access."
+    },
+    "tags": [
+      "storage",
+      "module:configure-storage-security",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:11",
+      "level:1",
+      "concept:storage-security"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An on-premises app saves files to a mapped network drive. It must move to Azure with minimal changes. Which service fits?",
+      "options": {
+        "A": "Blob Storage",
+        "B": "Queue Storage",
+        "C": "Azure Files",
+        "D": "Table Storage"
+      },
+      "correct": "C",
+      "explanation": "Azure Files gives you a normal file share. The app would need rewriting to use the others."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Staff can't mount an Azure file share over SMB from the office. Which outbound port should you check first?",
+      "options": {
+        "A": "22",
+        "B": "443",
+        "C": "445",
+        "D": "3389"
+      },
+      "correct": "C",
+      "explanation": "SMB uses port 445, and many internet providers block it. 22 is SSH, 443 is HTTPS and 3389 is Remote Desktop."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Windows servers need SMB and Linux servers need NFS. How should you set up Azure Files?",
+      "options": {
+        "A": "Use a blob container for the Linux servers",
+        "B": "Create separate SMB and NFS shares",
+        "C": "Use one NFS share for everyone",
+        "D": "Enable both protocols on one share"
+      },
+      "correct": "B",
+      "explanation": "One share can't use both protocols. Both shares can live in the same storage account."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which storage account type holds premium file shares?",
+      "options": {
+        "A": "Premium page blobs",
+        "B": "BlobStorage",
+        "C": "General-purpose v2",
+        "D": "FileStorage"
+      },
+      "correct": "D",
+      "explanation": "Premium shares use FileStorage accounts. Standard shares use general-purpose v2."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How are premium file shares billed?",
+      "options": {
+        "A": "By the number of files",
+        "B": "Only by the data you read",
+        "C": "By the number of users",
+        "D": "By the capacity you provision"
+      },
+      "correct": "D",
+      "explanation": "You pay for what you reserve. The standard tiers in the module are pay-as-you-go."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A file share will be used as a low-cost online archive. Which tier fits?",
+      "options": {
+        "A": "Premium",
+        "B": "Cool",
+        "C": "Hot",
+        "D": "Transaction optimized"
+      },
+      "correct": "B",
+      "explanation": "Cool is the cheapest to store and stays online. Premium and transaction optimized are for busy workloads."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Staff sign in with on-premises AD DS accounts and need access to an SMB share. Each person should have only the access they need. What should you use?",
+      "options": {
+        "A": "Identity-based authentication",
+        "B": "Anonymous public access",
+        "C": "The storage account access key",
+        "D": "One SAS token for everyone"
+      },
+      "correct": "A",
+      "explanation": "It lets you give permissions to each person through Azure RBAC roles. A shared key or token can't do that."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Why shouldn't you give users the storage account key to reach a file share?",
+      "options": {
+        "A": "It works only with NFS",
+        "B": "It expires after a day",
+        "C": "It can't open large files",
+        "D": "It gives full control"
+      },
+      "correct": "D",
+      "explanation": "The key skips the normal access restrictions, so anyone who has it can do anything."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What is the maximum number of snapshots for one Azure file share?",
+      "options": {
+        "A": "200",
+        "B": "100",
+        "C": "50",
+        "D": "365"
+      },
+      "correct": "A",
+      "explanation": "At 200 you must delete an old one before taking another. 365 is the longest soft delete period in days."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You have 10 incremental snapshots of a share and only need to restore the latest state. Which snapshots must you keep?",
+      "options": {
+        "A": "All 10",
+        "B": "Only the first",
+        "C": "The first and the last",
+        "D": "Only the most recent"
+      },
+      "correct": "D",
+      "explanation": "Snapshots save just the changes, but the latest one has all you need to restore."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A file share has 12 snapshots. You try to delete the share and keep the snapshots. What happens?",
+      "options": {
+        "A": "The snapshots stay for 180 days",
+        "B": "The snapshots move to Blob Storage",
+        "C": "The snapshots become new shares",
+        "D": "The snapshots are deleted too"
+      },
+      "correct": "D",
+      "explanation": "Snapshots belong to the share and can't outlive it."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "One spreadsheet in a file share was overwritten this morning. The share itself is fine. How do you get the old version back?",
+      "options": {
+        "A": "Change the share's access tier",
+        "B": "Restore it from a share snapshot",
+        "C": "Regenerate the access keys",
+        "D": "Undelete it with share soft delete"
+      },
+      "correct": "B",
+      "explanation": "Snapshots can restore a single file. Soft delete for Azure Files brings back whole shares."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Someone deleted an entire file share yesterday. Soft delete was on with a 14-day retention period. What should you do?",
+      "options": {
+        "A": "Create a snapshot of the share",
+        "B": "Wait for Azure File Sync to rebuild it",
+        "C": "Undelete the share",
+        "D": "Ask for a storage failover"
+      },
+      "correct": "C",
+      "explanation": "The share can be recovered until the retention period ends. You can't take a snapshot of a deleted share."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Where do you turn on soft delete for Azure file shares?",
+      "options": {
+        "A": "On the storage account",
+        "B": "On the subscription",
+        "C": "On each folder",
+        "D": "On each file"
+      },
+      "correct": "A",
+      "explanation": "It's an account-level setting and applies to all file shares in that account."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which retention period can you set for file share soft delete?",
+      "options": {
+        "A": "1 to 30 days",
+        "B": "1 to 365 days",
+        "C": "7 to 90 days",
+        "D": "30 to 180 days"
+      },
+      "correct": "B",
+      "explanation": "The range is 1 to 365 days."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Branch servers are running out of disk space. Recently used files should stay local and older ones should move to Azure Files. What should you enable?",
+      "options": {
+        "A": "The Cool tier on the file share",
+        "B": "Zone-redundant storage",
+        "C": "Cloud tiering in Azure File Sync",
+        "D": "Soft delete on the file share"
+      },
+      "correct": "C",
+      "explanation": "Cloud tiering keeps recently used files on the server. The others don't free up local disk space."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "In Azure File Sync, what is a cloud endpoint?",
+      "options": {
+        "A": "An Azure file share",
+        "B": "The File Sync agent",
+        "C": "A blob container",
+        "D": "A folder on a Windows server"
+      },
+      "correct": "A",
+      "explanation": "The cloud side is the Azure file share. A folder on a registered server is a server endpoint."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How many cloud endpoints can one sync group have?",
+      "options": {
+        "A": "1",
+        "B": "100",
+        "C": "50",
+        "D": "2"
+      },
+      "correct": "A",
+      "explanation": "Each sync group has a single cloud endpoint. It can have up to 50 server endpoints."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You're adding a Windows Server to Azure File Sync. What must you install on it?",
+      "options": {
+        "A": "Microsoft Entra Connect",
+        "B": "The Azure File Sync agent",
+        "C": "Azure Storage Explorer",
+        "D": "AzCopy"
+      },
+      "correct": "B",
+      "explanation": "The agent handles the syncing. Storage Explorer and AzCopy copy files by hand, and Entra Connect syncs identities."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
+  },
+  {
+    "id": "a3040000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "storage",
+    "topic": "Configure Azure Files",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which file system must a server endpoint's volume use?",
+      "options": {
+        "A": "ReFS",
+        "B": "FAT32",
+        "C": "NTFS",
+        "D": "exFAT"
+      },
+      "correct": "C",
+      "explanation": "Azure File Sync supports NTFS volumes only."
+    },
+    "tags": [
+      "storage",
+      "module:configure-azure-files-file-sync",
+      "path:lp3",
+      "primary-path:lp3",
+      "order:12",
+      "level:1",
+      "concept:azure-files"
+    ]
   }
 ]
