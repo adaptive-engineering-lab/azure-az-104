@@ -11,6 +11,7 @@ const QuizSelectPage = lazy(() => import('./pages/QuizSelectPage'));
 const QuizSessionPage = lazy(() => import('./pages/QuizSessionPage'));
 const ProductIdPage = lazy(() => import('./pages/ProductIdPage'));
 const ProgressPage = lazy(() => import('./pages/ProgressPage'));
+const HistoryPage = lazy(() => import('./pages/HistoryPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const SignInPage = lazy(() => import('./pages/SignInPage'));
 const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
       { path: `${ROUTES.quiz}/session`, element: lazyPage(<QuizSessionPage />) },
       { path: ROUTES.productId, element: lazyPage(<ProductIdPage />) },
       { path: ROUTES.progress, element: lazyPage(<ProgressPage />) },
+      { path: ROUTES.history, element: lazyPage(<HistoryPage />) },
       { path: ROUTES.settings, element: lazyPage(<SettingsPage />) },
       { path: ROUTES.signIn, element: lazyPage(<SignInPage />) },
       { path: ROUTES.authCallback, element: lazyPage(<AuthCallbackPage />) },

@@ -6,6 +6,7 @@ import type { McqQuestion, Domain } from '../lib/questions/types';
 import { useAppStore } from '../lib/store';
 import { computeNextReview } from '../lib/spacing';
 import { ROUTES } from '../lib/routes';
+import { useAuth } from '../lib/auth/AuthProvider';
 
 const OPTIONS = ['A', 'B', 'C', 'D'] as const;
 type Letter = (typeof OPTIONS)[number];
@@ -45,6 +46,7 @@ export default function QuizSessionPage() {
   const recordSession = useAppStore((s) => s.recordSession);
   const addXp = useAppStore((s) => s.addXp);
   const bumpStreak = useAppStore((s) => s.bumpStreakIfDue);
+  const { user } = useAuth();
 
   useEffect(() => {
     let cancelled = false;
@@ -139,10 +141,19 @@ export default function QuizSessionPage() {
     } else {
       // Finish session
       const correctCount = answers.filter((a) => a.chosen === a.correct).length;
-      const scorePct = Math.round((correctCount / questions!.length) * 100);
+      const questionCount = questions!.length;
+      const scorePct = Math.round((correctCount / questionCount) * 100);
       const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
       addXp(correctCount * 10 + 50);
-      recordSession({ mode: 'mcq', topic: topic ?? domain, scorePct, durationSeconds });
+      recordSession({
+        mode: 'mcq',
+        topic: topic ?? domain,
+        scorePct,
+        durationSeconds,
+        questionCount,
+        correctCount,
+        ownerId: user?.id ?? null,
+      });
       bumpStreak();
       setIdx(idx + 1);
     }

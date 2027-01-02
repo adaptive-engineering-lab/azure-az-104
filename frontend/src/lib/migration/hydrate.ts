@@ -23,6 +23,8 @@ interface SessionRow {
   mode: SessionMode;
   topic: string | null;
   score_pct: number | null;
+  question_count: number | null;
+  correct_count: number | null;
   duration_seconds: number | null;
   completed_at: string;
 }
@@ -38,7 +40,7 @@ export async function hydrateStoreFromServer(
       .eq('user_id', userId),
     client
       .from('sessions')
-      .select('id, mode, topic, score_pct, duration_seconds, completed_at')
+      .select('id, mode, topic, score_pct, question_count, correct_count, duration_seconds, completed_at')
       .eq('user_id', userId)
       .order('completed_at', { ascending: false })
       .limit(SESSIONS_CAP),
@@ -64,11 +66,13 @@ export async function hydrateStoreFromServer(
     mode: r.mode,
     topic: r.topic,
     scorePct: r.score_pct,
+    questionCount: r.question_count ?? null,
+    correctCount: r.correct_count ?? null,
     durationSeconds: r.duration_seconds,
     completedAt: r.completed_at,
   }));
 
-  useAppStore.getState().hydrateFromServer({ progress, sessions, profile });
+  useAppStore.getState().hydrateFromServer({ userId, progress, sessions, profile });
 
   return { progressCount: Object.keys(progress).length, sessionCount: sessions.length };
 }

@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../supabase';
 import { useAppStore } from '../store';
 import { pushProfileToServer } from '../migration/syncProfile';
+import { startAttemptSync } from '../history/sync';
 
 interface AuthContextValue {
   user: User | null;
@@ -57,6 +58,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (timer) clearTimeout(timer);
       unsub();
     };
+  }, [session?.user?.id]);
+
+  // Push finished quizzes to the account in the background (idempotent, with
+  // retry/backoff); pending attempts live in the persisted store until saved.
+  useEffect(() => {
+    const userId = session?.user?.id;
+    if (!userId) return;
+    return startAttemptSync(userId);
   }, [session?.user?.id]);
 
   const value: AuthContextValue = {
