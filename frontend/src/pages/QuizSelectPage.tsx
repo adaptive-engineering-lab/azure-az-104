@@ -2,6 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../lib/routes';
 import { useModules } from '../lib/questions/useModules';
+import { useAuth } from '../lib/auth/AuthProvider';
+import { useQuizSummaries } from '../lib/history/useQuizSummaries';
+import { summaryKey } from '../lib/history/rules';
+import type { QuizAttemptSummary } from '../lib/history/types';
+import { AttemptCountBadge } from '../components/history/AttemptCountBadge';
 
 // A quiz across "All modules" is capped to a mixed set of this length;
 // a single module delivers all of its questions. "Quick 5" runs a short set.
@@ -12,6 +17,9 @@ export default function QuizSelectPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { modules, loading, error } = useModules('mcq');
+  const { user } = useAuth();
+  // Attempt counts per quiz for the signed-in learner; empty for guests.
+  const { summaries } = useQuizSummaries(user?.id);
 
   // null = "All modules". A module's `topic` is its Microsoft Learn title.
   const [topic, setTopic] = useState<string | null>(null);
@@ -80,7 +88,12 @@ export default function QuizSelectPage() {
           <p className="text-sm text-fg-muted">No MCQ modules available yet.</p>
         ) : (
           <div className="space-y-1">
-            <ModulePill active={topic === null} onClick={() => setTopic(null)} count={allCount}>
+            <ModulePill
+              active={topic === null}
+              onClick={() => setTopic(null)}
+              count={allCount}
+              summary={summaries.get(summaryKey(null))}
+            >
               All modules
             </ModulePill>
             {topic === null && actions}
@@ -91,7 +104,12 @@ export default function QuizSelectPage() {
                     {m.pathTitle}
                   </h3>
                 )}
-                <ModulePill active={topic === m.topic} onClick={() => setTopic(m.topic)} count={m.count}>
+                <ModulePill
+                  active={topic === m.topic}
+                  onClick={() => setTopic(m.topic)}
+                  count={m.count}
+                  summary={summaries.get(summaryKey(m.topic))}
+                >
                   {m.topic}
                 </ModulePill>
                 {topic === m.topic && actions}
@@ -117,11 +135,13 @@ function ModulePill({
   active,
   onClick,
   count,
+  summary,
   children,
 }: {
   active: boolean;
   onClick: () => void;
   count: number;
+  summary?: QuizAttemptSummary;
   children: React.ReactNode;
 }) {
   return (
@@ -134,7 +154,10 @@ function ModulePill({
         active ? 'bg-accent text-accent-fg' : 'bg-bg text-fg',
       ].join(' ')}
     >
-      <span className="flex-1">{children}</span>
+      <span className="flex-1">
+        <span className="block">{children}</span>
+        <AttemptCountBadge summary={summary} />
+      </span>
       <span className={`text-xs ${active ? 'text-accent-fg/80' : 'text-fg-muted'}`}>{count}</span>
     </button>
   );
