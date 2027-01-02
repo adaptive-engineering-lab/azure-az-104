@@ -25,7 +25,9 @@ export default function QuizSessionPage() {
   const topic = params.get('topic');
   const domain = params.get('domain') as Domain | null;
   const difficulty = (Number(params.get('difficulty') ?? 2) as 1 | 2 | 3);
-  const count = Number(params.get('count') ?? 10);
+  // No `count` param (the module picker's normal path) means "all questions in
+  // the module". An explicit count — e.g. from a future deep link — is honored.
+  const count = params.get('count') != null ? Number(params.get('count')) : Infinity;
   const timerOn = params.get('timer') === '1';
 
   const [questions, setQuestions] = useState<McqQuestion[] | null>(null);

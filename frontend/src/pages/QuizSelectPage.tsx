@@ -3,6 +3,11 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../lib/routes';
 import { useModules } from '../lib/questions/useModules';
 
+// A quiz across "All modules" is capped to a mixed set of this length;
+// a single module delivers all of its questions. "Quick 5" runs a short set.
+const ALL_MODULES_QUIZ_LENGTH = 20;
+const QUICK_QUIZ_LENGTH = 5;
+
 export default function QuizSelectPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -20,13 +25,44 @@ export default function QuizSelectPage() {
   const selected = useMemo(() => modules.find((m) => m.topic === topic) ?? null, [modules, topic]);
   const allCount = useMemo(() => modules.reduce((n, m) => n + m.count, 0), [modules]);
   const poolSize = topic === null ? allCount : selected?.count ?? 0;
+  // How many a full "Start quiz" delivers: every question in a module, or a
+  // capped mixed set across all modules.
+  const fullLength = topic === null ? Math.min(allCount, ALL_MODULES_QUIZ_LENGTH) : poolSize;
 
-  function start() {
+  function start(count?: number) {
     const p = new URLSearchParams();
     if (topic) p.set('topic', topic);
+    if (count != null) p.set('count', String(count));
     const qs = p.toString();
     navigate(`${ROUTES.quiz}/session${qs ? `?${qs}` : ''}`);
   }
+
+  // The action row appears inline beneath whichever module (or "All modules")
+  // is selected, so a quiz starts from the module without scrolling. "Start
+  // quiz" on a single module passes no count — the session page then serves
+  // every question; "All modules" passes its cap.
+  const actions = (
+    <div className="mb-1 mt-1 flex gap-2">
+      <button
+        type="button"
+        onClick={() => start(topic === null ? ALL_MODULES_QUIZ_LENGTH : undefined)}
+        disabled={poolSize === 0}
+        className="flex-1 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg disabled:opacity-50"
+      >
+        {poolSize === 0
+          ? 'Start quiz'
+          : `Start quiz (${fullLength} question${fullLength === 1 ? '' : 's'})`}
+      </button>
+      <button
+        type="button"
+        onClick={() => start(QUICK_QUIZ_LENGTH)}
+        disabled={poolSize === 0}
+        className="rounded-md border border-divider px-4 py-2.5 text-sm font-semibold text-fg disabled:opacity-50"
+      >
+        Quick {QUICK_QUIZ_LENGTH}
+      </button>
+    </div>
+  );
 
   return (
     <section className="mx-auto w-full max-w-2xl">
@@ -47,6 +83,7 @@ export default function QuizSelectPage() {
             <ModulePill active={topic === null} onClick={() => setTopic(null)} count={allCount}>
               All modules
             </ModulePill>
+            {topic === null && actions}
             {modules.map((m) => (
               <div key={m.topic}>
                 {m.startsPath && m.pathTitle && (
@@ -57,28 +94,12 @@ export default function QuizSelectPage() {
                 <ModulePill active={topic === m.topic} onClick={() => setTopic(m.topic)} count={m.count}>
                   {m.topic}
                 </ModulePill>
+                {topic === m.topic && actions}
               </div>
             ))}
           </div>
         )}
       </Fieldset>
-
-      {!loading && !error && (
-        <p className="mt-4 text-xs text-fg-muted">
-          {poolSize === 0
-            ? `No MCQs available for ${topic ?? 'any module'} yet.`
-            : `${poolSize} MCQ${poolSize === 1 ? '' : 's'} in ${topic ?? 'all modules'}.`}
-        </p>
-      )}
-
-      <button
-        type="button"
-        onClick={start}
-        disabled={poolSize === 0}
-        className="mt-4 w-full rounded-md bg-accent px-4 py-3 text-base font-semibold text-accent-fg disabled:opacity-50"
-      >
-        Start quiz
-      </button>
     </section>
   );
 }
