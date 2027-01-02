@@ -1,233 +1,184 @@
-# LP3 – Module 4: Configure Azure Files
+# AZ-104 — Module 12: Configure Azure Files
 
-**Learning Path:** AZ-104 Implement and Manage Storage in Azure  
-**Difficulty:** 🟡 Intermediate  
-**Estimated Study Time:** ~60 minutes  
-**Microsoft Learn URL:** https://learn.microsoft.com/training/modules/configure-azure-files-file-sync/
+Learning path: AZ-104 storage  
+Source: `configure-azure-files-file-sync`, units 2 to 7  
+Format: 20 questions, A×5, B×5, C×5, D×5. One correct answer each.
 
----
+Sources:
+- [Files compared with blobs](https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/2-compare-files-to-blobs)
+- [Manage file shares](https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/3-manage-file-shares)
+- [Snapshots](https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/4-create-file-share-snapshots)
+- [Soft delete](https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/5-implement-file-sync)
+- [Azure File Sync](https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/7-deploy-azure-file-sync)
+- [Soft delete, main docs](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion)
+- [Server endpoints, main docs](https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-server-endpoint-create)
 
-## 📋 Module Overview
+## Questions
 
-Azure Files provides fully managed cloud file shares accessible via SMB, NFS, and HTTP protocols. This module covers creating and managing file shares, snapshots, soft delete, Azure File Sync, and when to choose Azure Files over Blob Storage.
+**Q1.** An on-premises app saves files to a mapped network drive. It must move to Azure with minimal changes. Which service fits?
 
----
+A. Blob Storage  
+B. Queue Storage  
+C. Azure Files  
+D. Table Storage
 
-## 🎯 Learning Objectives
+**Q2.** Staff can't mount an Azure file share over SMB from the office. Which outbound port should you check first?
 
-- Identify storage for file shares versus blob data
-- Configure Azure file shares and file share snapshots
-- Identify features and use cases of Azure File Sync
+A. 22  
+B. 443  
+C. 445  
+D. 3389
 
----
+**Q3.** Windows servers need SMB and Linux servers need NFS. How should you set up Azure Files?
 
-## 📖 Key Concepts & Detailed Notes
+A. Use a blob container for the Linux servers  
+B. Create separate SMB and NFS shares  
+C. Use one NFS share for everyone  
+D. Enable both protocols on one share
 
-### 1. What is Azure Files?
+**Q4.** Which storage account type holds premium file shares?
 
-Azure Files is a **PaaS offering** of fully managed cloud file shares — no VMs, operating systems, or patching required.
+A. Premium page blobs  
+B. BlobStorage  
+C. General-purpose v2  
+D. FileStorage
 
-**Protocol support:**
-- **SMB (Server Message Block)** — Windows, Linux, macOS
-- **NFS (Network File System)** — Linux, macOS
-- **HTTP/REST** — anywhere via browser or REST calls
+**Q5.** How are premium file shares billed?
 
-**Key characteristics:**
-- Single Azure file share: up to **100 TiB** of files
-- Individual file size: up to **4 TiB**
-- Files organised in **hierarchical folder structure** (like a traditional file server)
-- Data encrypted **at rest** and **in transit**
-- Access controlled via **Microsoft Entra identities** or **AD DS identities** synced to Entra ID
-- Clients connect from **anywhere with internet connectivity** (by default)
-- Integrates with **Azure Backup** and supports **Previous Versions** (via snapshots) in File Explorer
+A. By the number of files  
+B. Only by the data you read  
+C. By the number of users  
+D. By the capacity you provision
 
----
+**Q6.** A file share will be used as a low-cost online archive. Which tier fits?
 
-### 2. Azure Files vs. Azure Blob Storage
+A. Premium  
+B. Cool  
+C. Hot  
+D. Transaction optimized
 
-| Feature | Azure Files | Azure Blob Storage |
-|---|---|---|
-| **Access protocols** | SMB, NFS, HTTP/REST | HTTP/REST only |
-| **Namespace** | True hierarchical directory structure | Flat namespace (containers/blobs) |
-| **Object type** | True directory objects and files | Blob objects |
-| **Multi-VM access** | Yes — shared access from multiple VMs simultaneously | Accessed per container; not designed for multi-VM concurrent writes |
-| **Ideal for** | Lift-and-shift of apps using native file system APIs; shared dev tools | Streaming, random-access, massive unstructured data at scale |
-| **Integration** | Existing AD/Entra identity-based access | Entra ID, SAS, access keys, anonymous |
+**Q7.** Staff sign in with on-premises AD DS accounts and need access to an SMB share. Each person should have only the access they need. What should you use?
 
-**When to choose Azure Files:**
-- Replacing or supplementing on-premises file servers/NAS devices
-- Lift-and-shift applications that expect a traditional file share
-- Shared development tools accessible from multiple VMs
-- Configuration files shared across app instances
-- Diagnostics: logs, metrics, crash dumps in a shared location
+A. Identity-based authentication  
+B. Anonymous public access  
+C. The storage account access key  
+D. One SAS token for everyone
 
-**When to choose Azure Blob Storage:**
-- Massive unstructured data (images, videos, backups)
-- Streaming or random-access workloads
-- Data that doesn't require file-system semantics
+**Q8.** Why shouldn't you give users the storage account key to reach a file share?
 
----
+A. It works only with NFS  
+B. It expires after a day  
+C. It can't open large files  
+D. It gives full control
 
-### 3. Managing Azure File Shares
+**Q9.** What is the maximum number of snapshots for one Azure file share?
 
-Azure file shares are created within a storage account and support:
-- **Standard** (HDD-backed, GPv2 account) or **Premium** (SSD-backed, Premium File Shares account)
-- **Quota** — maximum size limit for the share
-- **Authentication:** SMB with Entra ID or on-premises AD DS credentials
+A. 200  
+B. 100  
+C. 50  
+D. 365
 
-**Mounting an Azure file share (Windows):**
-```powershell
-net use Z: \\<storageaccount>.file.core.windows.net\<sharename> /user:Azure\<storageaccount> <accountkey>
-```
+**Q10.** You have 10 incremental snapshots of a share and only need to restore the latest state. Which snapshots must you keep?
 
-**Mounting on Linux (SMB):**
-```bash
-sudo mount -t cifs //<storageaccount>.file.core.windows.net/<sharename> /mnt/<mountpoint> \
-  -o vers=3.0,username=<storageaccount>,password=<accountkey>,serverino
-```
+A. All 10  
+B. Only the first  
+C. The first and the last  
+D. Only the most recent
 
----
+**Q11.** A file share has 12 snapshots. You try to delete the share and keep the snapshots. What happens?
 
-### 4. File Share Snapshots
+A. The snapshots stay for 180 days  
+B. The snapshots move to Blob Storage  
+C. The snapshots become new shares  
+D. The snapshots are deleted too
 
-Azure Files supports **share-level snapshots** — point-in-time read-only copies of the entire file share.
+**Q12.** One spreadsheet in a file share was overwritten this morning. The share itself is fine. How do you get the old version back?
 
-**Key facts:**
-- Snapshots capture the state of the entire share at a moment in time
-- Incremental — only the changes since the last snapshot are stored
-- Up to **200 snapshots** per file share
-- Accessible via the **Previous Versions** feature in Windows File Explorer
-- Can be used to restore individual files or the entire share
-- Snapshots are stored within the file share (same storage account)
+A. Change the share's access tier  
+B. Restore it from a share snapshot  
+C. Regenerate the access keys  
+D. Undelete it with share soft delete
 
-> 💡 **Scenario:** A user accidentally overwrites an important spreadsheet. With snapshots enabled, the IT team can restore the previous version directly from File Explorer → Previous Versions without any admin intervention.
-
----
-
-### 5. Soft Delete for Azure Files
-
-**Soft delete** protects file shares from accidental deletion:
-- When a file share is deleted, it enters a **soft-deleted state** for a configurable retention period
-- Default retention period: **7 days** (configurable from 1 to 365 days)
-- Soft-deleted shares can be **restored** during the retention period
-- After the retention period, the share is permanently deleted
-
----
-
-### 6. Azure File Sync
-
-**Azure File Sync** extends Azure Files to on-premises by caching Azure file shares on Windows Servers — transforming them into fast local caches.
-
-**Core capabilities:**
-- Cache frequently accessed files locally; less-used files stored only in Azure (cloud tiering)
-- Sync the same files across multiple on-premises locations
-- Access local data using any protocol available on Windows Server: SMB, NFS, FTPS
-
-#### Five Components of Azure File Sync
-
-| Component | Description |
-|---|---|
-| **Storage Sync Service** | Primary Azure resource; manages sync. Supports up to **100 sync groups** and up to **99 registered Windows Servers** per service; must be in the same Azure region |
-| **Sync group** | Defines the sync relationship. Contains **1 cloud endpoint** + up to **50 server endpoints** |
-| **Cloud endpoint** | An Azure file share participating in sync. **Only 1 cloud endpoint per sync group** |
-| **Server endpoint** | A specific NTFS path on a registered Windows Server. Cannot be the system volume |
-| **Azure File Sync agent** | A background Windows service installed on each Windows Server |
-
-#### Cloud Tiering
-- Frequently accessed files are cached locally on the Windows Server
-- Infrequently accessed files are stored only in Azure (the cloud)
-- When a tiered file is accessed, it's automatically recalled from Azure
-- **Cannot be enabled on the system volume**
-
-**Key limits:**
-- 100 sync groups per Storage Sync Service
-- 50 server endpoints per sync group
-- 1 cloud endpoint per sync group
-- 99 registered Windows Servers per Storage Sync Service
-
----
-
-## 🧪 Scenario-Based Examples
-
-### Scenario 1: Replacing On-Premises File Server (Beginner)
-**Situation:** Contoso's on-premises file server is end-of-life. Users in the London office share files using UNC paths (\\server\share).  
-**Solution:** Create an Azure Files share. Mount it on users' Windows workstations using SMB. Users continue accessing files using the familiar UNC path, now pointing to Azure Files.  
-**Key concept:** Azure Files as on-premises file server replacement.
-
-### Scenario 2: Azure Files vs. Blob Storage (Beginner)
-**Situation:** A developer needs shared storage for application configuration files that multiple VMs read simultaneously. Another team needs to store 10 TB of log archive files that are rarely accessed.  
-**Solution:** Configuration files → **Azure Files** (SMB share, multi-VM concurrent access). Log archive → **Azure Blob Storage** (massive unstructured data, low-cost storage).  
-**Key concept:** Azure Files for shared concurrent access; Blob for large unstructured archives.
-
-### Scenario 3: File Share Snapshot for Recovery (Intermediate)
-**Situation:** A contractor accidentally deletes a folder of 500 project files from an Azure Files share.  
-**Solution:** The IT admin restores the deleted folder from the most recent **file share snapshot** using the Azure portal or Previous Versions in File Explorer. Individual files or the entire share can be restored.  
-**Key concept:** File share snapshots, Previous Versions recovery.
-
-### Scenario 4: Branch Office with Azure File Sync (Intermediate)
-**Situation:** Contoso has 5 branch offices that need access to the same set of project files. Currently, files are replicated inconsistently across each office's local server.  
-**Solution:** Deploy **Azure File Sync** with an Azure file share (cloud endpoint). Each branch office has a Windows Server with the File Sync agent (server endpoints) in the same sync group. All locations stay in sync automatically. Cloud tiering stores the full dataset in Azure; only recently accessed files are cached locally at each office.  
-**Key concept:** Azure File Sync, sync groups, cloud tiering for branch offices.
-
-### Scenario 5: File Sync Limits (Intermediate)
-**Situation:** A large enterprise needs to sync files with 60 server endpoints (Windows Servers across all offices) using Azure File Sync.  
-**Question:** Can this be done in a single sync group?  
-**Answer:** No — a sync group supports a maximum of **50 server endpoints**. The enterprise needs at least 2 sync groups (or 2 Storage Sync Service instances).  
-**Key concept:** Azure File Sync limits — 50 server endpoints per sync group.
-
----
-
-## ✅ Testable Points
-
-> 🎯 **[TESTABLE – Beginner]** Azure Files supports **SMB, NFS, and HTTP** protocols.
-
-> 🎯 **[TESTABLE – Beginner]** A single Azure file share can store up to **100 TiB**, with individual files up to **4 TiB**.
-
-> 🎯 **[TESTABLE – Beginner]** Azure Files provides a **hierarchical directory structure**; Azure Blob Storage uses a **flat namespace**.
-
-> 🎯 **[TESTABLE – Intermediate]** File share snapshots are **incremental** and a share supports up to **200 snapshots**.
-
-> 🎯 **[TESTABLE – Intermediate]** Azure **Soft delete** retention for file shares is configurable from **1 to 365 days** (default 7 days).
-
-> 🎯 **[TESTABLE – Intermediate]** Azure File Sync **Storage Sync Service** supports up to **100 sync groups** and **99 registered Windows Servers**.
-
-> 🎯 **[TESTABLE – Intermediate]** A sync group contains exactly **1 cloud endpoint** and up to **50 server endpoints**.
-
-> 🎯 **[TESTABLE – Intermediate]** Azure File Sync **server endpoint** cannot be the **system volume**.
-
-> 🎯 **[TESTABLE – Intermediate]** **Cloud tiering** in Azure File Sync stores only frequently accessed files locally; less-used files are stored only in Azure and recalled on demand.
-
----
-
-## 🔑 Key Terms & Definitions
-
-| Term | Definition |
-|---|---|
-| **Azure Files** | Fully managed cloud file shares accessible via SMB, NFS, HTTP |
-| **SMB (Server Message Block)** | Protocol for Windows, Linux, macOS file share access |
-| **NFS (Network File System)** | Protocol for Linux/macOS file share access |
-| **File share snapshot** | Point-in-time, incremental, read-only copy of an Azure file share |
-| **Soft delete** | Protection against accidental file share deletion; shares are recoverable during retention period |
-| **Azure File Sync** | Service that caches Azure file shares on Windows Servers for local performance with cloud-backed storage |
-| **Storage Sync Service** | Primary Azure resource for Azure File Sync management |
-| **Sync group** | Defines the sync relationship between a cloud endpoint and server endpoints |
-| **Cloud endpoint** | An Azure file share participating in a sync group (1 per sync group) |
-| **Server endpoint** | An NTFS path on a registered Windows Server in a sync group (up to 50 per sync group) |
-| **Cloud tiering** | Feature that keeps frequently accessed files local; rarely accessed files stored only in Azure |
-| **Previous Versions** | Windows File Explorer feature that exposes file share snapshots for self-service file recovery |
-
----
-
-## 📝 Exam Tips
-
-- **Azure Files = SMB/NFS, hierarchical, multi-VM access; Blob = flat, REST, massive unstructured**
-- **100 TiB per share, 4 TiB per file** — key size limits
-- Snapshots: up to **200 per share**, **incremental**, support **Previous Versions** in File Explorer
-- Soft delete: default **7 days**, configurable **1–365 days**
-- File Sync limits: **100 sync groups, 50 server endpoints, 1 cloud endpoint** per sync group; **99 servers** per Storage Sync Service
-- **Cloud tiering = only hot data cached locally**, rest recalled from Azure on demand
-- **Server endpoint cannot be the system volume** (C:)
-
----
-
-*Module notes generated from Microsoft Learn content for AZ-104 exam preparation.*
+**Q13.** Someone deleted an entire file share yesterday. Soft delete was on with a 14-day retention period. What should you do?
+
+A. Create a snapshot of the share  
+B. Wait for Azure File Sync to rebuild it  
+C. Undelete the share  
+D. Ask for a storage failover
+
+**Q14.** Where do you turn on soft delete for Azure file shares?
+
+A. On the storage account  
+B. On the subscription  
+C. On each folder  
+D. On each file
+
+**Q15.** Which retention period can you set for file share soft delete?
+
+A. 1 to 30 days  
+B. 1 to 365 days  
+C. 7 to 90 days  
+D. 30 to 180 days
+
+**Q16.** Branch servers are running out of disk space. Recently used files should stay local and older ones should move to Azure Files. What should you enable?
+
+A. The Cool tier on the file share  
+B. Zone-redundant storage  
+C. Cloud tiering in Azure File Sync  
+D. Soft delete on the file share
+
+**Q17.** In Azure File Sync, what is a cloud endpoint?
+
+A. An Azure file share  
+B. The File Sync agent  
+C. A blob container  
+D. A folder on a Windows server
+
+**Q18.** How many cloud endpoints can one sync group have?
+
+A. 1  
+B. 100  
+C. 50  
+D. 2
+
+**Q19.** You're adding a Windows Server to Azure File Sync. What must you install on it?
+
+A. Microsoft Entra Connect  
+B. The Azure File Sync agent  
+C. Azure Storage Explorer  
+D. AzCopy
+
+**Q20.** Which file system must a server endpoint's volume use?
+
+A. ReFS  
+B. FAT32  
+C. NTFS  
+D. exFAT
+
+## Answer key
+
+1. **C.** Azure Files gives you a normal file share. The app would need rewriting to use the others.
+2. **C.** SMB uses port 445, and many internet providers block it. 22 is SSH, 443 is HTTPS and 3389 is Remote Desktop.
+3. **B.** One share can't use both protocols. Both shares can live in the same storage account.
+4. **D.** Premium shares use FileStorage accounts. Standard shares use general-purpose v2.
+5. **D.** You pay for what you reserve. The standard tiers in the module are pay-as-you-go.
+6. **B.** Cool is the cheapest to store and stays online. Premium and transaction optimized are for busy workloads.
+7. **A.** It lets you give permissions to each person through Azure RBAC roles. A shared key or token can't do that.
+8. **D.** The key skips the normal access restrictions, so anyone who has it can do anything.
+9. **A.** At 200 you must delete an old one before taking another. 365 is the longest soft delete period in days.
+10. **D.** Snapshots save just the changes, but the latest one has all you need to restore.
+11. **D.** Snapshots belong to the share and can't outlive it.
+12. **B.** Snapshots can restore a single file. Soft delete for Azure Files brings back whole shares.
+13. **C.** The share can be recovered until the retention period ends. You can't take a snapshot of a deleted share.
+14. **A.** It's an account-level setting and applies to all file shares in that account.
+15. **B.** The range is 1 to 365 days.
+16. **C.** Cloud tiering keeps recently used files on the server. The others don't free up local disk space.
+17. **A.** The cloud side is the Azure file share. A folder on a registered server is a server endpoint.
+18. **A.** Each sync group has a single cloud endpoint. It can have up to 50 server endpoints.
+19. **B.** The agent handles the syncing. Storage Explorer and AzCopy copy files by hand, and Entra Connect syncs identities.
+20. **C.** Azure File Sync supports NTFS volumes only.
+
+## Watch out
+
+- The module says soft delete lets you recover deleted files. It protects whole file shares, as the [soft delete page](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion) explains. Use snapshots to restore a single file.
+- The module says a server endpoint can't be on the system volume. The [server endpoint page](https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-server-endpoint-create) says it can, but cloud tiering won't work there.
