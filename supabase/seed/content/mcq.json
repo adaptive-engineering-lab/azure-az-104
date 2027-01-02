@@ -1118,5 +1118,3365 @@
       "level:1",
       "concept:arm-templates"
     ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso is choosing between running AD DS on its own servers and using Microsoft Entra ID. What is true of Microsoft Entra ID?",
+      "options": {
+        "A": "It runs only on Windows Server machines",
+        "B": "Microsoft runs it as a managed cloud service",
+        "C": "You must patch its servers every month",
+        "D": "You deploy domain controllers to host it"
+      },
+      "correct": "B",
+      "explanation": "Entra ID is a platform service run by Microsoft. Domain controllers, Windows Server and patching belong to AD DS."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam has Sub1 and Sub2 and one Microsoft Entra tenant. Which statement is correct?",
+      "options": {
+        "A": "Each subscription needs its own tenant",
+        "B": "A tenant can only hold one subscription",
+        "C": "Both subscriptions can use the same tenant",
+        "D": "Sub1 can use two tenants at the same time"
+      },
+      "correct": "C",
+      "explanation": "One tenant can serve many subscriptions, but each subscription is associated with one tenant at a time."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User1 exists in the tenant linked to Sub1 but can't see any resources in Sub1. What should you do?",
+      "options": {
+        "A": "Add a custom domain name to the tenant",
+        "B": "Assign User1 an Azure role on Sub1",
+        "C": "Create a second tenant for User1",
+        "D": "Move Sub1 into a different tenant"
+      },
+      "correct": "B",
+      "explanation": "Being in the tenant doesn't grant access to resources. Azure RBAC does. The other options don't give User1 permissions."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Northwind creates a tenant with the initial name northwind. Which default domain name does it get?",
+      "options": {
+        "A": "northwind.microsoft.com",
+        "B": "northwind.azure.com",
+        "C": "northwind.onmicrosoft.com",
+        "D": "northwind.entra.com"
+      },
+      "correct": "C",
+      "explanation": "Default domains end in onmicrosoft.com. You can add your own custom domain afterwards."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An admin wants to sort Entra ID users into organisational units, as in AD DS. What should they use in Entra ID instead?",
+      "options": {
+        "A": "Nested domains",
+        "B": "Forest trusts",
+        "C": "Groups",
+        "D": "Group Policy Objects"
+      },
+      "correct": "C",
+      "explanation": "Entra ID is flat and has no OUs, so you organise by group membership. Domains, GPOs and trusts are AD DS features."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A developer needs to query Microsoft Entra ID from an app. Which method is supported?",
+      "options": {
+        "A": "Kerberos ticket requests",
+        "B": "LDAP queries on port 389",
+        "C": "NTLM challenge requests",
+        "D": "REST API calls over HTTPS"
+      },
+      "correct": "D",
+      "explanation": "Entra ID is queried through a REST API. LDAP, Kerberos and NTLM belong to AD DS."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which authentication protocol does AD DS mainly use but Microsoft Entra ID does not?",
+      "options": {
+        "A": "Kerberos",
+        "B": "WS-Federation",
+        "C": "OpenID Connect",
+        "D": "SAML"
+      },
+      "correct": "A",
+      "explanation": "Kerberos is the AD DS protocol. The other three are web protocols that Entra ID uses."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which protocol does Microsoft Entra ID use for authorisation?",
+      "options": {
+        "A": "OAuth",
+        "B": "SAML",
+        "C": "LDAP",
+        "D": "Kerberos"
+      },
+      "correct": "A",
+      "explanation": "OAuth handles authorisation. SAML is for authentication, and LDAP and Kerberos are AD DS protocols."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which object class is in the AD DS schema but missing from the Microsoft Entra ID schema?",
+      "options": {
+        "A": "Device",
+        "B": "Computer",
+        "C": "User",
+        "D": "Group"
+      },
+      "correct": "B",
+      "explanation": "Entra ID has a device class but no computer class. Users and groups exist in both."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An application is registered in Tenant A and must also be used in Tenant B. What represents the app inside Tenant B?",
+      "options": {
+        "A": "A guest user account",
+        "B": "A service principal",
+        "C": "A custom domain name",
+        "D": "A second application object"
+      },
+      "correct": "B",
+      "explanation": "The application object is the definition in the home tenant. Each tenant that uses the app gets a service principal, its local instance."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Tailwind wants admins to activate privileged roles only when needed. What is the lowest Entra ID edition that includes this?",
+      "options": {
+        "A": "P2",
+        "B": "Free",
+        "C": "P1",
+        "D": "Office 365"
+      },
+      "correct": "A",
+      "explanation": "Privileged Identity Management comes with P2. The lower editions don't include it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso needs Conditional Access based on group and location. It wants the cheapest Entra ID edition that works. Which one?",
+      "options": {
+        "A": "P2",
+        "B": "Free",
+        "C": "P1",
+        "D": "Office 365"
+      },
+      "correct": "C",
+      "explanation": "Conditional Access starts at P1. P2 also works but costs more, and Free doesn't include it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You must set policies that respond to risky users and risky sign-ins. Which feature do you need?",
+      "options": {
+        "A": "Microsoft Identity Manager",
+        "B": "Microsoft Entra Connect Health",
+        "C": "Cloud App Discovery",
+        "D": "Microsoft Entra ID Protection"
+      },
+      "correct": "D",
+      "explanation": "ID Protection, a P2 feature, covers user and sign-in risk. The others monitor sync, link identity stores and find cloud apps."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A legacy app needs Kerberos and LDAP after moving to Azure VMs. You don't want to manage domain controllers. What should you use?",
+      "options": {
+        "A": "Microsoft Entra Domain Services",
+        "B": "AD DS on two Azure VMs",
+        "C": "Microsoft Entra Application Proxy",
+        "D": "Microsoft Entra ID on its own"
+      },
+      "correct": "A",
+      "explanation": "Domain Services offers Kerberos, LDAP and domain join as a managed service. Entra ID alone doesn't, AD DS on VMs means managing controllers, and Application Proxy publishes web apps."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which job disappears when you use Microsoft Entra Domain Services in place of AD DS on VMs?",
+      "options": {
+        "A": "Patching domain controllers",
+        "B": "Maintaining the application",
+        "C": "Managing user accounts",
+        "D": "Securing the virtual network"
+      },
+      "correct": "A",
+      "explanation": "Microsoft looks after the domain controllers. Accounts, networks and apps are still yours."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How is Microsoft Entra Domain Services charged?",
+      "options": {
+        "A": "Yearly, by number of domains",
+        "B": "Monthly, by number of OUs",
+        "C": "Hourly, by directory size",
+        "D": "Once, when you enable it"
+      },
+      "correct": "C",
+      "explanation": "It's billed per hour based on the size of your directory."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app must add custom classes to the Active Directory schema. Why is Microsoft Entra Domain Services unsuitable?",
+      "options": {
+        "A": "It doesn't support Kerberos",
+        "B": "It can't join computers to a domain",
+        "C": "It needs a VPN to on-premises",
+        "D": "Its schema can't be extended"
+      },
+      "correct": "D",
+      "explanation": "Microsoft controls the managed domain's schema. Kerberos and domain join are supported, and no VPN is required."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You deploy AD DS on an Azure VM. How should you set Host Cache Preference on the data disk that stores its database?",
+      "options": {
+        "A": "Read-only",
+        "B": "Read/Write",
+        "C": "Write-only",
+        "D": "None"
+      },
+      "correct": "D",
+      "explanation": "The AD DS database, logs and sysvol go on a data disk with caching set to None."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Only people in Contoso's tenant should be able to open a site hosted on Azure App Service. What should you configure?",
+      "options": {
+        "A": "A custom domain name for the app",
+        "B": "Microsoft Entra authentication on the app",
+        "C": "A Group Policy Object for the site",
+        "D": "Kerberos on the App Service plan"
+      },
+      "correct": "B",
+      "explanation": "App Service can require sign-in from a chosen tenant. A domain name doesn't limit access, and Kerberos and GPOs don't apply."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:2",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2010000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Understand Microsoft Entra ID",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A new Azure subscription is created and nothing extra is bought. Which Entra ID edition does it include?",
+      "options": {
+        "A": "None",
+        "B": "P2",
+        "C": "P1",
+        "D": "Free"
+      },
+      "correct": "D",
+      "explanation": "Every new subscription includes the Free tier. P1 and P2 are paid."
+    },
+    "tags": [
+      "identity-governance",
+      "module:understand-azure-active-directory",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:3",
+      "level:1",
+      "concept:entra-id"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "A consultant from another company needs short-term access to Contoso's resources using her own work account. What should you create?",
+      "options": {
+        "A": "A dynamic group",
+        "B": "A synchronised user",
+        "C": "A cloud identity",
+        "D": "A guest user"
+      },
+      "correct": "D",
+      "explanation": "Guests are invited from outside the organisation. Cloud and synchronised identities are your own users, and a group isn't an account."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:2",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A user's source in Entra ID shows as Windows Server AD. What type of identity is this?",
+      "options": {
+        "A": "Directory-synchronised",
+        "B": "Service principal",
+        "C": "Guest",
+        "D": "Cloud-only"
+      },
+      "correct": "A",
+      "explanation": "These users start in on-premises Active Directory and are synced up. Cloud-only users show Entra ID as the source, and guests show as invited."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam must sync users from several disconnected forests with a lightweight agent. Which tool does Microsoft recommend?",
+      "options": {
+        "A": "Microsoft Entra Domain Services",
+        "B": "Microsoft Entra Connect Sync",
+        "C": "Microsoft Identity Manager",
+        "D": "Microsoft Entra Cloud Sync"
+      },
+      "correct": "D",
+      "explanation": "Cloud Sync uses a light agent and supports disconnected forests. Connect Sync is for complex cases such as device sync, and the other two aren't the recommended sync tool."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:2",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User1 was deleted 20 days ago by mistake. What is the quickest way to get the account and its properties back?",
+      "options": {
+        "A": "Sync it again from a group",
+        "B": "Invite it back as a guest",
+        "C": "Recreate it with the same name",
+        "D": "Restore it from Deleted users"
+      },
+      "correct": "D",
+      "explanation": "Deleted users can be restored for 30 days with their properties. A recreated or invited account is a new object."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User2 was deleted 40 days ago. What can you do?",
+      "options": {
+        "A": "Restore it from the audit log",
+        "B": "Create a new account",
+        "C": "Restore it with a Global Administrator",
+        "D": "Restore it from Deleted users"
+      },
+      "correct": "B",
+      "explanation": "After 30 days the deletion is permanent, whatever role you hold. Logs record the deletion but can't undo it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A help desk lead must restore deleted users. Following least privilege, which role should you assign?",
+      "options": {
+        "A": "User Administrator",
+        "B": "Global Administrator",
+        "C": "Billing Administrator",
+        "D": "Reports Reader"
+      },
+      "correct": "A",
+      "explanation": "User Administrator can restore users. Global Administrator can too, but it's far too broad, and the others can't."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A project team needs a shared mailbox, calendar and SharePoint site. What should you create?",
+      "options": {
+        "A": "A dynamic device group",
+        "B": "A Microsoft 365 group",
+        "C": "A custom security attribute",
+        "D": "An assigned security group"
+      },
+      "correct": "B",
+      "explanation": "Microsoft 365 groups are for collaboration. Security groups control access to resources and don't come with those tools."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Everyone whose department is Marketing should join a group automatically. Which membership type should you choose?",
+      "options": {
+        "A": "Assigned",
+        "B": "Dynamic Device",
+        "C": "Dynamic User",
+        "D": "Guest User"
+      },
+      "correct": "C",
+      "explanation": "Dynamic User rules read attributes such as department. Assigned is manual, Dynamic Device looks at devices, and Guest User isn't a membership type."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What is the minimum Entra ID licence for dynamic user groups?",
+      "options": {
+        "A": "No licence",
+        "B": "Free",
+        "C": "P1",
+        "D": "P2"
+      },
+      "correct": "C",
+      "explanation": "Dynamic membership needs P1. P2 would work but is more than the minimum."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You need a group whose members are devices, added automatically by rule. Which group type must it be?",
+      "options": {
+        "A": "Security",
+        "B": "Mail-enabled",
+        "C": "Distribution",
+        "D": "Microsoft 365"
+      },
+      "correct": "A",
+      "explanation": "Dynamic device membership works only with security groups. Microsoft 365 groups support dynamic users but not devices."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Staff want to reach work email from their own phones without signing in to the phone with a work account. Which device state fits?",
+      "options": {
+        "A": "Hybrid Microsoft Entra joined",
+        "B": "Microsoft Entra registered",
+        "C": "On-premises domain joined",
+        "D": "Microsoft Entra joined"
+      },
+      "correct": "B",
+      "explanation": "Registered is made for personal devices. The other three need an organisational account to sign in to the device."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Tailwind is cloud-only and issues company-owned Windows 11 Pro laptops. Which device state fits best?",
+      "options": {
+        "A": "Microsoft Entra registered",
+        "B": "Hybrid Microsoft Entra joined",
+        "C": "Microsoft Entra joined",
+        "D": "On-premises domain joined"
+      },
+      "correct": "C",
+      "explanation": "Joined suits company-owned devices in a cloud-first business. Registered is for personal devices, and hybrid or domain joined devices need on-premises AD."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:2",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Company laptops run Win32 apps that rely on Active Directory machine authentication, and IT wants to keep Group Policy. Which state fits?",
+      "options": {
+        "A": "Not joined or registered",
+        "B": "Microsoft Entra joined",
+        "C": "Hybrid Microsoft Entra joined",
+        "D": "Microsoft Entra registered"
+      },
+      "correct": "C",
+      "explanation": "Hybrid joined devices stay in on-premises AD and also register with Entra ID. The others lose AD machine authentication or Group Policy."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which of these devices can't be Microsoft Entra joined?",
+      "options": {
+        "A": "A Windows Server 2022 Azure VM",
+        "B": "A Windows 10 Enterprise PC",
+        "C": "A Windows 11 Pro laptop",
+        "D": "A Windows 11 Home laptop"
+      },
+      "correct": "D",
+      "explanation": "Home editions aren't supported. Pro, Enterprise and Windows Server 2019 or newer VMs in Azure are."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User3 gets a licence only through membership of Group1. User3 then leaves Group1. What happens to the licence?",
+      "options": {
+        "A": "It's removed automatically",
+        "B": "It stays until the next renewal",
+        "C": "It moves to the group's owner",
+        "D": "It becomes a direct assignment"
+      },
+      "correct": "A",
+      "explanation": "Group-based licensing follows membership. Joining adds the licence, and leaving removes it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User4 is in two groups that both assign the same product licence. How many licences does User4 use?",
+      "options": {
+        "A": "Three",
+        "B": "None",
+        "C": "One",
+        "D": "Two"
+      },
+      "correct": "C",
+      "explanation": "The same licence from several sources is consumed only once."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Where do you assign a licence to a group?",
+      "options": {
+        "A": "Microsoft 365 admin center",
+        "B": "Azure Policy compliance page",
+        "C": "Access control (IAM) pane",
+        "D": "Azure Monitor workspace"
+      },
+      "correct": "A",
+      "explanation": "Group-based licensing is managed in the Microsoft 365 admin center. The others deal with policy, resource access and monitoring."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A group licence is assigned to a user with no usage location set. What does Entra ID do?",
+      "options": {
+        "A": "Assigns no licence to anyone",
+        "B": "Uses the directory's location",
+        "C": "Rejects the whole group",
+        "D": "Deletes the user's account"
+      },
+      "correct": "B",
+      "explanation": "The user inherits the directory's location. Setting usage location when you create users avoids surprises."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which use of custom security attributes is NOT supported?",
+      "options": {
+        "A": "Assigning them to enterprise apps",
+        "B": "Filtering objects with them",
+        "C": "Assigning them to users",
+        "D": "Adding them to SAML token claims"
+      },
+      "correct": "D",
+      "explanation": "They aren't supported in SAML or JWT claims. Users, enterprise apps and filtering all work."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2020000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Create, configure, and manage identities",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An HR system has no SCIM endpoint, but new starters must still get accounts automatically. What should you use?",
+      "options": {
+        "A": "Self-service password reset",
+        "B": "API-driven inbound provisioning",
+        "C": "Manual bulk guest invitations",
+        "D": "Microsoft Entra registration"
+      },
+      "correct": "B",
+      "explanation": "A script or tool can send HR data to the provisioning API. The other options don't create staff accounts from HR data."
+    },
+    "tags": [
+      "identity-governance",
+      "module:create-configure-manage-identities",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:4",
+      "level:1",
+      "concept:manage-identities"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which order runs correctly from the broadest level to the narrowest?",
+      "options": {
+        "A": "Subscription, management group, resource group, resource",
+        "B": "Management group, subscription, resource group, resource",
+        "C": "Management group, resource group, subscription, resource",
+        "D": "Resource group, subscription, management group, resource"
+      },
+      "correct": "B",
+      "explanation": "Resources sit in resource groups, which sit in subscriptions, which sit in management groups."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "VM1 is in RG1. You want VM1 to belong to RG1 and RG2 at the same time. What is the result?",
+      "options": {
+        "A": "It works if both groups share a region",
+        "B": "It works if RG2 is inside RG1",
+        "C": "It isn't possible",
+        "D": "It works for VMs but not databases"
+      },
+      "correct": "C",
+      "explanation": "A resource belongs to exactly one resource group at a time. Resource groups can't be nested either."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "RG-Dev holds two VMs and a database. You delete RG-Dev. What happens?",
+      "options": {
+        "A": "The resources move to another group",
+        "B": "Only the VMs are deleted",
+        "C": "All three resources are deleted",
+        "D": "The resources stay without a group"
+      },
+      "correct": "C",
+      "explanation": "Deleting a resource group deletes everything in it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A resource group was named rg-prdo by mistake. What should you do?",
+      "options": {
+        "A": "Rename the subscription it belongs to",
+        "B": "Rename the group in its settings",
+        "C": "Nest it in a correctly named group",
+        "D": "Create a new group and move the resources"
+      },
+      "correct": "D",
+      "explanation": "Resource groups can't be renamed or nested. Check first that each resource supports being moved."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An app must keep running if one datacentre in its region fails. What should you use?",
+      "options": {
+        "A": "Availability zones",
+        "B": "A second resource group",
+        "C": "Management groups",
+        "D": "A second subscription"
+      },
+      "correct": "A",
+      "explanation": "Zones are physically separate within a region. The other options organise resources and don't add resilience."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "In a region that supports availability zones, what is the minimum number of zones?",
+      "options": {
+        "A": "Two",
+        "B": "Four",
+        "C": "Three",
+        "D": "One"
+      },
+      "correct": "C",
+      "explanation": "Every zone-enabled region has at least three separate zones."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You place a VM in Zone 2 of a region. What kind of service is this?",
+      "options": {
+        "A": "Zone-redundant",
+        "B": "Zonal",
+        "C": "Sovereign",
+        "D": "Non-regional"
+      },
+      "correct": "B",
+      "explanation": "Zonal means you pin the resource to one zone. Zone-redundant services are spread across zones for you."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A storage option copies data across zones automatically. Which category does it belong to?",
+      "options": {
+        "A": "Region-paired",
+        "B": "Non-regional",
+        "C": "Zonal",
+        "D": "Zone-redundant"
+      },
+      "correct": "D",
+      "explanation": "With zone-redundant services, the platform does the copying. Zonal resources stay in the zone you choose."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso's app must survive the loss of a whole Azure region. What should it plan for?",
+      "options": {
+        "A": "Adding another resource group",
+        "B": "Adding another availability zone",
+        "C": "Running in a second region",
+        "D": "Moving to a new subscription"
+      },
+      "correct": "C",
+      "explanation": "Zones all sit in the same region, so they don't help here. Resource groups and subscriptions don't add resilience."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:2",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How does Microsoft roll out planned updates to a region pair?",
+      "options": {
+        "A": "Only to the first region",
+        "B": "One region at a time",
+        "C": "Both regions at once",
+        "D": "Only when a customer asks"
+      },
+      "correct": "B",
+      "explanation": "Updating one region at a time lowers the risk of both being affected."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which region is paired with a region outside its own geography?",
+      "options": {
+        "A": "Brazil South",
+        "B": "East Asia",
+        "C": "Southeast Asia",
+        "D": "West US"
+      },
+      "correct": "A",
+      "explanation": "Brazil South pairs with South Central US. The others pair within their own geography."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which service doesn't ask you to choose a region?",
+      "options": {
+        "A": "Azure Virtual Machines",
+        "B": "Azure DNS",
+        "C": "Azure Storage accounts",
+        "D": "Azure Virtual Network"
+      },
+      "correct": "B",
+      "explanation": "Azure DNS is a global service. The others are created in a region."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A US government agency needs an Azure environment isolated from the main one. What should it use?",
+      "options": {
+        "A": "A management group",
+        "B": "An availability zone",
+        "C": "A region pair",
+        "D": "A sovereign region"
+      },
+      "correct": "D",
+      "explanation": "Sovereign regions are separate instances of Azure for legal or compliance needs."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Who operates the Azure regions in China?",
+      "options": {
+        "A": "21Vianet",
+        "B": "The US Department of Defense",
+        "C": "Each customer",
+        "D": "Microsoft directly"
+      },
+      "correct": "A",
+      "explanation": "These regions run through a partnership with 21Vianet, and Microsoft doesn't maintain the datacentres itself."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Finance wants separate invoices for development and production. What should you create?",
+      "options": {
+        "A": "Two region pairs",
+        "B": "Two availability zones",
+        "C": "Two resource groups",
+        "D": "Two subscriptions"
+      },
+      "correct": "D",
+      "explanation": "Each subscription gets its own invoice. Resource groups can help you track costs but share one subscription's bill."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "One rule must apply to 12 subscriptions, including any added to the same place later. Where should you apply it?",
+      "options": {
+        "A": "At a management group",
+        "B": "At each resource",
+        "C": "At one of the subscriptions",
+        "D": "At each resource group"
+      },
+      "correct": "A",
+      "explanation": "Subscriptions inherit from their management group. The other levels reach too little or need repeating."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How many levels deep can management groups be nested, not counting the root or subscription levels?",
+      "options": {
+        "A": "Four",
+        "B": "Ten",
+        "C": "Six",
+        "D": "Three"
+      },
+      "correct": "C",
+      "explanation": "The limit is six levels."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How many parents can a management group have?",
+      "options": {
+        "A": "One",
+        "B": "Six",
+        "C": "No limit",
+        "D": "Two"
+      },
+      "correct": "A",
+      "explanation": "Each management group and each subscription has a single parent."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What sits at the very top of the hierarchy in every Microsoft Entra tenant?",
+      "options": {
+        "A": "The default resource group",
+        "B": "The tenant root group",
+        "C": "The billing account",
+        "D": "The first subscription"
+      },
+      "correct": "B",
+      "explanation": "All management groups and subscriptions fold up to the root group."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2030000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Describe the core architectural components of Azure",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You assign the Reader role to Group1 on management group MG1. What can Group1 read?",
+      "options": {
+        "A": "Only MG1 itself",
+        "B": "Only resource groups in MG1",
+        "C": "Only subscriptions in MG1",
+        "D": "Everything beneath MG1"
+      },
+      "correct": "D",
+      "explanation": "Access is inherited by every subscription, resource group and resource below."
+    },
+    "tags": [
+      "identity-governance",
+      "module:describe-core-architectural-components-of-azure",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:5",
+      "level:1",
+      "concept:azure-architecture"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso must stop anyone creating resources outside West Europe. Which effect should the policy use?",
+      "options": {
+        "A": "modify",
+        "B": "audit",
+        "C": "deny",
+        "D": "disabled"
+      },
+      "correct": "C",
+      "explanation": "Deny blocks the request. Audit only records it, modify changes properties, and disabled turns the policy off."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:2",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "New resources missing a CostCentre tag should have it added automatically. Which effect fits?",
+      "options": {
+        "A": "deny",
+        "B": "denyAction",
+        "C": "modify",
+        "D": "audit"
+      },
+      "correct": "C",
+      "explanation": "Modify adds or changes tags. Deny would block the resource, audit would only report it, and denyAction blocks deletions."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want a record of VMs that break a rule, without blocking anyone. Which effect fits?",
+      "options": {
+        "A": "audit",
+        "B": "modify",
+        "C": "append",
+        "D": "deny"
+      },
+      "correct": "A",
+      "explanation": "Audit logs a warning and lets the request through. The others block or change it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "If a resource lacks a related setting, Azure should deploy that setting for it. Which effect fits?",
+      "options": {
+        "A": "manual",
+        "B": "denyAction",
+        "C": "auditIfNotExists",
+        "D": "deployIfNotExists"
+      },
+      "correct": "D",
+      "explanation": "It runs a template deployment when the related item is missing. AuditIfNotExists only reports it."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You must block deletion of certain resources using Azure Policy. Which effect fits?",
+      "options": {
+        "A": "deny",
+        "B": "audit",
+        "C": "denyAction",
+        "D": "append"
+      },
+      "correct": "C",
+      "explanation": "DenyAction currently supports blocking DELETE. Deny acts on create and update requests."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You have eight tagging policies and want to assign and track them as one item. What should you create?",
+      "options": {
+        "A": "An initiative",
+        "B": "A resource selector",
+        "C": "An exemption",
+        "D": "An attestation"
+      },
+      "correct": "A",
+      "explanation": "An initiative groups definitions. Exemptions skip evaluation, attestations record manual compliance, and selectors stage a rollout."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You assign a deny policy for locations. VM1 already exists in a location that isn't allowed. What happens to VM1?",
+      "options": {
+        "A": "It's marked non-compliant",
+        "B": "It's deleted at the next scan",
+        "C": "It's shut down until fixed",
+        "D": "It's moved to an allowed region"
+      },
+      "correct": "A",
+      "explanation": "Policy doesn't remove existing resources. It flags them, and blocks new ones that break the rule."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How often does Azure Policy run its automatic full compliance scan?",
+      "options": {
+        "A": "Every 30 days",
+        "B": "Every 7 days",
+        "C": "Every 30 minutes",
+        "D": "Every 24 hours"
+      },
+      "correct": "D",
+      "explanation": "The full scan runs daily. You can also start one yourself."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which command starts a compliance scan on demand?",
+      "options": {
+        "A": "`az policy definition update`",
+        "B": "`az policy state trigger-scan`",
+        "C": "`az policy assignment create`",
+        "D": "`az policy exemption create`"
+      },
+      "correct": "B",
+      "explanation": "The others create an assignment, change a definition and create an exemption."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want to see what a new deny policy would catch, without blocking anything yet. What should you set?",
+      "options": {
+        "A": "The definition mode to Indexed",
+        "B": "The exemption category to Waiver",
+        "C": "The policy effect to disabled",
+        "D": "enforcementMode to Disabled"
+      },
+      "correct": "D",
+      "explanation": "Resources are still evaluated, but the effect isn't applied. The disabled effect stops evaluation, so you'd learn nothing."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A policy's effect is set to disabled. What happens to resources in its scope?",
+      "options": {
+        "A": "They're all marked non-compliant",
+        "B": "They aren't evaluated by that policy",
+        "C": "They're evaluated but not blocked",
+        "D": "They're remediated automatically"
+      },
+      "correct": "B",
+      "explanation": "Disabled switches the rule off. Evaluating without blocking is what enforcementMode Disabled does."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User1 has no permission to create VMs and tries to create one that also breaks a policy. What stops the request first?",
+      "options": {
+        "A": "Azure Policy",
+        "B": "The compliance scan",
+        "C": "The resource provider",
+        "D": "Azure RBAC"
+      },
+      "correct": "D",
+      "explanation": "RBAC is checked before policy. If it fails there, the policy isn't evaluated."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A deployIfNotExists assignment must be able to fix resources. What does the assignment need?",
+      "options": {
+        "A": "A custom domain name",
+        "B": "A managed identity",
+        "C": "A storage account key",
+        "D": "A guest user account"
+      },
+      "correct": "B",
+      "explanation": "The managed identity carries out the remediation deployment."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Existing resources break a modify policy. How do you bring them into line?",
+      "options": {
+        "A": "Wait for the daily scan",
+        "B": "Run a remediation task",
+        "C": "Create a policy exemption",
+        "D": "Create a new initiative"
+      },
+      "correct": "B",
+      "explanation": "Remediation fixes existing resources. The scan only reports, an initiative only groups, and an exemption skips the rule."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A rule's goal is already met by a third-party tool, so you exempt the resource. Which exemption category fits?",
+      "options": {
+        "A": "Conflicting",
+        "B": "Waiver",
+        "C": "Mitigated",
+        "D": "Protected"
+      },
+      "correct": "C",
+      "explanation": "Mitigated means the intent is met another way. Waiver accepts non-compliance for now, and the others are compliance states."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "The business accepts that a resource will break a rule for the next month. Which exemption category fits?",
+      "options": {
+        "A": "Unknown",
+        "B": "Compliant",
+        "C": "Mitigated",
+        "D": "Waiver"
+      },
+      "correct": "D",
+      "explanation": "Waiver is for temporarily accepted non-compliance. Mitigated needs another method that already meets the goal."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Where can a policy definition be saved?",
+      "options": {
+        "A": "A virtual network or subnet",
+        "B": "A management group or subscription",
+        "C": "A storage account or key vault",
+        "D": "A resource group or resource"
+      },
+      "correct": "B",
+      "explanation": "The definition location is a management group or subscription. It sets where the policy can be assigned."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "In a policy rule, two conditions must both be true. Which operator should you use?",
+      "options": {
+        "A": "allOf",
+        "B": "not",
+        "C": "anyOf",
+        "D": "exists"
+      },
+      "correct": "A",
+      "explanation": "allOf works like AND. anyOf works like OR, not inverts a result, and exists is a condition, not a logical operator."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Two policies apply to the same resource, one looser and one stricter. What is the overall result?",
+      "options": {
+        "A": "The newest policy applies",
+        "B": "The looser policy applies",
+        "C": "The most restrictive outcome applies",
+        "D": "Neither of the policies applies"
+      },
+      "correct": "C",
+      "explanation": "Each policy is evaluated on its own, and the combined result is the most restrictive."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2040000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Azure Policy initiatives",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A policy is assigned to Sub1, but RG-Sandbox should be left out from the start. What should you configure on the assignment?",
+      "options": {
+        "A": "An excluded scope",
+        "B": "A parameter default value",
+        "C": "A remediation task",
+        "D": "A noncompliance message"
+      },
+      "correct": "A",
+      "explanation": "Excluded scopes leave out child containers. The others fix resources, explain failures and supply values."
+    },
+    "tags": [
+      "identity-governance",
+      "module:sovereignty-policy-initiatives",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:6",
+      "level:1",
+      "concept:azure-policy"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which three things make up a role assignment?",
+      "options": {
+        "A": "Tenant, domain and resource group",
+        "B": "User, password and subscription",
+        "C": "Security principal, role definition and scope",
+        "D": "Policy, initiative and exemption"
+      },
+      "correct": "C",
+      "explanation": "They're the who, the what and the where."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Group1 must create and manage all types of resources in Sub1 but not give access to others. Which role fits?",
+      "options": {
+        "A": "User Access Administrator",
+        "B": "Owner",
+        "C": "Reader",
+        "D": "Contributor"
+      },
+      "correct": "D",
+      "explanation": "Owner can also grant access, Reader can only view, and User Access Administrator only manages access."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User1 must manage who has access to RG1 but not manage its VMs. Which role fits best?",
+      "options": {
+        "A": "Contributor",
+        "B": "User Access Administrator",
+        "C": "Virtual Machine Contributor",
+        "D": "Owner"
+      },
+      "correct": "B",
+      "explanation": "It manages access only. Owner does both, and the two Contributor roles can't grant access."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An auditor must view resources in Sub1 and change nothing. Which role fits?",
+      "options": {
+        "A": "User Access Administrator",
+        "B": "Contributor",
+        "C": "Reader",
+        "D": "Owner"
+      },
+      "correct": "C",
+      "explanation": "Reader is view-only. The others can change resources or access."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User2 needs full control of RG1, including giving others access. Which single role fits?",
+      "options": {
+        "A": "Reader",
+        "B": "Contributor",
+        "C": "Virtual Machine Contributor",
+        "D": "Owner"
+      },
+      "correct": "D",
+      "explanation": "Owner is the only one here that manages resources and delegates access."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Group2 has Contributor on Sub1. Which access does Group2 have on RG5, a resource group in Sub1?",
+      "options": {
+        "A": "Contributor",
+        "B": "Owner",
+        "C": "None",
+        "D": "Reader"
+      },
+      "correct": "A",
+      "explanation": "Child scopes inherit roles from their parents, and the role itself doesn't change."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User3 has Reader on Sub1 and Contributor on RG1, which is in Sub1. What can User3 do?",
+      "options": {
+        "A": "Only view everything in Sub1",
+        "B": "Nothing, as the roles conflict",
+        "C": "Manage RG1 and view the rest of Sub1",
+        "D": "Manage everything in Sub1"
+      },
+      "correct": "C",
+      "explanation": "Role assignments add together. Contributor applies only in RG1, and Reader covers the rest."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Role A lists an operation in NotActions. User4 has Role A and also Role B, which grants that operation. There are no deny assignments. Can User4 perform it?",
+      "options": {
+        "A": "No, the two roles cancel out",
+        "B": "Only if User4 is a Global Administrator",
+        "C": "Yes, Role B grants it",
+        "D": "No, NotActions always blocks it"
+      },
+      "correct": "C",
+      "explanation": "NotActions just leaves an operation out of one role. It isn't a deny rule."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User5's role grants an operation, but a deny assignment covers it. What happens?",
+      "options": {
+        "A": "The deny assignment is ignored",
+        "B": "The operation is blocked",
+        "C": "The role is removed from User5",
+        "D": "The operation is allowed"
+      },
+      "correct": "B",
+      "explanation": "A deny assignment wins over a role that grants the same operation."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "User6 is a Global Administrator in Microsoft Entra ID with no Azure role assignments. What access does User6 have to VMs in Sub1 by default?",
+      "options": {
+        "A": "Contributor",
+        "B": "Reader",
+        "C": "Owner",
+        "D": "None"
+      },
+      "correct": "D",
+      "explanation": "Entra roles manage the directory. Azure resources need Azure role assignments."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which type of role lets someone manage users and groups in the directory?",
+      "options": {
+        "A": "A Microsoft Entra role",
+        "B": "An Azure Policy effect",
+        "C": "A resource group tag",
+        "D": "An Azure RBAC role"
+      },
+      "correct": "A",
+      "explanation": "Entra roles cover directory objects. Azure RBAC roles cover Azure resources."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Alain has Virtual Machine Contributor on RG1. Which task does this role NOT let him do?",
+      "options": {
+        "A": "Manage the VM's virtual network",
+        "B": "Restart a VM in RG1",
+        "C": "Run commands on a VM in RG1",
+        "D": "Manage extensions on a VM in RG1"
+      },
+      "correct": "A",
+      "explanation": "The role covers VMs, including commands and extensions, but not the network or storage account they use."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Where in the portal do you see and change who has access to a resource group?",
+      "options": {
+        "A": "Cost analysis",
+        "B": "Resource visualizer",
+        "C": "Activity log",
+        "D": "Access control (IAM)"
+      },
+      "correct": "D",
+      "explanation": "The IAM pane lists and manages role assignments. The activity log only shows what happened."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want to see the roles assigned to your own account. Where should you look?",
+      "options": {
+        "A": "Compliance, in Azure Policy",
+        "B": "My permissions, in the Profile menu",
+        "C": "Invoices, in Cost Management",
+        "D": "Company branding, in Entra ID"
+      },
+      "correct": "B",
+      "explanation": "My permissions lists your own roles and their scopes."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "On RG1, the Add role assignment option is greyed out for you. What is the most likely reason?",
+      "options": {
+        "A": "RG1 has no resources in it yet",
+        "B": "You can't assign roles at that scope",
+        "C": "RG1 already has an Owner",
+        "D": "RG1 is in a different region"
+      },
+      "correct": "B",
+      "explanation": "You need permission to write role assignments, for example through Owner or User Access Administrator."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You've just assigned a role and the user still can't get in. How long can the change take to apply?",
+      "options": {
+        "A": "Up to 10 minutes",
+        "B": "Up to 7 days",
+        "C": "Up to 30 days",
+        "D": "Up to 24 hours"
+      },
+      "correct": "A",
+      "explanation": "Allow up to 10 minutes, and have the user sign out and in again."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "On RG1, a role assignment is marked as inherited from Sub1. Where must you remove it?",
+      "options": {
+        "A": "At Sub1",
+        "B": "At RG1",
+        "C": "On each resource in RG1",
+        "D": "In Microsoft Entra ID"
+      },
+      "correct": "A",
+      "explanation": "An inherited assignment is managed where it was created."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "How long are Azure Activity Log events kept by default?",
+      "options": {
+        "A": "180 days",
+        "B": "30 days",
+        "C": "365 days",
+        "D": "90 days"
+      },
+      "correct": "D",
+      "explanation": "The log keeps 90 days. Older events can't be recovered later."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You must keep Azure role-change records for two years. What should you set up?",
+      "options": {
+        "A": "A resource lock on the activity log",
+        "B": "A diagnostic setting to a Log Analytics workspace",
+        "C": "A monthly check of the IAM pane",
+        "D": "A Reader role assignment on the subscription"
+      },
+      "correct": "B",
+      "explanation": "Send the log somewhere with its own retention before events expire. The others don't keep past events."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2050000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Secure your Azure resources with Azure RBAC",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A custom role must allow reading the data inside blobs. Which property holds that permission?",
+      "options": {
+        "A": "AssignableScopes",
+        "B": "Actions",
+        "C": "DataActions",
+        "D": "NotActions"
+      },
+      "correct": "C",
+      "explanation": "DataActions covers the data itself. Actions covers management tasks, NotActions leaves those out, and AssignableScopes sets where the role can be used."
+    },
+    "tags": [
+      "identity-governance",
+      "module:secure-azure-resources-with-rbac",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:7",
+      "level:1",
+      "concept:azure-rbac"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000001",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Contoso uses only Entra ID licences. Cloud-only users must be able to reset forgotten passwords themselves. What is the minimum edition?",
+      "options": {
+        "A": "None needed",
+        "B": "P2",
+        "C": "P1",
+        "D": "Free"
+      },
+      "correct": "C",
+      "explanation": "Resetting a forgotten password needs P1 or P2. P1 is the lower of the two."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:2",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000002",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A cloud-only user is signed in and wants to change a password they still remember. Which edition of Entra ID is enough?",
+      "options": {
+        "A": "P2 with Domain Services",
+        "B": "P1 at least",
+        "C": "P2 at least",
+        "D": "Free"
+      },
+      "correct": "D",
+      "explanation": "Changing a known password works on any edition. Resetting a forgotten one is what needs a paid licence."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000003",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want 20 marketing users to trial self-service password reset. How should you configure it?",
+      "options": {
+        "A": "Set it to Selected and choose their group",
+        "B": "Set it to None and assign each a role",
+        "C": "Set it to Selected and choose a resource group",
+        "D": "Set it to All and email the 20 users"
+      },
+      "correct": "A",
+      "explanation": "Selected limits it to members of a security group. All opens it to everyone, None turns it off, and resource groups hold Azure resources."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000004",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "What is the default value of the Self-service password reset enabled property?",
+      "options": {
+        "A": "All",
+        "B": "Trial",
+        "C": "None",
+        "D": "Selected"
+      },
+      "correct": "C",
+      "explanation": "It's off for users until you turn it on."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000005",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "The trial went well and everyone should now have self-service password reset. Which value should you choose?",
+      "options": {
+        "A": "None",
+        "B": "All",
+        "C": "Default",
+        "D": "Selected"
+      },
+      "correct": "B",
+      "explanation": "All covers every user. Selected would still limit it to a group."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000006",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You require two authentication methods for a reset. When is a user counted as registered?",
+      "options": {
+        "A": "After being added to the group",
+        "B": "After registering one method",
+        "C": "After first signing in",
+        "D": "After registering two methods"
+      },
+      "correct": "D",
+      "explanation": "Users must register at least the number of methods you require."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000007",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You require one method for users. How many must an administrator account use to reset its password?",
+      "options": {
+        "A": "One",
+        "B": "Two",
+        "C": "None",
+        "D": "Three"
+      },
+      "correct": "B",
+      "explanation": "Administrator accounts always need two methods, whatever you set for other users."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000008",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which method can't an administrator account use for self-service password reset?",
+      "options": {
+        "A": "Email",
+        "B": "Mobile phone",
+        "C": "Authenticator app code",
+        "D": "Security questions"
+      },
+      "correct": "D",
+      "explanation": "Security questions are never available to administrator accounts."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000009",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A user registers an email address for password reset. What must be true of that address?",
+      "options": {
+        "A": "It uses the tenant's default domain",
+        "B": "It matches their sign-in name",
+        "C": "It's outside Azure and Microsoft 365",
+        "D": "It belongs to an administrator"
+      },
+      "correct": "C",
+      "explanation": "If you're locked out of your work account, you couldn't read a code sent there."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000a",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Why does the module advise against using the mobile phone method?",
+      "options": {
+        "A": "It only works for admins",
+        "B": "Text messages can be faked",
+        "C": "It needs a P2 licence",
+        "D": "It doesn't work abroad"
+      },
+      "correct": "B",
+      "explanation": "Fraudulent SMS messages are possible. The app's notification or code is preferred as the main method."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000b",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 2,
+    "source": "bank",
+    "content": {
+      "question": "Fabrikam syncs users from on-premises AD. Passwords reset in the cloud must also change on-premises. What do you need?",
+      "options": {
+        "A": "Azure Policy",
+        "B": "Company branding",
+        "C": "A dynamic group",
+        "D": "Password writeback"
+      },
+      "correct": "D",
+      "explanation": "Writeback sends the new password to on-premises AD."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:2",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000c",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "After a merger, users sit in a separate, disconnected domain and need password writeback. Which option suits them?",
+      "options": {
+        "A": "Microsoft Entra registration",
+        "B": "Microsoft Entra Domain Services",
+        "C": "Microsoft Entra Connect cloud sync",
+        "D": "Microsoft Entra ID Protection"
+      },
+      "correct": "C",
+      "explanation": "Cloud sync handles disconnected domains and can run alongside Entra Connect. The others don't write passwords back."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000d",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "All administrators should be told when another administrator resets their password. Which page has this setting?",
+      "options": {
+        "A": "Notifications",
+        "B": "Registration",
+        "C": "Customization",
+        "D": "Properties"
+      },
+      "correct": "A",
+      "explanation": "Notifications has options for users and for admins."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000e",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Users should be asked to register for password reset the next time they sign in. Which page has this setting?",
+      "options": {
+        "A": "Notifications",
+        "B": "Registration",
+        "C": "Properties",
+        "D": "Customization"
+      },
+      "correct": "B",
+      "explanation": "Registration also sets how often users reconfirm their details."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-00000000000f",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You want the reset page to show your own help desk link. Which page has this setting?",
+      "options": {
+        "A": "Registration",
+        "B": "Customization",
+        "C": "Notifications",
+        "D": "Authentication methods"
+      },
+      "correct": "B",
+      "explanation": "Customization takes a help desk email address or web address."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000010",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Which account is best for testing your users' password reset settings?",
+      "options": {
+        "A": "A standard user in the chosen group",
+        "B": "A Global Administrator",
+        "C": "A guest from another tenant",
+        "D": "A standard user outside the group"
+      },
+      "correct": "A",
+      "explanation": "Admins follow stricter rules, so they don't show what users see. Users outside the group can't use the feature."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000011",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "A user has forgotten their password. Which address takes them to the reset page?",
+      "options": {
+        "A": "https://aka.ms/sspr",
+        "B": "https://shell.azure.com",
+        "C": "https://entra.microsoft.com",
+        "D": "https://aka.ms/ssprsetup"
+      },
+      "correct": "A",
+      "explanation": "The ssprsetup address is for registering methods. The others open Cloud Shell and the admin center."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000012",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "Why does the reset page show a CAPTCHA?",
+      "options": {
+        "A": "To confirm the user's licence",
+        "B": "To test the new password",
+        "C": "To check that a person is using it",
+        "D": "To choose the page's language"
+      },
+      "correct": "C",
+      "explanation": "It keeps bots out. The browser's settings decide the language."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000013",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "An admin must set up self-service password reset. Which role does the module list as its prerequisite?",
+      "options": {
+        "A": "Reports Reader",
+        "B": "Groups Administrator",
+        "C": "Billing Administrator",
+        "D": "Authentication Policy Administrator"
+      },
+      "correct": "D",
+      "explanation": "This role can manage the feature's settings. The others can't."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
+  },
+  {
+    "id": "a2060000-cc00-4000-8000-000000000014",
+    "type": "mcq",
+    "domain": "identity-governance",
+    "topic": "Microsoft Entra self-service password reset",
+    "difficulty": 1,
+    "source": "bank",
+    "content": {
+      "question": "You require just one method, and a user wants to reset with the Microsoft Authenticator app. What can they use?",
+      "options": {
+        "A": "A code from the app",
+        "B": "Neither, as the app isn't allowed",
+        "C": "A notification from the app",
+        "D": "Either a code or a notification"
+      },
+      "correct": "A",
+      "explanation": "With one method required, only the code works. With two required, the app can use a code or a notification. This comes from the [main docs page](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks)."
+    },
+    "tags": [
+      "identity-governance",
+      "module:allow-users-reset-their-password",
+      "path:lp2",
+      "primary-path:lp2",
+      "order:8",
+      "level:1",
+      "concept:sspr"
+    ]
   }
 ]

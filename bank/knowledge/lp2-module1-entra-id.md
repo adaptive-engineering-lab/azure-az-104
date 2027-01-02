@@ -1,243 +1,182 @@
-# LP2 – Module 1: Understand Microsoft Entra ID
+# AZ-104 — Module 3: Understand Microsoft Entra ID
 
-**Learning Path:** AZ-104 Manage Identities and Governance in Azure  
-**Difficulty:** 🟡 Intermediate  
-**Estimated Study Time:** ~60 minutes  
-**Microsoft Learn URL:** https://learn.microsoft.com/training/modules/understand-azure-active-directory/
+Learning path: AZ-104 identities and governance  
+Source: `understand-azure-active-directory`, units 2 to 6  
+Format: 20 questions, A×5, B×5, C×5, D×5. One correct answer each.
 
----
+Sources:
+- [Examine Microsoft Entra ID](https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/2-examine-azure-active-directory)
+- [Compare Entra ID and AD DS](https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/3-compare-azure-active-directory-domain-services)
+- [Entra ID for cloud apps](https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/4-examine-azure-directory-service-cloud-apps)
+- [P1 and P2 plans](https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/5-compare-azure-premium-p1-p2-plans)
+- [Entra Domain Services](https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/6-examine-azure-domain-services)
 
-## 📋 Module Overview
+## Questions
 
-Microsoft Entra ID (formerly Azure Active Directory) is Microsoft's cloud-based identity and access management service. This module compares Entra ID to on-premises Active Directory Domain Services (AD DS), covers its licensing tiers, and explores Microsoft Entra Domain Services.
+**Q1.** Contoso is choosing between running AD DS on its own servers and using Microsoft Entra ID. What is true of Microsoft Entra ID?
 
----
+A. It runs only on Windows Server machines  
+B. Microsoft runs it as a managed cloud service  
+C. You must patch its servers every month  
+D. You deploy domain controllers to host it
 
-## 🎯 Learning Objectives
+**Q2.** Fabrikam has Sub1 and Sub2 and one Microsoft Entra tenant. Which statement is correct?
 
-- Describe Microsoft Entra ID
-- Compare Microsoft Entra ID to Active Directory Domain Services (AD DS)
-- Describe how Microsoft Entra ID is used as a directory for cloud apps
-- Describe Microsoft Entra ID P1 and P2
-- Describe Microsoft Entra Domain Services
+A. Each subscription needs its own tenant  
+B. A tenant can only hold one subscription  
+C. Both subscriptions can use the same tenant  
+D. Sub1 can use two tenants at the same time
 
----
+**Q3.** User1 exists in the tenant linked to Sub1 but can't see any resources in Sub1. What should you do?
 
-## 📖 Key Concepts & Detailed Notes
+A. Add a custom domain name to the tenant  
+B. Assign User1 an Azure role on Sub1  
+C. Create a second tenant for User1  
+D. Move Sub1 into a different tenant
 
-### 1. What is Microsoft Entra ID?
+**Q4.** Northwind creates a tenant with the initial name northwind. Which default domain name does it get?
 
-Microsoft Entra ID is a **Platform as a Service (PaaS)** offering — a Microsoft-managed, cloud-based identity service. It is NOT part of the core infrastructure that customers own or manage, and it is not Infrastructure as a Service (IaaS).
+A. northwind.microsoft.com  
+B. northwind.azure.com  
+C. northwind.onmicrosoft.com  
+D. northwind.entra.com
 
-**Key capabilities:**
-- Configuring access to applications
-- Single sign-on (SSO) for cloud-based SaaS applications
-- Managing users and groups
-- Provisioning users
-- Enabling federation between organisations
-- Identity management and protection
-- Identifying irregular sign-in activity
-- Configuring multi-factor authentication (MFA)
-- Extending on-premises AD to the cloud
-- Configuring Application Proxy for cloud and local apps
-- Conditional Access for users and devices
+**Q5.** An admin wants to sort Entra ID users into organisational units, as in AD DS. What should they use in Entra ID instead?
 
-**Tiers:**
-- **Free tier** — Included automatically with any Azure subscription; no extra cost
-- **Basic tier** — Additional features; paid
-- **Premium P1 and P2** — Advanced identity management features; paid; also included with certain Microsoft 365 subscriptions
+A. Nested domains  
+B. Forest trusts  
+C. Groups  
+D. Group Policy Objects
 
-> 💡 By default, creating a new Azure subscription with a Microsoft account automatically creates a Microsoft Entra tenant named **Default Directory**.
+**Q6.** A developer needs to query Microsoft Entra ID from an app. Which method is supported?
 
----
+A. Kerberos ticket requests  
+B. LDAP queries on port 389  
+C. NTLM challenge requests  
+D. REST API calls over HTTPS
 
-### 2. Microsoft Entra Tenants
+**Q7.** Which authentication protocol does AD DS mainly use but Microsoft Entra ID does not?
 
-A **tenant** represents a company or organisation that signed up for a Microsoft cloud service (Microsoft 365, Intune, Azure). Technically, it is an individual Microsoft Entra instance.
+A. Kerberos  
+B. WS-Federation  
+C. OpenID Connect  
+D. SAML
 
-**Key facts about tenants:**
-- Microsoft Entra ID is **multi-tenant by design** — each tenant is isolated from others
-- Microsoft Entra is the **world's largest multi-tenant directory** — over 1 million directory instances, billions of auth requests per week
-- At any time, an **Azure subscription is associated with exactly ONE Microsoft Entra tenant**
-- The **same Microsoft Entra tenant can be associated with multiple Azure subscriptions**
-- Each tenant gets a default DNS domain: `<prefix>.onmicrosoft.com`
-- Custom domain names can be added (e.g., `contoso.com`)
+**Q8.** Which protocol does Microsoft Entra ID use for authorisation?
 
----
+A. OAuth  
+B. SAML  
+C. LDAP  
+D. Kerberos
 
-### 3. Microsoft Entra Schema
+**Q9.** Which object class is in the AD DS schema but missing from the Microsoft Entra ID schema?
 
-The Microsoft Entra schema differs significantly from AD DS:
+A. Device  
+B. Computer  
+C. User  
+D. Group
 
-- **Fewer object types** than AD DS — notably, no **Computer** class (only a **Device** class)
-- Joining devices to Entra ID differs considerably from joining computers to AD DS
-- **No Organisational Unit (OU) class** — objects cannot be arranged in hierarchical containers like in AD DS
-- The schema is **easily extensible** and extensions are **fully reversible**
-- **Application** and **servicePrincipal** classes represent applications:
-  - **Application object** — contains the application definition (lives in one tenant)
-  - **servicePrincipal object** — represents the application instance in each tenant where it's registered
+**Q10.** An application is registered in Tenant A and must also be used in Tenant B. What represents the app inside Tenant B?
 
----
+A. A guest user account  
+B. A service principal  
+C. A custom domain name  
+D. A second application object
 
-### 4. Comparing Microsoft Entra ID vs. Active Directory Domain Services
+**Q11.** Tailwind wants admins to activate privileged roles only when needed. What is the lowest Entra ID edition that includes this?
 
-| Feature | AD DS | Microsoft Entra ID |
-|---|---|---|
-| **Type** | Directory service (Windows Server) | Identity service (cloud PaaS) |
-| **Structure** | Hierarchical X.500-based | Flat structure, no OUs or GPOs |
-| **Resource location** | Uses DNS | REST API over HTTP/HTTPS |
-| **Authentication** | Kerberos | SAML, WS-Federation, OpenID Connect |
-| **Authorisation** | Kerberos, NTLM | OAuth |
-| **Query method** | LDAP | REST API |
-| **Management** | OUs and GPOs | Groups, Conditional Access, RBAC |
-| **Computer objects** | Yes — traditional domain join | No — Device objects, modern management |
-| **Multi-tenancy** | No | Yes — by design |
-| **Federation** | AD Federation Services (AD FS) | Built-in federation with third parties (e.g., Facebook) |
-| **Primary focus** | On-premises apps | Internet-based/cloud apps (HTTP/HTTPS) |
+A. P2  
+B. Free  
+C. P1  
+D. Office 365
 
-> ⚠️ Deploying AD DS on an Azure VM is **not** the same as using Microsoft Entra ID. Running domain controllers on Azure VMs uses IaaS and does not leverage Entra ID features.
+**Q12.** Contoso needs Conditional Access based on group and location. It wants the cheapest Entra ID edition that works. Which one?
 
----
+A. P2  
+B. Free  
+C. P1  
+D. Office 365
 
-### 5. Microsoft Entra ID P1 Features
+**Q13.** You must set policies that respond to risky users and risky sign-ins. Which feature do you need?
 
-| Feature | Description |
-|---|---|
-| **Self-service group management** | Users can create/manage groups; request to join others |
-| **Advanced security reports & alerts** | Machine learning-based anomaly detection and inconsistent access pattern reports |
-| **Multi-factor authentication (MFA)** | Works with on-premises apps (VPN, RADIUS), Azure, Microsoft 365, Dynamics 365, third-party apps |
-| **Microsoft Identity Manager (MIM) licensing** | Bridges multiple on-premises auth stores (AD DS, LDAP, Oracle) with Entra ID |
-| **Enterprise SLA of 99.9%** | Guaranteed availability |
-| **Password reset with writeback** | SSPR syncs password changes back to on-premises AD following the local password policy |
-| **Cloud App Discovery** | Discovers the most frequently used cloud applications |
-| **Conditional Access (device, group, location)** | Controls access to critical resources based on conditions |
-| **Microsoft Entra Connect Health** | Operational insight into Entra ID with alerts and performance metrics |
-
----
-
-### 6. Microsoft Entra ID P2 Additional Features
-
-P2 includes everything in P1, plus:
-
-| Feature | Description |
-|---|---|
-| **Microsoft Entra ID Protection** | Enhanced monitoring; define user risk policies and sign-in risk policies; flag users for risk |
-| **Microsoft Entra Privileged Identity Management (PIM)** | Configure additional security levels for privileged users (permanent vs. temporary admins); policy workflow for administrative privilege activation |
-
----
-
-### 7. Microsoft Entra Domain Services
-
-Microsoft Entra Domain Services (formerly Azure AD DS) is a managed domain service that provides:
-- **Group Policy management**
-- **Domain joining** for VMs
-- **Kerberos authentication**
-- **LDAP**, **NTLM** support
-
-...all without deploying or managing domain controllers.
-
-**How it fits in:**
-- Runs as part of the **Microsoft Entra ID P1 or P2 tier**
-- Integrates with on-premises AD DS via **Microsoft Entra Connect** — users can use the same credentials in both environments
-- Can be used as a **cloud-only service** (no on-premises AD required)
-
-**Benefits:**
-- No need to manage, update, or monitor domain controllers
-- No Active Directory replication management needed
-- No Domain Admins or Enterprise Admins groups needed for Microsoft-managed domains
-
-**Current Limitations:**
-- Only the base **Computer AD object** is supported
-- **Cannot extend the schema**
-- OU structure is **flat** — nested OUs are not supported
-- Only one built-in GPO exists for computer and user accounts
-- Cannot target OUs with built-in GPOs, use WMI filters, or security-group filtering
-
-> 💡 **Billing:** Microsoft Entra Domain Services charges per hour based on the size of your directory.
-
----
-
-## 🧪 Scenario-Based Examples
-
-### Scenario 1: Cloud vs. On-Premises Identity (Beginner)
-**Situation:** Contoso has an on-premises AD DS deployment and is migrating to Microsoft 365. They want users to sign in once for both on-premises and cloud resources.  
-**Solution:** Implement Microsoft Entra Connect to sync on-premises identities to Entra ID, enabling SSO across both environments.  
-**Key concept:** Directory-synchronised identities, Microsoft Entra Connect.
-
-### Scenario 2: Guest Access (Beginner)
-**Situation:** Fabrikam needs to grant temporary access to an external contractor from a partner company.  
-**Solution:** Invite the contractor as a **Guest user** in Microsoft Entra ID (B2B). When the contract ends, remove the guest account to revoke all access.  
-**Key concept:** Guest users, B2B collaboration.
-
-### Scenario 3: Choosing Between Entra ID and AD DS on Azure VM (Intermediate)
-**Situation:** A team wants to use Kerberos authentication for an internal LOB app migrated to Azure VMs. They don't want to manage domain controllers.  
-**Solution:** Enable **Microsoft Entra Domain Services** — provides Kerberos, LDAP, Group Policy without deploying or managing DCs.  
-**Key concept:** Entra Domain Services vs. AD DS on Azure VM.
-
-### Scenario 4: Privileged Identity Management (Intermediate)
-**Situation:** A company's Global Administrator account is a permanent admin, raising security concerns about standing privilege.  
-**Solution:** Use **Microsoft Entra Privileged Identity Management (PIM)** — requires P2. Configure the account as a *temporary* admin that activates with a justification and time limit.  
-**Key concept:** PIM, P2 licensing, just-in-time access.
-
-### Scenario 5: Tenant and Subscription Association (Intermediate)
-**Situation:** Contoso has three Azure subscriptions across two business units. They want all subscriptions to use the same set of user accounts.  
-**Solution:** Associate all three subscriptions with the same Microsoft Entra tenant. Users and groups in that tenant can be granted access across all subscriptions.  
-**Key concept:** One-to-many relationship between tenant and subscriptions.
-
----
-
-## ✅ Testable Points
-
-> 🎯 **[TESTABLE – Beginner]** Microsoft Entra ID is a **PaaS** service — Microsoft manages it; customers do not deploy domain controllers.
-
-> 🎯 **[TESTABLE – Beginner]** An Azure subscription is associated with **exactly one** Microsoft Entra tenant.
-
-> 🎯 **[TESTABLE – Beginner]** The **same Microsoft Entra tenant** can be associated with **multiple Azure subscriptions**.
-
-> 🎯 **[TESTABLE – Beginner]** The three identity types in Entra ID are: **Cloud identities**, **Directory-synchronised identities**, and **Guest users**.
-
-> 🎯 **[TESTABLE – Beginner]** Microsoft Entra ID uses **SAML, WS-Federation, OpenID Connect** for authentication — NOT Kerberos.
-
-> 🎯 **[TESTABLE – Intermediate]** Microsoft Entra ID has **no OU class** and **no GPO support** — management uses groups and Conditional Access instead.
-
-> 🎯 **[TESTABLE – Intermediate]** **Privileged Identity Management (PIM)** is a **P2-only** feature.
-
-> 🎯 **[TESTABLE – Intermediate]** Microsoft Entra Domain Services provides **Kerberos, LDAP, Group Policy** without deploying domain controllers — requires P1 or P2.
-
-> 🎯 **[TESTABLE – Intermediate]** **Password writeback** (SSPR syncing to on-premises AD) requires **P1 or P2**.
-
-> 🎯 **[TESTABLE – Intermediate]** Microsoft Entra Domain Services does **NOT support** nested OUs, schema extensions, or WMI filter GPOs.
-
----
-
-## 🔑 Key Terms & Definitions
-
-| Term | Definition |
-|---|---|
-| **Microsoft Entra ID** | Microsoft's cloud-based identity and access management PaaS service (formerly Azure AD) |
-| **Tenant** | An isolated instance of Microsoft Entra ID associated with an organisation |
-| **Cloud identity** | A user that exists only in Microsoft Entra ID |
-| **Directory-synchronised identity** | A user synchronised from on-premises AD DS via Microsoft Entra Connect |
-| **Guest user** | An external user invited to access resources (B2B collaboration) |
-| **Microsoft Entra Connect** | Tool to synchronise on-premises AD identities to Microsoft Entra ID |
-| **Microsoft Entra Domain Services** | Managed domain services (Kerberos, LDAP, Group Policy) without deploying DCs |
-| **PIM (Privileged Identity Management)** | P2 feature for just-in-time privileged access management |
-| **Entra ID Protection** | P2 feature for detecting and responding to identity-based risks |
-| **SSO (Single Sign-On)** | Capability allowing users to authenticate once to access multiple applications |
-| **Federation** | Trust relationship between identity providers enabling cross-organisation authentication |
-
----
-
-## 📝 Exam Tips
-
-- Know the difference: **Entra ID ≠ AD DS** — different protocols, structure, and purpose
-- Know the **four AD DS characteristics**: X.500 hierarchy, DNS, LDAP, Kerberos, OUs/GPOs
-- Know the **Entra ID equivalents**: flat structure, REST API, SAML/OAuth, groups/Conditional Access
-- **PIM and Identity Protection** = P2 only
-- **SSPR with writeback** = requires P1 or P2
-- **Entra Domain Services** = managed Kerberos/LDAP/Group Policy, no DCs needed, P1 or P2 required
-- **One subscription → one tenant** but **one tenant → many subscriptions**
-
----
-
-*Module notes generated from Microsoft Learn content for AZ-104 exam preparation.*
+A. Microsoft Identity Manager  
+B. Microsoft Entra Connect Health  
+C. Cloud App Discovery  
+D. Microsoft Entra ID Protection
+
+**Q14.** A legacy app needs Kerberos and LDAP after moving to Azure VMs. You don't want to manage domain controllers. What should you use?
+
+A. Microsoft Entra Domain Services  
+B. AD DS on two Azure VMs  
+C. Microsoft Entra Application Proxy  
+D. Microsoft Entra ID on its own
+
+**Q15.** Which job disappears when you use Microsoft Entra Domain Services in place of AD DS on VMs?
+
+A. Patching domain controllers  
+B. Maintaining the application  
+C. Managing user accounts  
+D. Securing the virtual network
+
+**Q16.** How is Microsoft Entra Domain Services charged?
+
+A. Yearly, by number of domains  
+B. Monthly, by number of OUs  
+C. Hourly, by directory size  
+D. Once, when you enable it
+
+**Q17.** An app must add custom classes to the Active Directory schema. Why is Microsoft Entra Domain Services unsuitable?
+
+A. It doesn't support Kerberos  
+B. It can't join computers to a domain  
+C. It needs a VPN to on-premises  
+D. Its schema can't be extended
+
+**Q18.** You deploy AD DS on an Azure VM. How should you set Host Cache Preference on the data disk that stores its database?
+
+A. Read-only  
+B. Read/Write  
+C. Write-only  
+D. None
+
+**Q19.** Only people in Contoso's tenant should be able to open a site hosted on Azure App Service. What should you configure?
+
+A. A custom domain name for the app  
+B. Microsoft Entra authentication on the app  
+C. A Group Policy Object for the site  
+D. Kerberos on the App Service plan
+
+**Q20.** A new Azure subscription is created and nothing extra is bought. Which Entra ID edition does it include?
+
+A. None  
+B. P2  
+C. P1  
+D. Free
+
+## Answer key
+
+1. **B.** Entra ID is a platform service run by Microsoft. Domain controllers, Windows Server and patching belong to AD DS.
+2. **C.** One tenant can serve many subscriptions, but each subscription is associated with one tenant at a time.
+3. **B.** Being in the tenant doesn't grant access to resources. Azure RBAC does. The other options don't give User1 permissions.
+4. **C.** Default domains end in onmicrosoft.com. You can add your own custom domain afterwards.
+5. **C.** Entra ID is flat and has no OUs, so you organise by group membership. Domains, GPOs and trusts are AD DS features.
+6. **D.** Entra ID is queried through a REST API. LDAP, Kerberos and NTLM belong to AD DS.
+7. **A.** Kerberos is the AD DS protocol. The other three are web protocols that Entra ID uses.
+8. **A.** OAuth handles authorisation. SAML is for authentication, and LDAP and Kerberos are AD DS protocols.
+9. **B.** Entra ID has a device class but no computer class. Users and groups exist in both.
+10. **B.** The application object is the definition in the home tenant. Each tenant that uses the app gets a service principal, its local instance.
+11. **A.** Privileged Identity Management comes with P2. The lower editions don't include it.
+12. **C.** Conditional Access starts at P1. P2 also works but costs more, and Free doesn't include it.
+13. **D.** ID Protection, a P2 feature, covers user and sign-in risk. The others monitor sync, link identity stores and find cloud apps.
+14. **A.** Domain Services offers Kerberos, LDAP and domain join as a managed service. Entra ID alone doesn't, AD DS on VMs means managing controllers, and Application Proxy publishes web apps.
+15. **A.** Microsoft looks after the domain controllers. Accounts, networks and apps are still yours.
+16. **C.** It's billed per hour based on the size of your directory.
+17. **D.** Microsoft controls the managed domain's schema. Kerberos and domain join are supported, and no VPN is required.
+18. **D.** The AD DS database, logs and sysvol go on a data disk with caching set to None.
+19. **B.** App Service can require sign-in from a chosen tenant. A domain name doesn't limit access, and Kerberos and GPOs don't apply.
+20. **D.** Every new subscription includes the Free tier. P1 and P2 are paid.
+
+## Watch out
+
+- The module says Entra Domain Services is part of the P1 or P2 tier. The [Domain Services FAQ](https://learn.microsoft.com/en-us/entra/identity/domain-services/faqs) says it's a separate pay-as-you-go service that works with every edition, including Free.
+- The module says the OU structure is flat. The [custom OU page](https://learn.microsoft.com/en-us/entra/identity/domain-services/create-ou) shows you can create custom OUs in a managed domain and apply group policy to them.
